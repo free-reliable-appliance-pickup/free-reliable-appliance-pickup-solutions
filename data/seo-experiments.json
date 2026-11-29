@@ -12595,6 +12595,14 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-11-29",
+      "type": "verified request-only indexability correction",
+      "reason": "Georgia statewide page expressly collects demand first, states partnership territories are not active, and provides only request-only guides. TTG policy requires unverified service markets to remain noindex, follow. Remove its main sitemap entry; image sitemap already excludes it. Preserve request form, content, links and all California pages. No visibility gain asserted.",
+      "pages": [
+        "/georgia-appliance-pickup/"
+      ]
+    },
+    {
       "date": "2026-11-28",
       "type": "verified customer-intake ZIP validation",
       "reason": "Fullerton and Huntington Beach general pickup forms have required text ZIP inputs but lack five-digit HTML validation. Add pattern, minlength, maxlength and accessible validation guidance using the existing California contract; no field names, endpoints, routing, SEO, photos or other content changed. Browser-native validation only; no backend guarantee or fake lead.",
