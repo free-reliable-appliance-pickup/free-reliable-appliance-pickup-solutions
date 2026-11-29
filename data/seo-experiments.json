@@ -67,7 +67,7 @@
         },
         "caveat": "No clicks for these rows; November 24 onward reported sitewide drop requires completeness verification; compare matched windows and holdouts."
       },
-      "change": "Remove duplicate scope note and redundant 'If you searched for' paragraph on each cooling page. Keep first scope routing link, titles, metadata, forms, schema, images, canonicals, main city and laundry pages unchanged.",
+      "change": "Remove duplicate scope note and redundant 'If you searched for' paragraph on each cooling page. Retain one natural near-me query reference in the existing scope paragraph to meet California Gold Model parity; keep its city routing link, titles, metadata, forms, schema, images, canonicals, main city and laundry pages unchanged.",
       "successSignals": [
         "Correct specialty and city URL ownership for exact queries",
         "No loss of qualified clicks or form access; assess against sitewide trend"
