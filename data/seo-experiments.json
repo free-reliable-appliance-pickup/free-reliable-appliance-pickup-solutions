@@ -23,6 +23,126 @@
   },
   "experiments": [
     {
+      "id": "2026-11-27-inland-empire-laundry-clarity",
+      "market": "Inland Empire, California — regional laundry pickup",
+      "hypothesis": "Replace search-engine-facing keyword enumeration with plain customer-facing service guidance to clarify the regional laundry page's purpose without changing navigation or intake.",
+      "pagesChanged": [
+        "/inland-empire-washer-dryer-pickup/"
+      ],
+      "ownerQuery": "Inland Empire washer and dryer pickup",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via Windsor.ai; page-level Web and Image",
+        "webRowsReturned": 0,
+        "imageRowsReturned": 0,
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 27,
+          "webClicks": 0,
+          "averagePosition": 8.3333
+        },
+        "caution": "No returned rows is not proof of zero true impressions or deindexing; no causal claim."
+      },
+      "change": "Replace one heading and paragraph containing a search-query list; preserve all links, forms, photos, head, scripts and other page content.",
+      "successSignals": [
+        "No regression in request form, routing, internal links or imagery.",
+        "Compare finalized Web and Image impressions and clicks separately.",
+        "Keep, revise or revert based on evidence."
+      ],
+      "lastChanged": "2026-11-27",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "running",
+      "freezeRule": "Provisional conservative gate: release against this record only through 2026-12-14; for later release extend the gate before merge. Record verified production deployment in a registry-only follow-up and ensure evaluateNotBefore is at least 17 days after deployment (14 observation days plus 3 finalization days). Do not shorten before finalized evidence; no speculative changes before evaluation."
+    },
+    {
+      "id": "2026-11-28-ca-upland-san-bernardino-clarity",
+      "market": "Upland laundry and San Bernardino general appliance pickup",
+      "hypothesis": "Condense a single repeated guidance block per page; preserve service conditions and local guidance elsewhere, then measure visibility and qualified clicks.",
+      "pagesChanged": [
+        "/upland-washer-dryer-pickup/",
+        "/san-bernardino-appliance-pickup/"
+      ],
+      "ownerQuery": "free washer and dryer pickup Upland; free appliance pickup San Bernardino",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "Windsor.ai Google Search Console Web page-level report",
+        "uplandLaundry": {
+          "impressions": 2,
+          "clicks": 0,
+          "position": 8.5,
+          "previousImpressions": 42
+        },
+        "sanBernardino": {
+          "impressions": 4,
+          "clicks": 0,
+          "position": 7.75,
+          "previousImpressions": 64
+        },
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28"
+        },
+        "caution": "Small samples; no claim that repetition caused the decline."
+      },
+      "change": "Shorten one repeated body block on each page; preserve all links, forms, head, scripts, photos and remaining local instructions.",
+      "successSignals": [
+        "No intake or navigation regression",
+        "Compare finalized Web and Image visibility separately",
+        "Keep, revise or revert based on evidence"
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2026-12-31",
+      "status": "running",
+      "freezeRule": "Provisional conservative gate: release against this record only through 2026-12-14; for later release extend the gate before merge. Record verified production deployment in a registry-only follow-up and ensure evaluateNotBefore is at least 17 days after deployment (14 observation days plus 3 finalization days). Do not shorten the provisional gate before finalized evidence."
+    },
+    {
+      "id": "2026-11-28-claremont-laundry-guidance-clarity",
+      "market": "Claremont, California — washer and dryer pickup",
+      "hypothesis": "Condense one repeated instruction paragraph in the route connections section, preserving testability guidance and all existing links and customer intake information.",
+      "pagesChanged": [
+        "/claremont-washer-dryer-pickup/"
+      ],
+      "ownerQuery": "free washer and dryer pickup Claremont",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via Windsor.ai; page-level Web",
+        "impressions": 2,
+        "clicks": 0,
+        "averagePosition": 7.5,
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "impressions": 33,
+          "clicks": 1,
+          "averagePosition": 14.2121
+        },
+        "caution": "Low sample; no claim repetition caused the decline."
+      },
+      "change": "Replace only one repetitive paragraph in the route connections section. Preserve all links, title, head, scripts, images, forms, contact, and other content.",
+      "successSignals": [
+        "No intake or navigation regression",
+        "Compare finalized Web and Image impressions and clicks separately",
+        "Keep, revise or revert based on evidence"
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "running",
+      "freezeRule": "Provisional conservative gate: release against this record only through 2026-12-14; for later release extend the gate before merge. Record verified production deployment in a registry-only follow-up and ensure evaluateNotBefore is at least 17 days after deployment. No speculative changes before evaluation."
+    },
+    {
       "id": "2026-11-27-ca-four-laundry-clarity-pilot",
       "market": "Pasadena, Pomona, Long Beach and Fresno — California washer and dryer pickup",
       "hypothesis": "Condense one overlapping information section per page, retaining distinct local and equipment guidance; measure whether customer clarity and search discovery improve.",
@@ -12642,6 +12762,15 @@
       "reason": "Corrected the West Covina washer/dryer H2 from Central Valley to San Gabriel Valley, matching its actual location and existing page context. Only the heading changed; metadata, form, photos, links, contact and existing experiments unchanged.",
       "pages": [
         "/west-covina-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "type": "verified image layout correction",
+      "reason": "Added only width and height attributes to existing Claremont and Glendora laundry hero images, using JPEG start-of-frame dimensions (Claremont 1152×1536, Glendora 1536×2048). No image, metadata, content, links, form or routing changes. Actual layout-shift benefit unmeasured.",
+      "pages": [
+        "/claremont-washer-dryer-pickup/",
+        "/glendora-washer-dryer-pickup/"
       ]
     }
   ]
