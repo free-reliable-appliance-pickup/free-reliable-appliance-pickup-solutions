@@ -23,6 +23,61 @@
   },
   "experiments": [
     {
+      "id": "2026-11-29-rancho-cooling-repetition-recovery",
+      "market": "Rancho Cucamonga, CA",
+      "hypothesis": "Removing redundant scope and search-phrase boilerplate from cooling specialty pages may improve customer clarity and reduce competing general query signals; not a proven cause or fix for sitewide decline.",
+      "pagesChanged": [
+        "/rancho-cucamonga-freezer-pickup/",
+        "/rancho-cucamonga-refrigerator-pickup/"
+      ],
+      "lastChanged": "2026-11-29",
+      "baselinePeriod": {
+        "start": "2026-10-27",
+        "end": "2026-11-23"
+      },
+      "baseline": {
+        "dataSource": "Windsor.ai connected Google Search Console web query+page, all countries",
+        "refrigeratorExactQuery": {
+          "general": {
+            "impressions": 24,
+            "position": 5.1667
+          },
+          "freezer": {
+            "impressions": 12,
+            "position": 21.25
+          },
+          "refrigerator": {
+            "impressions": 9,
+            "position": 9.2222
+          }
+        },
+        "generalExactQuery": {
+          "general": {
+            "impressions": 22,
+            "position": 10.1364
+          },
+          "refrigerator": {
+            "impressions": 8,
+            "position": 35
+          },
+          "freezer": {
+            "impressions": 3,
+            "position": 16.3333
+          }
+        },
+        "caveat": "No clicks for these rows; November 24 onward reported sitewide drop requires completeness verification; compare matched windows and holdouts."
+      },
+      "change": "Remove duplicate scope note and redundant 'If you searched for' paragraph on each cooling page. Keep first scope routing link, titles, metadata, forms, schema, images, canonicals, main city and laundry pages unchanged.",
+      "successSignals": [
+        "Correct specialty and city URL ownership for exact queries",
+        "No loss of qualified clicks or form access; assess against sitewide trend"
+      ],
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2026-12-31",
+      "status": "proposed",
+      "freezeRule": "Begin observation after verified deployment; allow at least 14 days plus 3 days finalization; extend gate if needed. No speculative edits before review."
+    },
+    {
       "id": "2026-11-28-west-covina-laundry-request-clarity",
       "market": "West Covina, California — washer and dryer pickup",
       "hypothesis": "Replace one internal-facing market-network paragraph with direct customer request guidance to clarify laundry versus mixed appliance pickup. Search impact uncertain.",
