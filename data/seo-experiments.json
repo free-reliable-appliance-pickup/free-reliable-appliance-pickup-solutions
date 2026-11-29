@@ -24,6 +24,14 @@
   "experiments": [
     {
       "id": "2026-11-27-inland-empire-laundry-clarity",
+      "productionDeployment": {
+        "verifiedAt": "2026-11-29T03:50:25Z",
+        "productionCommit": "91c915537e484d8d82b47c11d3b20ff9fcdf92e2",
+        "pullRequest": 1580,
+        "deploymentRun": 46222061572,
+        "observationStart": "2026-11-29",
+        "verification": "GitHub Pages deployment succeeded; fresh public HTML matched release markers, self-canonical, form endpoint and phone links. Receipt, mobile visual rendering and Google indexing/ranking unverified."
+      },
       "market": "Inland Empire, California — regional laundry pickup",
       "hypothesis": "Replace search-engine-facing keyword enumeration with plain customer-facing service guidance to clarify the regional laundry page's purpose without changing navigation or intake.",
       "pagesChanged": [
@@ -61,6 +69,14 @@
     },
     {
       "id": "2026-11-28-ca-upland-san-bernardino-clarity",
+      "productionDeployment": {
+        "verifiedAt": "2026-11-29T03:50:25Z",
+        "productionCommit": "91c915537e484d8d82b47c11d3b20ff9fcdf92e2",
+        "pullRequest": 1580,
+        "deploymentRun": 46222061572,
+        "observationStart": "2026-11-29",
+        "verification": "GitHub Pages deployment succeeded; fresh public HTML matched release markers, self-canonical, form endpoint and phone links. Receipt, mobile visual rendering and Google indexing/ranking unverified."
+      },
       "market": "Upland laundry and San Bernardino general appliance pickup",
       "hypothesis": "Condense a single repeated guidance block per page; preserve service conditions and local guidance elsewhere, then measure visibility and qualified clicks.",
       "pagesChanged": [
@@ -106,6 +122,14 @@
     },
     {
       "id": "2026-11-28-claremont-laundry-guidance-clarity",
+      "productionDeployment": {
+        "verifiedAt": "2026-11-29T03:50:25Z",
+        "productionCommit": "91c915537e484d8d82b47c11d3b20ff9fcdf92e2",
+        "pullRequest": 1580,
+        "deploymentRun": 46222061572,
+        "observationStart": "2026-11-29",
+        "verification": "GitHub Pages deployment succeeded; fresh public HTML matched release markers, self-canonical, form endpoint and phone links. Receipt, mobile visual rendering and Google indexing/ranking unverified."
+      },
       "market": "Claremont, California — washer and dryer pickup",
       "hypothesis": "Condense one repeated instruction paragraph in the route connections section, preserving testability guidance and all existing links and customer intake information.",
       "pagesChanged": [
