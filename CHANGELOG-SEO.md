@@ -1,5 +1,12 @@
 # SEO change and decision register
 
+## 2026-11-29 — California five-page recovery production verification (PR #1580)
+
+- Exact reviewed head `21cdc3e131287c5eeffaa4d2ab718c0b824e8f2e`; 60/60 checks passed including CodeRabbit; accountable maintainer explicitly authorized merge. Production commit `91c915537e484d8d82b47c11d3b20ff9fcdf92e2`; [Pages deployment run](https://github.com/free-reliable-appliance-pickup/free-reliable-appliance-pickup-solutions/actions/runs/46222061572) succeeded 2026-11-29 03:50:25 UTC.
+- Verified fresh public HTML on /inland-empire-washer-dryer-pickup/, /upland-washer-dryer-pickup/, /san-bernardino-appliance-pickup/, /claremont-washer-dryer-pickup/ and /glendora-washer-dryer-pickup/: exact new guidance or intrinsic image dimensions, existing form endpoint, telephone links and self-canonical. Claremont 1152×1536; Glendora 1536×2048. No measured CLS claim.
+- Observation starts 2026-11-29 UTC; existing December 31 evaluation gate remains. Compare finalized Web and Image evidence against registered baselines; no ranking gain assumed. Revert the individual change if a verified customer-impact regression occurs. No fake leads submitted; receipt, mobile visual rendering, Google-selected canonical and ranking impact remain unverified. Superseded #1574, #1575, #1578, #1583 must not merge separately; #1582 remains held.
+
+
 ## 2026-11-23 — San Bernardino County general intake ZIP validation (staged technical correction)
 
 - Live batch audit of 22 priority California general and laundry pages found the county general form lacked the existing five-digit native ZIP format constraint. Add pattern and maxlength to that field only, preserving Formspree, all other controls, service terms, metadata, links, images and active SEO experiments.
