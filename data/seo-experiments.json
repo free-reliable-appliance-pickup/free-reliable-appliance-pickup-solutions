@@ -23,6 +23,46 @@
   },
   "experiments": [
     {
+      "id": "2026-11-28-ontario-laundry-corridor-clarity",
+      "market": "Ontario, California — washer and dryer pickup",
+      "hypothesis": "Replace one market-network paragraph with actionable city-selection guidance without changing links or intake. Effect on Google visibility is uncertain.",
+      "pagesChanged": [
+        "/ontario-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/ontario-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup ontario",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party GSC via Windsor.ai, page-level Web and Image",
+        "webImpressions": 2,
+        "webClicks": 0,
+        "averagePosition": 6,
+        "imageRowsReturned": 0,
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 9,
+          "webClicks": 0,
+          "averagePosition": 6.7778
+        },
+        "caution": "Small samples; no causal conclusion and no image row does not prove absence from image search."
+      },
+      "change": "Replace one paragraph only; preserve every link tag, head, form, image and script.",
+      "successSignals": [
+        "Compare finalized page and exact query Web impressions and clicks; report Image separately.",
+        "Preserve form and navigation.",
+        "Keep, revise or revert after measurement."
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "running",
+      "freezeRule": "Provisional conservative gate; release by Dec 14 only, otherwise extend before merge. Observation begins only after verified production release, with at least 14 days plus 3 days finalization. No speculative edits before evaluation."
+    },
+    {
       "id": "2026-11-28-ca-corona-fullerton-santa-ana-irvine-clarity",
       "market": "California — Corona, Fullerton, Santa Ana, Irvine laundry pickup",
       "hypothesis": "Replace one generic local-access paragraph on each existing page with concrete pickup preparation instructions. Search visibility effect is uncertain.",
