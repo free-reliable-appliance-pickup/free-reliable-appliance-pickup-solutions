@@ -23,6 +23,40 @@
   },
   "experiments": [
     {
+      "id": "2026-11-28-pasadena-statewide-laundry-link",
+      "market": "Pasadena, California — washer and dryer pickup",
+      "hypothesis": "A contextual link from the statewide laundry corridor may help customers and crawlers reach the dedicated Pasadena laundry page.",
+      "pagesChanged": [
+        "/california-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/pasadena-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup Pasadena",
+      "baselinePeriod": {
+        "start": "2026-11-01",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "Google Search Console via Windsor.ai",
+        "targetWebRowsReturned": 0,
+        "targetImageRowsReturned": 0,
+        "sourceWebImpressions": 1,
+        "sourceWebClicks": 0,
+        "sourceWebAveragePosition": 10,
+        "caution": "No returned rows does not establish zero true impressions or deindexing."
+      },
+      "change": "Link the existing Pasadena city name in the statewide corridor list to its dedicated laundry page. No change to city page, other links, intake, photos, metadata or routing.",
+      "successSignals": [
+        "Compare finalized target Web and Image impressions and clicks separately",
+        "Preserve statewide page search visibility and intake",
+        "Confirm destination is index-eligible and the new link works"
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2027-01-18",
+      "preferredReview": "2027-01-21",
+      "status": "proposed",
+      "freezeRule": "Stage only: do not deploy before the existing Pasadena content experiment is evaluated (December 31 or later). Rebaseline before deployment and set observation gate at least 14 days after actual publication plus 3 days for finalization."
+    },
+    {
       "id": "2026-11-27-ca-four-laundry-clarity-pilot",
       "market": "Pasadena, Pomona, Long Beach and Fresno — California washer and dryer pickup",
       "hypothesis": "Condense one overlapping information section per page, retaining distinct local and equipment guidance; measure whether customer clarity and search discovery improve.",
