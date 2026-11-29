@@ -12755,6 +12755,14 @@
       "pages": [
         "/corona-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "type": "verified locality correction",
+      "reason": "Corrected the West Covina washer/dryer H2 from Central Valley to San Gabriel Valley, matching its actual location and existing page context. Only the heading changed; metadata, form, photos, links, contact and existing experiments unchanged.",
+      "pages": [
+        "/west-covina-washer-dryer-pickup/"
+      ]
     }
   ]
 }
