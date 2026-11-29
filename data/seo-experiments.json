@@ -23,6 +23,77 @@
   },
   "experiments": [
     {
+      "id": "2026-11-28-ca-corona-fullerton-santa-ana-irvine-clarity",
+      "market": "California — Corona, Fullerton, Santa Ana, Irvine laundry pickup",
+      "hypothesis": "Replace one generic local-access paragraph on each existing page with concrete pickup preparation instructions. Search visibility effect is uncertain.",
+      "pagesChanged": [
+        "/corona-washer-dryer-pickup/",
+        "/fullerton-washer-dryer-pickup/",
+        "/santa-ana-washer-dryer-pickup/",
+        "/irvine-washer-dryer-pickup/"
+      ],
+      "protectedOwners": [
+        "/corona-washer-dryer-pickup/",
+        "/fullerton-washer-dryer-pickup/",
+        "/santa-ana-washer-dryer-pickup/",
+        "/irvine-washer-dryer-pickup/"
+      ],
+      "ownerQuery": "free washer and dryer pickup + each respective city",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party GSC via Windsor.ai, page-level Web and Image",
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28"
+        },
+        "cities": [
+          {
+            "city": "corona",
+            "previousWebImpressions": 4,
+            "recentWebImpressions": null,
+            "recentWebClicks": null,
+            "imageRowsReturned": 0
+          },
+          {
+            "city": "fullerton",
+            "previousWebImpressions": 1,
+            "recentWebImpressions": null,
+            "recentWebClicks": null,
+            "imageRowsReturned": 0
+          },
+          {
+            "city": "santa-ana",
+            "previousWebImpressions": null,
+            "recentWebImpressions": null,
+            "recentWebClicks": null,
+            "imageRowsReturned": 0
+          },
+          {
+            "city": "irvine",
+            "previousWebImpressions": 4,
+            "recentWebImpressions": 1,
+            "recentWebClicks": 0,
+            "imageRowsReturned": 0
+          }
+        ],
+        "caution": "Null means no reported row, not zero actual impressions or proof of deindexing. Small samples and no causal claim."
+      },
+      "change": "One local-access paragraph per page only; preserve all head, forms, scripts, images and links.",
+      "successSignals": [
+        "Compare finalized Web page and owner-query impressions and clicks, report Image separately.",
+        "Preserve intake and navigation; evaluate each city separately.",
+        "Keep, revise or revert after evidence."
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "running",
+      "freezeRule": "Provisional gate; release by Dec 14 only, otherwise extend before merge. Start observation at verified production deployment and allow at least 14 days plus 3 days finalization."
+    },
+    {
       "id": "2026-11-27-inland-empire-laundry-clarity",
       "productionDeployment": {
         "verifiedAt": "2026-11-29T03:50:25Z",
