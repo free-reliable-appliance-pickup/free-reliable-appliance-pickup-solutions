@@ -23,6 +23,45 @@
   },
   "experiments": [
     {
+      "id": "2026-11-29-sgv-ie-corridor-customer-consolidation",
+      "market": "San Gabriel Valley–Inland Empire regional appliance pickup",
+      "hypothesis": "Consolidate repeated routing guidance and replace search-facing heading with customer location choice; keep regional role and city handoffs clear. Search effect uncertain.",
+      "pagesChanged": [
+        "/san-gabriel-inland-empire-appliance-pickup/"
+      ],
+      "protectedOwner": "/san-gabriel-inland-empire-appliance-pickup/",
+      "ownerQuery": "free appliance pickup san gabriel valley inland empire",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "GSC Web via Windsor.ai",
+        "webImpressions": null,
+        "webClicks": null,
+        "averagePosition": null,
+        "note": "No returned row for exact page; not proof of deindexing.",
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 18,
+          "webClicks": 0,
+          "averagePosition": 8.1111
+        }
+      },
+      "change": "Consolidate one repeated no-link section into existing access note; customer-facing heading and opening text. Preserve all anchors and links, form, head, images, scripts and sitemap. Prior Oct 4 gate elapsed; sparse evidence does not establish causation.",
+      "successSignals": [
+        "Compare finalized page and corridor query impressions and clicks",
+        "Check broad city queries select city owners and existing regional owners remain discoverable",
+        "Retain form and link integrity"
+      ],
+      "lastChanged": "2026-11-29",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "proposed",
+      "freezeRule": "Observation starts after verified production deployment; extend gate if fewer than 14 observation days plus 3 finalization days."
+    },
+    {
       "id": "2026-11-28-west-covina-laundry-request-clarity",
       "market": "West Covina, California — washer and dryer pickup",
       "hypothesis": "Replace one internal-facing market-network paragraph with direct customer request guidance to clarify laundry versus mixed appliance pickup. Search impact uncertain.",
