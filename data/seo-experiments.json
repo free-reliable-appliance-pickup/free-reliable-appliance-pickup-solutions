@@ -23,6 +23,84 @@
   },
   "experiments": [
     {
+      "id": "2026-11-28-west-covina-laundry-request-clarity",
+      "market": "West Covina, California — washer and dryer pickup",
+      "hypothesis": "Replace one internal-facing market-network paragraph with direct customer request guidance to clarify laundry versus mixed appliance pickup. Search impact uncertain.",
+      "pagesChanged": [
+        "/west-covina-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/west-covina-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup west covina",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party GSC via Windsor.ai, page-level Google Web",
+        "webImpressions": 1,
+        "webClicks": 0,
+        "averagePosition": 6,
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 4,
+          "webClicks": 0,
+          "averagePosition": 11.25
+        },
+        "caution": "Very sparse observations; no causal or ranking conclusion."
+      },
+      "change": "Replace exactly one body paragraph; preserve all forms, links, images, heading tags, metadata and scripts.",
+      "successSignals": [
+        "Compare finalized page and exact owner query Web impressions and clicks.",
+        "Verify no change to request routing or page ownership.",
+        "Keep, revise or revert after observation."
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "proposed",
+      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization."
+    },
+    {
+      "id": "2026-11-28-los-angeles-laundry-request-clarity",
+      "market": "Los Angeles, California — washer and dryer pickup",
+      "hypothesis": "Replace one internal-facing market-network paragraph with direct customer request guidance to clarify laundry versus mixed appliance pickup. Search impact uncertain.",
+      "pagesChanged": [
+        "/los-angeles-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/los-angeles-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup los angeles",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party GSC via Windsor.ai, page-level Google Web",
+        "webImpressions": 1,
+        "webClicks": 0,
+        "averagePosition": 7,
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 2,
+          "webClicks": 0,
+          "averagePosition": 9
+        },
+        "caution": "Very sparse observations; no causal or ranking conclusion."
+      },
+      "change": "Replace exactly one body paragraph; preserve all forms, links, images, heading tags, metadata and scripts.",
+      "successSignals": [
+        "Compare finalized page and exact owner query Web impressions and clicks.",
+        "Verify no change to request routing or page ownership.",
+        "Keep, revise or revert after observation."
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "proposed",
+      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization."
+    },
+    {
       "id": "2026-11-28-ontario-laundry-corridor-clarity",
       "market": "Ontario, California — washer and dryer pickup",
       "hypothesis": "Replace one market-network paragraph with actionable city-selection guidance without changing links or intake. Effect on Google visibility is uncertain.",
