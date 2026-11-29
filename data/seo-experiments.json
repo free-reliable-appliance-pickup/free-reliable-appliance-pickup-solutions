@@ -12643,6 +12643,15 @@
       "pages": [
         "/west-covina-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "type": "verified image layout correction",
+      "reason": "Added only width and height attributes to existing Claremont and Glendora laundry hero images, using JPEG start-of-frame dimensions (Claremont 1152×1536, Glendora 1536×2048). No image, metadata, content, links, form or routing changes. Actual layout-shift benefit unmeasured.",
+      "pages": [
+        "/claremont-washer-dryer-pickup/",
+        "/glendora-washer-dryer-pickup/"
+      ]
     }
   ]
 }
