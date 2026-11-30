@@ -58,8 +58,8 @@
       "lastChanged": "2026-11-29",
       "evaluateNotBefore": "2027-01-03",
       "preferredReview": "2027-01-06",
-      "status": "proposed",
-      "freezeRule": "Observation starts after verified production deployment; extend gate if fewer than 14 observation days plus 3 finalization days."
+      "status": "running",
+      "freezeRule": "The running status activates the existing edit guard upon merge to main; it does not assert deployment or start the measurement window. Start observation only after verifying the production deployment and recording its date. If the deployment is delayed past December 17, 2026, or the gate otherwise leaves fewer than 14 full observation days plus 3 finalization days, extend evaluateNotBefore and preferredReview in a registry-only reviewed change before any further substantive page edits."
     },
     {
       "id": "2026-11-28-west-covina-laundry-request-clarity",
