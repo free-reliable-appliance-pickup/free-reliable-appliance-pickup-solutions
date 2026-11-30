@@ -20,6 +20,7 @@ jobs:
           import os, subprocess, xml.etree.ElementTree as ET
           from html.parser import HTMLParser
           from pathlib import Path
+          from urllib.parse import urlsplit, unquote
 
           base = os.environ['BASE_SHA']
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
@@ -29,6 +30,34 @@ jobs:
               return git('show', base + ':' + path)
           def sitemap_urls(raw):
               return {x.text.strip() for x in ET.fromstring(raw).iter(ns+'loc') if x.text}
+          def sitemap_path(url):
+              u = urlsplit(url.strip())
+              if u.scheme != 'https' or u.netloc != 'freereliableappliancepickup.com' or u.query or u.fragment:
+                  raise ValueError('Unsupported advertised sitemap: '+url)
+              p = unquote(u.path).lstrip('/')
+              if not p or any(part in ('', '.', '..') for part in p.split('/')):
+                  raise ValueError('Invalid sitemap path: '+url)
+              return p
+          def advertised(raw):
+              return {sitemap_path(line.split(':',1)[1].split('#',1)[0]) for line in raw.splitlines()
+                      if line.partition(':')[0].strip().lower() == 'sitemap'}
+          def inventory(paths, read):
+              roots = {p for p in paths if '/' not in p and p.startswith('sitemap') and p.endswith('.xml')}
+              pending = roots | advertised(read('robots.txt'))
+              seen, urls = set(), set()
+              while pending:
+                  p = pending.pop()
+                  if p in seen:
+                      continue
+                  seen.add(p)
+                  root = ET.fromstring(read(p))
+                  if root.tag == ns+'sitemapindex':
+                      pending |= {sitemap_path(x.text) for x in root.iter(ns+'loc') if x.text} - seen
+                  elif root.tag == ns+'urlset':
+                      urls |= sitemap_urls(read(p))
+                  else:
+                      raise ValueError('Unexpected sitemap root: '+p)
+              return urls
           def approvals(raw):
               return {x.strip() for x in raw.splitlines() if x.strip() and not x.lstrip().startswith('#')}
           class Robots(HTMLParser):
@@ -51,19 +80,25 @@ jobs:
           assert added(approvals('a\n# comment'), approvals('a\nb')) == ['b']
           assert not indexable('<meta content="noindex, follow" name="robots">')
           assert indexable('<meta name="robots" content="index, follow">')
-          print('PASS: six fixture assertions')
+          assert advertised('Sitemap: https://freereliableappliancepickup.com/extra/inventory.xml') == {'extra/inventory.xml'}
+          fixture = {'robots.txt':'Sitemap: https://freereliableappliancepickup.com/extra.xml',
+                     'extra.xml': '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://freereliableappliancepickup.com/nested.xml</loc></sitemap></sitemapindex>',
+                     'nested.xml':'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://freereliableappliancepickup.com/example/</loc></url></urlset>'}
+          assert inventory(set(fixture), fixture.__getitem__) == {'https://freereliableappliancepickup.com/example/'}
+          assert 'café/index.html' in 'café/index.html\0'.split('\0')
+          print('PASS: nine fixture assertions')
           names = ('data/approved-indexable-locations.txt', 'data/approved-indexable-service-pages.txt')
-          old_maps = [p for p in git('ls-tree','--name-only',base).splitlines() if p.startswith('sitemap') and p.endswith('.xml')]
-          new_maps = sorted(str(p) for p in Path('.').glob('sitemap*.xml'))
-          old_urls = set().union(*(sitemap_urls(prior(p)) for p in old_maps))
-          new_urls = set().union(*(sitemap_urls(Path(p).read_text()) for p in new_maps))
+          old_paths = set(git('ls-tree','-r','--name-only','-z',base).split('\0'))
+          new_paths = set(git('ls-files','-z').split('\0'))
+          old_urls = inventory(old_paths, prior)
+          new_urls = inventory(new_paths, lambda p: Path(p).read_text())
           assert old_urls and new_urls, 'Empty sitemap inventory'
           problems = ['NEW SITEMAP URL '+x for x in added(old_urls,new_urls)]
           for p in names:
-              before = approvals(prior(p))
-              after = approvals(Path(p).read_text())
+              before = approvals(prior(p)) if p in old_paths else set()
+              after = approvals(Path(p).read_text()) if p in new_paths else set()
               problems += ['NEW APPROVAL '+p+' '+x for x in added(before,after)]
-          changed = git('diff','--name-only','--diff-filter=AMR',base,'HEAD').splitlines()
+          changed = git('diff','--name-only','-z','--diff-filter=AMR',base,'HEAD').split('\0')
           checked = 0
           for p in changed:
               if not p.lower().endswith(('.html', '.htm')) or not Path(p).is_file():
