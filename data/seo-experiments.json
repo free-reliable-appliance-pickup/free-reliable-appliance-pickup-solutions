@@ -23,6 +23,38 @@
   },
   "experiments": [
     {
+      "id": "2026-11-30-riverside-laundry-customer-consolidation",
+      "market": "Riverside, California — washer and dryer pickup",
+      "hypothesis": "Consolidating repeated laundry testing/access guidance and replacing internal-facing network wording with a practical mixed-load handoff may clarify laundry intent without affecting customer intake. Search impact uncertain.",
+      "pagesChanged": [
+        "/riverside-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/riverside-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup riverside",
+      "baselinePeriod": {
+        "start": "2026-10-31",
+        "end": "2026-11-27"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai",
+        "webImpressions": 1,
+        "webClicks": 0,
+        "averagePosition": 5,
+        "queryNote": "Nov 1–27 washer and dryer removal riverside appeared on general city page 3 impressions, 0 clicks, avg 14.33; no returned dedicated laundry query row. Sparse evidence, no causal conclusion."
+      },
+      "change": "Replace network section heading and opening paragraph with direct customer mixed-load guidance; remove one repeated no-link testing paragraph already covered earlier. Preserve exact head, forms, links, images and scripts. No indexing, routing or sitemap changes.",
+      "successSignals": [
+        "Compare finalized laundry page and owner-query impressions and clicks against baseline and general city page.",
+        "Verify customer request routes remain unchanged.",
+        "Keep, revise or revert after observation."
+      ],
+      "lastChanged": "2026-11-30",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "running",
+      "freezeRule": "Running status activates guard on merge; observation begins only after verified production deployment. If deployment leaves fewer than 14 full observation days plus 3 finalization days before review, extend dates in a separately reviewed registry-only change before further substantive edits or evaluation."
+    },
+    {
       "id": "2026-11-29-sgv-ie-corridor-customer-consolidation",
       "market": "San Gabriel Valley–Inland Empire regional appliance pickup",
       "hypothesis": "Consolidate repeated routing guidance and replace search-facing heading with customer location choice; keep regional role and city handoffs clear. Search effect uncertain.",
