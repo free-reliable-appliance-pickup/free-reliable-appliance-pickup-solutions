@@ -43,20 +43,27 @@ jobs:
                       if line.partition(':')[0].strip().lower() == 'sitemap'}
           def inventory(paths, read):
               roots = {p for p in paths if '/' not in p and p.startswith('sitemap') and p.endswith('.xml')}
-              pending = roots | advertised(read('robots.txt'))
+              pending = roots | (advertised(read('robots.txt')) if 'robots.txt' in paths else set())
+              if not pending:
+                  raise ValueError('No sitemap source discovered')
               seen, urls = set(), set()
+              urlsets = 0
               while pending:
                   p = pending.pop()
                   if p in seen:
                       continue
                   seen.add(p)
-                  root = ET.fromstring(read(p))
+                  raw = read(p)
+                  root = ET.fromstring(raw)
                   if root.tag == ns+'sitemapindex':
                       pending |= {sitemap_path(x.text) for x in root.iter(ns+'loc') if x.text} - seen
                   elif root.tag == ns+'urlset':
-                      urls |= sitemap_urls(read(p))
+                      urlsets += 1
+                      urls |= sitemap_urls(raw)
                   else:
                       raise ValueError('Unexpected sitemap root: '+p)
+              if not urlsets:
+                  raise ValueError('No sitemap URL set discovered')
               return urls
           def approvals(raw):
               return {x.strip() for x in raw.splitlines() if x.strip() and not x.lstrip().startswith('#')}
@@ -86,13 +93,23 @@ jobs:
                      'nested.xml':'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://freereliableappliancepickup.com/example/</loc></url></urlset>'}
           assert inventory(set(fixture), fixture.__getitem__) == {'https://freereliableappliancepickup.com/example/'}
           assert 'café/index.html' in 'café/index.html\0'.split('\0')
-          print('PASS: nine fixture assertions')
+          empty = {'sitemap.xml':'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>'}
+          assert inventory(set(empty), empty.__getitem__) == set()
+          def rejects_inventory(files, error):
+              try:
+                  inventory(set(files), files.__getitem__)
+              except error:
+                  return True
+              return False
+          assert rejects_inventory({}, ValueError)
+          assert rejects_inventory({'robots.txt':'Sitemap: https://freereliableappliancepickup.com/missing.xml'}, KeyError)
+          assert rejects_inventory({'sitemap.xml':'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>'}, ValueError)
+          print('PASS: thirteen fixture assertions')
           names = ('data/approved-indexable-locations.txt', 'data/approved-indexable-service-pages.txt')
           old_paths = set(git('ls-tree','-r','--name-only','-z',base).split('\0'))
           new_paths = set(git('ls-files','-z').split('\0'))
           old_urls = inventory(old_paths, prior)
           new_urls = inventory(new_paths, lambda p: Path(p).read_text())
-          assert old_urls and new_urls, 'Empty sitemap inventory'
           problems = ['NEW SITEMAP URL '+x for x in added(old_urls,new_urls)]
           for p in names:
               before = approvals(prior(p)) if p in old_paths else set()
