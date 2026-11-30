@@ -1,0 +1,88 @@
+name: Doorway Recovery Expansion Freeze
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reject newly indexable URLs during recovery
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          base = os.environ['BASE_SHA']
+          ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True)
+          def prior(path):
+              return git('show', base + ':' + path)
+          def sitemap_urls(raw):
+              return {x.text.strip() for x in ET.fromstring(raw).iter(ns+'loc') if x.text}
+          def approvals(raw):
+              return {x.strip() for x in raw.splitlines() if x.strip() and not x.lstrip().startswith('#')}
+          class Robots(HTMLParser):
+              noindex = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'meta' and (a.get('name') or '').lower() in ('robots', 'googlebot'):
+                      self.noindex |= any(t.strip().lower() in ('noindex','none') for t in (a.get('content') or '').split(','))
+          def indexable(raw):
+              p = Robots()
+              p.feed(raw)
+              return not p.noindex
+          def added(before, after):
+              return sorted(after-before)
+          # Positive and negative fixtures: unchanged, reduction, replacement,
+          # service allowlist addition, and robots attribute-order handling.
+          assert added({'a','b'}, {'a','b'}) == []
+          assert added({'a','b'}, {'a'}) == []
+          assert added({'a','b'}, {'a','c'}) == ['c']
+          assert added(approvals('a\n# comment'), approvals('a\nb')) == ['b']
+          assert not indexable('<meta content="noindex, follow" name="robots">')
+          assert indexable('<meta name="robots" content="index, follow">')
+          print('PASS: six fixture assertions')
+          names = ('data/approved-indexable-locations.txt', 'data/approved-indexable-service-pages.txt')
+          old_maps = [p for p in git('ls-tree','--name-only',base).splitlines() if p.startswith('sitemap') and p.endswith('.xml')]
+          new_maps = sorted(str(p) for p in Path('.').glob('sitemap*.xml'))
+          old_urls = set().union(*(sitemap_urls(prior(p)) for p in old_maps))
+          new_urls = set().union(*(sitemap_urls(Path(p).read_text()) for p in new_maps))
+          assert old_urls and new_urls, 'Empty sitemap inventory'
+          problems = ['NEW SITEMAP URL '+x for x in added(old_urls,new_urls)]
+          for p in names:
+              before = approvals(prior(p))
+              after = approvals(Path(p).read_text())
+              problems += ['NEW APPROVAL '+p+' '+x for x in added(before,after)]
+          changed = git('diff','--name-only','--diff-filter=AMR',base,'HEAD').splitlines()
+          checked = 0
+          for p in changed:
+              if not (p=='index.html' or p.endswith('/index.html')) or not Path(p).is_file():
+                  continue
+              checked += 1
+              if not indexable(Path(p).read_text(errors='replace')):
+                  continue
+              try:
+                  old = prior(p)
+              except subprocess.CalledProcessError:
+                  old = None
+              if old is None or not indexable(old):
+                  problems.append('NEWLY INDEXABLE HTML '+p)
+          print('Sitemap union:',len(old_urls),'before;',len(new_urls),'after')
+          print('Changed HTML checked:',checked)
+          print('New exposure violations:',len(problems))
+          for p in problems:
+              print(p)
+          if problems:
+              raise SystemExit('Doorway recovery freeze: additions require a separately reviewed policy change.')
+          print('PASS: no newly exposed URLs detected by the freeze.')
+          PY
