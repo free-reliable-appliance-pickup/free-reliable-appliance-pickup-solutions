@@ -1,5 +1,11 @@
 # SEO change and decision register
 
+## 2026-11-29 — Proposed Southeast LA laundry doorway recovery pilot (draft only)
+
+- Issue #278; September Search Central community warning; source audit run 46346261989. Six candidate pages: /cudahy-washer-dryer-pickup/, /bell-washer-dryer-pickup/, /bell-gardens-washer-dryer-pickup/, /commerce-washer-dryer-pickup/, /huntington-park-washer-dryer-pickup/, /south-gate-washer-dryer-pickup/. Repeated long paragraphs 56–69%; historical GSC web/image data extremely sparse, no recorded clicks in reviewed interval. This is a risk-based proposal, not a confirmed Google penalty or ranking experiment.
+- High-risk proposed exposure reduction: only robots meta on six HTML pages, both approved registries, main and image sitemaps. Keep existing HTML content, form, phone, customer routing, local guidance and inbound links so direct customer access remains available. County laundry intake is an existing alternative; no redirect or canonical change. No actual deployment, no Google index change, no lead-delivery test.
+- Blocked from release until confirmed market coverage, independent review, relevant fixed-location/device SERP and query evidence or a documented approved non-ranking policy exception, full dependencies and image regeneration checks, explicit owner approval, and rollback test. Rollback: revert complete pilot diff including all affected files; preserve customer-facing paths throughout. No production or ranking claim.
+
 ## 2026-11-29 — California five-page recovery production verification (PR #1580)
 
 - Exact reviewed head `21cdc3e131287c5eeffaa4d2ab718c0b824e8f2e`; 60/60 checks passed including CodeRabbit; accountable maintainer explicitly authorized merge. Production commit `91c915537e484d8d82b47c11d3b20ff9fcdf92e2`; [Pages deployment run](https://github.com/free-reliable-appliance-pickup/free-reliable-appliance-pickup-solutions/actions/runs/46222061572) succeeded 2026-11-29 03:50:25 UTC.
