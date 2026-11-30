@@ -42,7 +42,14 @@ jobs:
               return {sitemap_path(line.split(':',1)[1].split('#',1)[0]) for line in raw.splitlines()
                       if line.partition(':')[0].strip().lower() == 'sitemap'}
           def inventory(paths, read):
-              roots = {p for p in paths if '/' not in p and p.startswith('sitemap') and p.endswith('.xml')}
+              # Discover unadvertised, arbitrarily named and nested XML sitemaps too.
+              # Fail closed on malformed XML rather than silently overlooking a sitemap.
+              roots = set()
+              for p in sorted(paths):
+                  if p.lower().endswith('.xml'):
+                      root = ET.fromstring(read(p))
+                      if root.tag in (ns+'urlset', ns+'sitemapindex'):
+                          roots.add(p)
               pending = roots | (advertised(read('robots.txt')) if 'robots.txt' in paths else set())
               if not pending:
                   raise ValueError('No sitemap source discovered')
@@ -104,7 +111,13 @@ jobs:
           assert rejects_inventory({}, ValueError)
           assert rejects_inventory({'robots.txt':'Sitemap: https://freereliableappliancepickup.com/missing.xml'}, KeyError)
           assert rejects_inventory({'sitemap.xml':'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>'}, ValueError)
-          print('PASS: thirteen fixture assertions')
+          nested = {**empty, 'extra/inventory.xml': fixture['nested.xml'],
+                    'unrelated.xml': '<settings/>'}
+          assert inventory(set(nested), nested.__getitem__) == {'https://freereliableappliancepickup.com/example/'}
+          assert added(inventory(set(empty), empty.__getitem__), inventory(set(nested), nested.__getitem__)) == ['https://freereliableappliancepickup.com/example/']
+          assert rejects_inventory({'other.xml':'<settings/>'}, ValueError)
+          assert rejects_inventory({**empty, 'extra/broken.xml':'<urlset'}, ET.ParseError)
+          print('PASS: seventeen fixture assertions')
           names = ('data/approved-indexable-locations.txt', 'data/approved-indexable-service-pages.txt')
           old_paths = set(git('ls-tree','-r','--name-only','-z',base).split('\0'))
           new_paths = set(git('ls-files','-z').split('\0'))
