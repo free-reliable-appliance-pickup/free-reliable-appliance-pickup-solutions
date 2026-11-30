@@ -41,8 +41,6 @@ beaumont-washer-dryer-pickup
 beaverton-appliance-pickup
 bell-appliance-pickup
 bell-gardens-appliance-pickup
-bell-gardens-washer-dryer-pickup
-bell-washer-dryer-pickup
 bellflower-appliance-pickup
 bellflower-washer-dryer-pickup
 berkeley-appliance-pickup
@@ -102,7 +100,6 @@ columbus-appliance-pickup
 colton-appliance-pickup
 colton-washer-dryer-pickup
 commerce-appliance-pickup
-commerce-washer-dryer-pickup
 commercial-appliance-pickup-locations
 commercial-laundry-appliance-pickup
 commercial-refrigeration-appliance-pickup
@@ -121,7 +118,6 @@ coto-de-caza-washer-dryer-pickup
 covina-appliance-pickup
 covina-washer-dryer-pickup
 cudahy-appliance-pickup
-cudahy-washer-dryer-pickup
 culver-city-appliance-pickup
 culver-city-washer-dryer-pickup
 cypress-appliance-pickup
@@ -210,7 +206,6 @@ hotel-hospitality-appliance-pickup
 huntington-beach-appliance-pickup
 huntington-beach-washer-dryer-pickup
 huntington-park-appliance-pickup
-huntington-park-washer-dryer-pickup
 idaho-appliance-pickup
 imperial-beach-appliance-pickup
 imperial-beach-washer-dryer-pickup
@@ -479,7 +474,6 @@ solana-beach-washer-dryer-pickup
 south-el-monte-appliance-pickup
 south-el-monte-washer-dryer-pickup
 south-gate-appliance-pickup
-south-gate-washer-dryer-pickup
 south-orange-county-appliance-pickup
 south-orange-county-washer-dryer-pickup
 south-pasadena-appliance-pickup
