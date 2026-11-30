@@ -66,7 +66,7 @@ jobs:
           changed = git('diff','--name-only','--diff-filter=AMR',base,'HEAD').splitlines()
           checked = 0
           for p in changed:
-              if not (p=='index.html' or p.endswith('/index.html')) or not Path(p).is_file():
+              if not p.lower().endswith(('.html', '.htm')) or not Path(p).is_file():
                   continue
               checked += 1
               if not indexable(Path(p).read_text(errors='replace')):
