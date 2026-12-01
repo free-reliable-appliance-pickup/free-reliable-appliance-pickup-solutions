@@ -40,11 +40,13 @@
         "webImpressions": 1,
         "webClicks": 0,
         "averagePosition": 5,
-        "queryNote": "Nov 1–27 washer and dryer removal riverside appeared on general city page 3 impressions, 0 clicks, avg 14.33; no returned dedicated laundry query row. Sparse evidence, no causal conclusion."
+        "scopeNote": "Metrics above are for the dedicated laundry page, not its owner query.",
+        "ownerQueryBaseline": {"webImpressions": null, "webClicks": null, "averagePosition": null, "note": "Exact owner-query baseline unavailable; do not calculate query-level change from page metrics."},
+        "queryNote": "Nov 1–27 washer and dryer removal riverside appeared on general city page 3 impressions, 0 clicks, avg 14.33; no returned dedicated laundry query row. This is a different query from ownerQuery. Sparse evidence, no causal conclusion."
       },
       "change": "Replace network section heading and opening paragraph with direct customer mixed-load guidance; remove one repeated no-link testing paragraph already covered earlier. Preserve exact head, forms, links, images and scripts. No indexing, routing or sitemap changes.",
       "successSignals": [
-        "Compare finalized laundry page and owner-query impressions and clicks against baseline and general city page.",
+        "Compare finalized laundry page impressions and clicks against the page-level baseline; examine general city page separately. Report owner-query observations descriptively unless an independent exact-query baseline is recovered.",
         "Verify customer request routes remain unchanged.",
         "Keep, revise or revert after observation."
       ],
