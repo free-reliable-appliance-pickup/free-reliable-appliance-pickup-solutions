@@ -1,0 +1,72 @@
+name: Isolated pinned laundry hero QA 1591
+on:
+  pull_request:
+    branches: [ca-preserve-existing-laundry-hero-dimensions-20261128]
+    paths: ['.github/workflows/isolated-laundry-hero-1591.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ad09cd380653ee8eadff26d0a1fa7af3dd890ba7
+          persist-credentials: false
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Verify unchanged photos and dimensions in pinned pages
+        run: |
+          python - <<'PY'
+          import http.server, threading, subprocess, json
+          from playwright.sync_api import sync_playwright
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() == 'ad09cd380653ee8eadff26d0a1fa7af3dd890ba7'
+          cases = [
+              ('claremont-washer-dryer-pickup','/assets/laundry/original-user-heroes/1000274700(10).jpg',1152,1536),
+              ('glendora-washer-dryer-pickup','/assets/laundry/original-user-heroes/IMG-20240822-WA0002.jpg',1536,2048),
+              ('corona-washer-dryer-pickup','/assets/laundry/original-user-heroes/1000261196(3).jpg',1536,1536)]
+          server = http.server.ThreadingHTTPServer(('127.0.0.1',0), http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}'
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              for slug,src,w,h in cases:
+                  for width in (360,390):
+                      page=b.new_page(viewport={'width':width,'height':800},is_mobile=True,has_touch=True)
+                      page.route('**/*',lambda r:r.continue_() if r.request.method in ('GET','HEAD') and r.request.url.startswith(origin+'/') else r.abort())
+                      page.add_init_script("document.addEventListener('submit',e=>e.preventDefault(),true)")
+                      res=page.goto(origin+'/'+slug+'/',wait_until='load')
+                      page.wait_for_timeout(1200)
+                      actual=page.locator('.site-hero-art img').evaluate("""i=>({src:i.getAttribute('src'),width:i.getAttribute('width'),height:i.getAttribute('height'),loaded:i.complete&&i.naturalWidth>0,hero:i.dataset.fullResolutionHero})""")
+                      print(json.dumps({'slug':slug,'viewport':width,**actual}),flush=True)
+                      assert res.status==200 and actual['src']==src and actual['width']==str(w) and actual['height']==str(h) and actual['loaded'] and actual['hero']=='1'
+                      page.close()
+              for mode in ('fallback','mapped','general'):
+                  page=b.new_page(viewport={'width':390,'height':800})
+                  slug='fixture-appliance-pickup' if mode=='general' else 'fixture-washer-dryer-pickup'
+                  def route(r):
+                      u=r.request.url
+                      if r.request.method not in ('GET','HEAD') or not u.startswith(origin+'/'): return r.abort()
+                      if u==origin+'/'+slug+'/':
+                          return r.fulfill(content_type='text/html',body='<div class="site-hero-art"><img src="/old.jpg?full-res-fallback=old" width="400" height="300"></div><script src="/assets/premium-sharp-hero-fix.js"></script>')
+                      if 'premium-user-heroes.json' in u:
+                          return r.fulfill(json={'/'+slug+'/':{'src':'mapped.jpg'}} if mode=='mapped' else {})
+                      if '/assets/premium-sharp-hero-fix.js' in u: return r.continue_()
+                      return r.fulfill(content_type='image/svg+xml',body='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>')
+                  page.route('**/*',route)
+                  page.goto(origin+'/'+slug+'/',wait_until='load')
+                  page.wait_for_timeout(1200)
+                  actual=page.locator('img').evaluate("""i=>({src:i.getAttribute('src'),width:i.getAttribute('width'),height:i.getAttribute('height')})""")
+                  print(json.dumps({'fixture':mode,**actual}),flush=True)
+                  if mode=='general':
+                      assert actual=={'src':'/old.jpg?full-res-fallback=old','width':'400','height':'300'}
+                  else:
+                      assert actual['width'] is None and actual['height'] is None
+                      assert ('mapped.jpg?exact-user-hero=' if mode=='mapped' else 'full-res-fallback=20260917c') in actual['src']
+                  page.close()
+              b.close()
+          server.shutdown()
+          PY
