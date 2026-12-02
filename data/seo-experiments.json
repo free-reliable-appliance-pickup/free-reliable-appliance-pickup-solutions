@@ -39,7 +39,7 @@
       "baseline": {
         "dataSource": "Finalized GSC via SMEPost; no page or exact-query row returned. Public web discovery confirmed existing page; not a local Google ranking measurement."
       },
-      "change": "Replace one routing paragraph and remove one redundant link-free routing section; preserve all links, metadata, photos, forms and scripts.",
+      "change": "Replace one routing paragraph and remove one redundant link-free routing section; preserve all links, metadata, photos, forms and scripts. Replace existing priority-city grouping with an alphabetical direct-link directory of 83 existing sitemap-listed city pages, preserving all prior anchors and regional links. City catalog membership is not proof of service availability; keep conditional request disclosure.",
       "successSignals": [
         "Relevant Google Web impressions and clicks accrue to the dedicated regional page without reducing city owner visibility or image visibility."
       ],
