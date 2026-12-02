@@ -75,10 +75,20 @@ jobs:
           missing=sorted(expected-actual)
           extra=sorted(url for url in actual if url.startswith(BASE) and url[len(BASE):].strip('/') not in approved)
           foreign=sorted(url for url in actual if not url.startswith(BASE))
+          # Approved slugs may intentionally be noindex or no longer have a page.
+          # Approval alone does not make them eligible for sitemap publication.
+          def approved_but_ineligible(actual_urls, expected_urls, approved_slugs):
+              return sorted(url for url in actual_urls-expected_urls
+                            if url.startswith(BASE) and url[len(BASE):].strip('/') in approved_slugs)
+          assert approved_but_ineligible({BASE+'active/', BASE+'retired/'}, {BASE+'active/'}, {'active','retired'}) == [BASE+'retired/']
+          assert approved_but_ineligible({BASE+'active/'}, {BASE+'active/'}, {'active','retired'}) == []
+          assert approved_but_ineligible({BASE+'unapproved/'}, set(), {'active'}) == []
+          ineligible=approved_but_ineligible(actual, expected, approved)
           errors=[]
           if missing: errors.append('published sitemaps missing: '+', '.join(missing))
           if extra: errors.append('published sitemaps contain unapproved URLs: '+', '.join(extra))
           if foreign: errors.append('published sitemaps contain foreign URLs: '+', '.join(foreign))
+          if ineligible: errors.append('published sitemaps contain approved but non-indexable, missing or noncanonical-path URLs: '+', '.join(ineligible))
           if errors:
               print('\n'.join(errors)); sys.exit(1)
           print(f'PASS: {len(expected)} approved indexable URLs are covered by published sitemaps')
