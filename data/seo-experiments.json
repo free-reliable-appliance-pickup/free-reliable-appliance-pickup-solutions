@@ -23,6 +23,239 @@
   },
   "experiments": [
     {
+      "id": "2026-11-30-riverside-laundry-customer-consolidation",
+      "market": "Riverside, California — washer and dryer pickup",
+      "hypothesis": "Consolidating repeated laundry testing/access guidance and replacing internal-facing network wording with a practical mixed-load handoff may clarify laundry intent without affecting customer intake. Search impact uncertain.",
+      "pagesChanged": [
+        "/riverside-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/riverside-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup riverside",
+      "baselinePeriod": {
+        "start": "2026-10-31",
+        "end": "2026-11-27"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai",
+        "webImpressions": 1,
+        "webClicks": 0,
+        "averagePosition": 5,
+        "scopeNote": "Metrics above are for the dedicated laundry page, not its owner query.",
+        "ownerQueryBaseline": {
+          "webImpressions": null,
+          "webClicks": null,
+          "averagePosition": null,
+          "note": "Exact owner-query baseline unavailable; do not calculate query-level change from page metrics."
+        },
+        "queryNote": "Nov 1–27 washer and dryer removal riverside appeared on general city page 3 impressions, 0 clicks, avg 14.33; no returned dedicated laundry query row. This is a different query from ownerQuery. Sparse evidence, no causal conclusion."
+      },
+      "change": "Replace network section heading and opening paragraph with direct customer mixed-load guidance; remove one repeated no-link testing paragraph already covered earlier. Preserve exact head, forms, links, images and scripts. No indexing, routing or sitemap changes.",
+      "successSignals": [
+        "Compare finalized laundry page impressions and clicks against the page-level baseline; examine general city page separately. Report owner-query observations descriptively unless an independent exact-query baseline is recovered.",
+        "Verify customer request routes remain unchanged.",
+        "Keep, revise or revert after observation."
+      ],
+      "lastChanged": "2026-11-30",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "running",
+      "freezeRule": "Running status activates guard on merge; observation begins only after verified production deployment. If deployment leaves fewer than 14 full observation days plus 3 finalization days before review, extend dates in a separately reviewed registry-only change before further substantive edits or evaluation."
+    },
+    {
+      "id": "2026-12-01-california-statewide-redundant-sections-consolidation",
+      "market": "California statewide appliance pickup",
+      "hypothesis": "Remove four redundant sections while preserving every distinct destination, all original Anaheim and Arcadia anchors, and customer intake; improve navigation clarity. Search effect uncertain.",
+      "pagesChanged": [
+        "/california-appliance-pickup/"
+      ],
+      "protectedOwner": "/california-appliance-pickup/",
+      "ownerQuery": "free appliance pickup california",
+      "baselinePeriod": {
+        "start": "2026-11-02",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai, exact page URL",
+        "webImpressions": null,
+        "webClicks": null,
+        "averagePosition": null,
+        "note": "No returned statewide page row; do not interpret as zero or deindexing. Exact owner-query metrics unavailable.",
+        "observedCityPages": {
+          "anaheim": {
+            "impressions": 8,
+            "clicks": 1,
+            "averagePosition": 14.75
+          },
+          "arcadia": {
+            "impressions": 3,
+            "clicks": 0,
+            "averagePosition": 9.6667
+          }
+        }
+      },
+      "change": "Remove four repetitive sections (SGV/IE city block, hierarchy explanation, Southern California network, duplicate Sacramento block). Anchors 418 to 400, 272 distinct normalized destinations retained; no changes to head, intake, phone, images, scripts or sitemap within this draft.",
+      "successSignals": [
+        "Verify production navigation and unchanged form and phone routing without sending submissions.",
+        "Compare finalized statewide Web page metrics and Anaheim/Arcadia page impressions and clicks; do not compute percentage changes from unavailable baselines.",
+        "Record keep/revise/revert decision; no causal ranking claim."
+      ],
+      "lastChanged": "2026-12-01",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "running",
+      "freezeRule": "Draft registry entry only until authorized merge. Observation starts only after verified deployment. Extend review dates if fewer than 14 full observation days plus 3 finalization days remain. No substantive statewide edits during observation except verified technical, factual, contact, indexability or safety corrections. Reconcile concurrent PR #1604 and confirm final source and release policy before deployment."
+    },
+    {
+      "id": "2026-12-01-homepage-structural-consolidation",
+      "market": "National homepage with California priority routes",
+      "hypothesis": "Consolidate duplicated geographic and service navigation and bring the existing pickup form earlier to make the homepage easier for customers to use and clarify its national role. Search impact uncertain.",
+      "pagesChanged": [
+        "/"
+      ],
+      "protectedOwner": "/",
+      "ownerQuery": "free appliance pickup near me",
+      "baselinePeriod": {
+        "start": "2026-11-01",
+        "end": "2026-11-28"
+      },
+      "baseline": {
+        "source": "Google Search Console Web via Windsor.ai, exact homepage URL",
+        "webImpressions": 23,
+        "webClicks": 0,
+        "averagePosition": 11.2609,
+        "ctr": 0,
+        "note": "Page aggregate, not an exact keyword ranking."
+      },
+      "change": "Reduce redundant geographic and service link blocks; retain 55 unique internal anchor destinations including required state guides and California links; bring the unchanged request form earlier. Preserve title, canonical, indexability, scripts, photos and contact routing. No new service-area claims.",
+      "successSignals": [
+        "Compare finalized 28-day homepage Web impressions and clicks and exact owner-query visibility after deployment.",
+        "Verify retained priority city and regional pages remain accessible, and check their non-branded query impressions.",
+        "Verify customer form and mobile ZIP routing without sending a lead."
+      ],
+      "lastChanged": "2026-12-01",
+      "evaluateNotBefore": "2027-01-05",
+      "preferredReview": "2027-01-08",
+      "status": "running",
+      "freezeRule": "Running status activates edit guard only on merge; no deployment asserted. Start observation after verified production deployment and record its date. Extend evaluation dates in reviewed registry-only change if needed to allow a full 28 days plus 3 finalization days before comparison. Do not infer penalty or causal ranking recovery."
+    },
+    {
+      "id": "2026-11-29-sgv-ie-corridor-customer-consolidation",
+      "market": "San Gabriel Valley–Inland Empire regional appliance pickup",
+      "hypothesis": "Consolidate repeated routing guidance and replace search-facing heading with customer location choice; keep regional role and city handoffs clear. Search effect uncertain.",
+      "pagesChanged": [
+        "/san-gabriel-inland-empire-appliance-pickup/"
+      ],
+      "protectedOwner": "/san-gabriel-inland-empire-appliance-pickup/",
+      "ownerQuery": "free appliance pickup san gabriel valley inland empire",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "GSC Web via Windsor.ai",
+        "webImpressions": null,
+        "webClicks": null,
+        "averagePosition": null,
+        "note": "No returned row for exact page; not proof of deindexing.",
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 18,
+          "webClicks": 0,
+          "averagePosition": 8.1111
+        }
+      },
+      "change": "Consolidate one repeated no-link section into existing access note; customer-facing heading and opening text. Preserve all anchors and links, form, head, images, scripts and sitemap. Prior Oct 4 gate elapsed; sparse evidence does not establish causation.",
+      "successSignals": [
+        "Compare finalized page and corridor query impressions and clicks",
+        "Check broad city queries select city owners and existing regional owners remain discoverable",
+        "Retain form and link integrity"
+      ],
+      "lastChanged": "2026-11-29",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "running",
+      "freezeRule": "The running status activates the existing edit guard upon merge to main; it does not assert deployment or start the measurement window. Start observation only after verifying the production deployment and recording its date. If the deployment is delayed past December 17, 2026, or the gate otherwise leaves fewer than 14 full observation days plus 3 finalization days, extend evaluateNotBefore and preferredReview in a registry-only reviewed change before any evaluation, keep/revise/revert decision, or further substantive page edits."
+    },
+    {
+      "id": "2026-11-28-west-covina-laundry-request-clarity",
+      "market": "West Covina, California — washer and dryer pickup",
+      "hypothesis": "Replace one internal-facing market-network paragraph with direct customer request guidance to clarify laundry versus mixed appliance pickup. Search impact uncertain.",
+      "pagesChanged": [
+        "/west-covina-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/west-covina-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup west covina",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party GSC via Windsor.ai, page-level Google Web",
+        "webImpressions": 1,
+        "webClicks": 0,
+        "averagePosition": 6,
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 4,
+          "webClicks": 0,
+          "averagePosition": 11.25
+        },
+        "caution": "Very sparse observations; no causal or ranking conclusion."
+      },
+      "change": "Replace exactly one body paragraph; preserve all forms, links, images, heading tags, metadata and scripts.",
+      "successSignals": [
+        "Compare finalized page and exact owner query Web impressions and clicks.",
+        "Verify no change to request routing or page ownership.",
+        "Keep, revise or revert after observation."
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "proposed",
+      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization."
+    },
+    {
+      "id": "2026-11-28-los-angeles-laundry-request-clarity",
+      "market": "Los Angeles, California — washer and dryer pickup",
+      "hypothesis": "Replace one internal-facing market-network paragraph with direct customer request guidance to clarify laundry versus mixed appliance pickup. Search impact uncertain.",
+      "pagesChanged": [
+        "/los-angeles-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/los-angeles-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup los angeles",
+      "baselinePeriod": {
+        "start": "2026-10-29",
+        "end": "2026-11-25"
+      },
+      "baseline": {
+        "source": "First-party GSC via Windsor.ai, page-level Google Web",
+        "webImpressions": 1,
+        "webClicks": 0,
+        "averagePosition": 7,
+        "previousPeriod": {
+          "start": "2026-10-01",
+          "end": "2026-10-28",
+          "webImpressions": 2,
+          "webClicks": 0,
+          "averagePosition": 9
+        },
+        "caution": "Very sparse observations; no causal or ranking conclusion."
+      },
+      "change": "Replace exactly one body paragraph; preserve all forms, links, images, heading tags, metadata and scripts.",
+      "successSignals": [
+        "Compare finalized page and exact owner query Web impressions and clicks.",
+        "Verify no change to request routing or page ownership.",
+        "Keep, revise or revert after observation."
+      ],
+      "lastChanged": "2026-11-28",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-03",
+      "status": "proposed",
+      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization."
+    },
+    {
       "id": "2026-11-28-ontario-laundry-corridor-clarity",
       "market": "Ontario, California — washer and dryer pickup",
       "hypothesis": "Replace one market-network paragraph with actionable city-selection guidance without changing links or intake. Effect on Google visibility is uncertain.",
@@ -2922,7 +3155,30 @@
       ],
       "evaluateNotBefore": "2026-10-14",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
+      "review": {
+        "reviewedOn": "2026-12-01",
+        "verdict": "inconclusive",
+        "decision": "Close historical measurement review: no observed CTR improvement. Retain existing metadata, no automatic rollback, and evaluate the distinct structural consolidation separately.",
+        "source": "Google Search Console Web exact homepage URL via Windsor.ai; baseline from existing experiment registry.",
+        "comparisonPeriod": {
+          "start": "2026-10-05",
+          "end": "2026-10-18",
+          "webImpressions": 41,
+          "webClicks": 0,
+          "averagePosition": 12.7805,
+          "ctr": 0
+        },
+        "latestPeriod": {
+          "start": "2026-11-01",
+          "end": "2026-11-28",
+          "webImpressions": 23,
+          "webClicks": 0,
+          "averagePosition": 11.2609,
+          "ctr": 0
+        },
+        "limitations": "Sparse observations, unequal early comparison window, and subsequent homepage metadata changes mean this is not an isolated causal test. Query mix and deployment chronology were not independently verified in this review."
+      },
       "freezeRule": "Do not change the homepage title or meta description again before 2026-10-14 unless there is verified technical breakage, factual error, indexability failure or safety issue.",
       "technicalExceptions": [
         {
@@ -10421,7 +10677,16 @@
       ],
       "evaluateNotBefore": "2026-10-16",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
+      "review": {
+        "reviewedOn": "2026-12-01",
+        "verdict": "inconclusive",
+        "decision": "Retain existing content; close historical measurement review without claiming a ranking gain. Any new experiment still requires its own baseline, evidence, review and authorization.",
+        "source": "First-party GSC Web via Windsor.ai, exact page-level URLs; historical source commit 367b2f816677d71bd3f6ebb57e48da41eddce807 is ancestor of successful October 7 Pages deployment b1bc1b1c62d0e03fb26aea2a6da7900a703edaec (run 37701560876). Exact initial deploy was cancelled; later same-day deployment confirmed via ancestry, not historical rendered-content inspection.",
+        "baseline": "Sep 7–Oct 4: Highland 1 impression, 0 clicks, position 56; no returned Riverside or Redlands rows.",
+        "comparison": "Oct 8–Nov 4 not independently measured; available Oct 7–Nov 3 window returned no page rows (includes deployment day). Nov 1–28: Redlands 2 impressions, 0 clicks, position 7; Riverside 1 impression, 0 clicks, position 5; Highland no row. Nov 1–28 query/page/device returned no rows for these pages.",
+        "limitations": "Sparse samples, intervening changes, no matched holdout, unknown anonymized query exposure, no fixed-location Google ranking or historical lead receipt verification. No causal claim or automatic permission to edit."
+      },
       "freezeRule": "Do not make further speculative title/meta/H1/body/internal-link/schema-intent edits to these three laundry pages before 2026-10-16 unless there is verified technical, factual, contact, indexability or safety breakage."
     },
     {
