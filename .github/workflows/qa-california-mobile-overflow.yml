@@ -33,12 +33,6 @@ jobs:
             }).slice(0,35).map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);
               return {tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),text:e.textContent.trim().slice(0,65),right:Math.round(r.right),width:Math.round(r.width),minWidth:s.minWidth,display:s.display,grid:s.gridTemplateColumns,whiteSpace:s.whiteSpace};})
           })"""
-          rules = {
-            'form-grid': '.site-branded .site-request-grid{grid-template-columns:minmax(0,1fr)} .site-branded .site-request-field label{min-width:0;max-width:100%;overflow-wrap:anywhere}',
-            'hero-grid': '.site-hero-grid{grid-template-columns:minmax(0,1fr)} .site-hero-art{min-width:0;max-width:100%}',
-            'main-grid': 'main .grid{grid-template-columns:minmax(0,1fr)} main .card{min-width:0;overflow-wrap:anywhere}',
-            'text-wrap': 'main section{overflow-wrap:anywhere} main button{white-space:normal;max-width:100%}',
-          }
           with sync_playwright() as p:
             browser = p.chromium.launch()
             for width in (320,360,390,430,480,481,600,703,767,768,1280):
@@ -47,6 +41,22 @@ jobs:
               page.goto(origin+'/california-appliance-pickup/',wait_until='networkidle')
               print('BASE',width,json.dumps(page.evaluate(probe)),flush=True)
               assert page.evaluate(probe)['width'] <= width, f'Horizontal overflow at {width}px'
+              page.close()
+            for city, expected_area in [('Fontana','909'),('Los Angeles','310')]:
+              page=browser.new_page(viewport={'width':390,'height':850},service_workers='block')
+              page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin+'/') and r.request.method in ('GET','HEAD') else r.abort())
+              page.goto(origin+'/california-appliance-pickup/',wait_until='networkidle')
+              form=page.locator('form[action*="formspree.io"]')
+              assert form.count()==1
+              result=form.evaluate("""f => ({action:f.action,method:f.method,labels:[...f.elements].filter(e=>['INPUT','SELECT','TEXTAREA'].includes(e.tagName)&&e.type!=='hidden').map(e=>({name:e.name,labeled:!!(e.labels?.length||e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))})),wired:f.dataset.customerRoutingWired})""")
+              print('FORM',json.dumps(result),flush=True)
+              assert result['action']=='https://formspree.io/f/mvzeapzd' and result['method']=='post' and result['wired']=='1'
+              form.evaluate("""(f,city)=>{f.querySelector('[name=city]').value=city; f.requestSubmit=()=>{}; f.submit=()=>{}; f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}""",city)
+              page.wait_for_function("""document.querySelector('form[action*="formspree.io"]').dataset.customerRoutingQualified==='1'""")
+              route=form.evaluate("""f=>Object.fromEntries([...f.querySelectorAll('input[type=hidden]')].filter(e=>e.name.startsWith('Routing ')||e.name==='source_page').map(e=>[e.name,e.value]))""")
+              print('ROUTE',city,json.dumps(route),flush=True)
+              assert route.get('Routing City')==city and expected_area in route.get('Routing Phone','')
+              assert route.get('source_page')=='california-appliance-pickup'
               page.close()
             browser.close()
           PY
