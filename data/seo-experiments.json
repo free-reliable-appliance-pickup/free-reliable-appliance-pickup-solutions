@@ -67,6 +67,39 @@
       "freezeRule": "Draft registry entry only until authorized merge. Observation starts only after verified deployment. Extend review dates if fewer than 14 full observation days plus 3 finalization days remain. No substantive statewide edits during observation except verified technical, factual, contact, indexability or safety corrections. Reconcile concurrent PR #1604 and confirm final source and release policy before deployment."
     },
     {
+      "id": "2026-12-01-homepage-structural-consolidation",
+      "market": "National homepage with California priority routes",
+      "hypothesis": "Consolidate duplicated geographic and service navigation and bring the existing pickup form earlier to make the homepage easier for customers to use and clarify its national role. Search impact uncertain.",
+      "pagesChanged": [
+        "/"
+      ],
+      "protectedOwner": "/",
+      "ownerQuery": "free appliance pickup near me",
+      "baselinePeriod": {
+        "start": "2026-11-01",
+        "end": "2026-11-28"
+      },
+      "baseline": {
+        "source": "Google Search Console Web via Windsor.ai, exact homepage URL",
+        "webImpressions": 23,
+        "webClicks": 0,
+        "averagePosition": 11.2609,
+        "ctr": 0,
+        "note": "Page aggregate, not an exact keyword ranking."
+      },
+      "change": "Reduce redundant geographic and service link blocks; retain 55 unique internal anchor destinations including required state guides and California links; bring the unchanged request form earlier. Preserve title, canonical, indexability, scripts, photos and contact routing. No new service-area claims.",
+      "successSignals": [
+        "Compare finalized 28-day homepage Web impressions and clicks and exact owner-query visibility after deployment.",
+        "Verify retained priority city and regional pages remain accessible, and check their non-branded query impressions.",
+        "Verify customer form and mobile ZIP routing without sending a lead."
+      ],
+      "lastChanged": "2026-12-01",
+      "evaluateNotBefore": "2027-01-05",
+      "preferredReview": "2027-01-08",
+      "status": "running",
+      "freezeRule": "Running status activates edit guard only on merge; no deployment asserted. Start observation after verified production deployment and record its date. Extend evaluation dates in reviewed registry-only change if needed to allow a full 28 days plus 3 finalization days before comparison. Do not infer penalty or causal ranking recovery."
+    },
+    {
       "id": "2026-11-29-sgv-ie-corridor-customer-consolidation",
       "market": "San Gabriel Valley–Inland Empire regional appliance pickup",
       "hypothesis": "Consolidate repeated routing guidance and replace search-facing heading with customer location choice; keep regional role and city handoffs clear. Search effect uncertain.",
@@ -3083,7 +3116,30 @@
       ],
       "evaluateNotBefore": "2026-10-14",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
+      "review": {
+        "reviewedOn": "2026-12-01",
+        "verdict": "inconclusive",
+        "decision": "Close historical measurement review: no observed CTR improvement. Retain existing metadata, no automatic rollback, and evaluate the distinct structural consolidation separately.",
+        "source": "Google Search Console Web exact homepage URL via Windsor.ai; baseline from existing experiment registry.",
+        "comparisonPeriod": {
+          "start": "2026-10-05",
+          "end": "2026-10-18",
+          "webImpressions": 41,
+          "webClicks": 0,
+          "averagePosition": 12.7805,
+          "ctr": 0
+        },
+        "latestPeriod": {
+          "start": "2026-11-01",
+          "end": "2026-11-28",
+          "webImpressions": 23,
+          "webClicks": 0,
+          "averagePosition": 11.2609,
+          "ctr": 0
+        },
+        "limitations": "Sparse observations, unequal early comparison window, and subsequent homepage metadata changes mean this is not an isolated causal test. Query mix and deployment chronology were not independently verified in this review."
+      },
       "freezeRule": "Do not change the homepage title or meta description again before 2026-10-14 unless there is verified technical breakage, factual error, indexability failure or safety issue.",
       "technicalExceptions": [
         {
@@ -3362,16 +3418,7 @@
       ],
       "evaluateNotBefore": "2026-10-14",
       "preferredReview": "2026-10-20",
-      "status": "completed",
-      "review": {
-        "reviewedOn": "2026-12-01",
-        "verdict": "inconclusive",
-        "decision": "Retain all existing Anaheim and Arcadia anchor occurrences. Close the overdue historical review without attributing ranking changes to the anchor test.",
-        "source": "First-party Google Search Console Web via Windsor.ai; exact landing-page URLs; historical baseline from experiment registry.",
-        "baseline": "Sep 4–Oct 1: Anaheim 34 impressions, 0 clicks, avg position 19.1176; Arcadia 11 impressions, 0 clicks, avg position 8.",
-        "comparison": "Oct 5–Nov 1: Anaheim 5 impressions, 1 click, avg position 4.8; Arcadia 11 impressions, 0 clicks, avg position 18.3636. Nov 2–29: Anaheim 8 impressions, 1 click, avg position 14.75; Arcadia 3 impressions, 0 clicks, avg position 9.6667. Statewide page returned no row in either period.",
-        "limitations": "No exact historical production deployment verification in this review; comparison is calendar-relative, not confirmed post-deployment. Sparse observations, no matched control, no query-level attribution, and potential intervening changes. No row is not proof of no impressions or deindexing. Anaheim impressions fell versus historical baseline despite clicks; Arcadia did not achieve the intended click improvement."
-      },
+      "status": "running",
       "freezeRule": "Do not make further speculative internal-link/anchor changes on /california-appliance-pickup/ that target Anaheim or Arcadia before 2026-10-14. Only verified technical/factual/contact/indexability/safety fixes may interrupt the window."
     },
     {
@@ -10591,7 +10638,16 @@
       ],
       "evaluateNotBefore": "2026-10-16",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
+      "review": {
+        "reviewedOn": "2026-12-01",
+        "verdict": "inconclusive",
+        "decision": "Retain existing content; close historical measurement review without claiming a ranking gain. Any new experiment still requires its own baseline, evidence, review and authorization.",
+        "source": "First-party GSC Web via Windsor.ai, exact page-level URLs; historical source commit 367b2f816677d71bd3f6ebb57e48da41eddce807 is ancestor of successful October 7 Pages deployment b1bc1b1c62d0e03fb26aea2a6da7900a703edaec (run 37701560876). Exact initial deploy was cancelled; later same-day deployment confirmed via ancestry, not historical rendered-content inspection.",
+        "baseline": "Sep 7–Oct 4: Highland 1 impression, 0 clicks, position 56; no returned Riverside or Redlands rows.",
+        "comparison": "Oct 8–Nov 4 not independently measured; available Oct 7–Nov 3 window returned no page rows (includes deployment day). Nov 1–28: Redlands 2 impressions, 0 clicks, position 7; Riverside 1 impression, 0 clicks, position 5; Highland no row. Nov 1–28 query/page/device returned no rows for these pages.",
+        "limitations": "Sparse samples, intervening changes, no matched holdout, unknown anonymized query exposure, no fixed-location Google ranking or historical lead receipt verification. No causal claim or automatic permission to edit."
+      },
       "freezeRule": "Do not make further speculative title/meta/H1/body/internal-link/schema-intent edits to these three laundry pages before 2026-10-16 unless there is verified technical, factual, contact, indexability or safety breakage."
     },
     {
