@@ -23,6 +23,50 @@
   },
   "experiments": [
     {
+      "id": "2026-12-01-california-statewide-redundant-sections-consolidation",
+      "market": "California statewide appliance pickup",
+      "hypothesis": "Remove four redundant sections while preserving every distinct destination, all original Anaheim and Arcadia anchors, and customer intake; improve navigation clarity. Search effect uncertain.",
+      "pagesChanged": [
+        "/california-appliance-pickup/"
+      ],
+      "protectedOwner": "/california-appliance-pickup/",
+      "ownerQuery": "free appliance pickup california",
+      "baselinePeriod": {
+        "start": "2026-11-02",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai, exact page URL",
+        "webImpressions": null,
+        "webClicks": null,
+        "averagePosition": null,
+        "note": "No returned statewide page row; do not interpret as zero or deindexing. Exact owner-query metrics unavailable.",
+        "observedCityPages": {
+          "anaheim": {
+            "impressions": 8,
+            "clicks": 1,
+            "averagePosition": 14.75
+          },
+          "arcadia": {
+            "impressions": 3,
+            "clicks": 0,
+            "averagePosition": 9.6667
+          }
+        }
+      },
+      "change": "Remove four repetitive sections (SGV/IE city block, hierarchy explanation, Southern California network, duplicate Sacramento block). Anchors 418 to 400, 272 distinct normalized destinations retained; no changes to head, intake, phone, images, scripts or sitemap within this draft.",
+      "successSignals": [
+        "Verify production navigation and unchanged form and phone routing without sending submissions.",
+        "Compare finalized statewide Web page metrics and Anaheim/Arcadia page impressions and clicks; do not compute percentage changes from unavailable baselines.",
+        "Record keep/revise/revert decision; no causal ranking claim."
+      ],
+      "lastChanged": "2026-12-01",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "running",
+      "freezeRule": "Draft registry entry only until authorized merge. Observation starts only after verified deployment. Extend review dates if fewer than 14 full observation days plus 3 finalization days remain. No substantive statewide edits during observation except verified technical, factual, contact, indexability or safety corrections. Reconcile concurrent PR #1604 and confirm final source and release policy before deployment."
+    },
+    {
       "id": "2026-11-29-sgv-ie-corridor-customer-consolidation",
       "market": "San Gabriel Valley–Inland Empire regional appliance pickup",
       "hypothesis": "Consolidate repeated routing guidance and replace search-facing heading with customer location choice; keep regional role and city handoffs clear. Search effect uncertain.",
@@ -3318,7 +3362,16 @@
       ],
       "evaluateNotBefore": "2026-10-14",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
+      "review": {
+        "reviewedOn": "2026-12-01",
+        "verdict": "inconclusive",
+        "decision": "Retain all existing Anaheim and Arcadia anchor occurrences. Close the overdue historical review without attributing ranking changes to the anchor test.",
+        "source": "First-party Google Search Console Web via Windsor.ai; exact landing-page URLs; historical baseline from experiment registry.",
+        "baseline": "Sep 4–Oct 1: Anaheim 34 impressions, 0 clicks, avg position 19.1176; Arcadia 11 impressions, 0 clicks, avg position 8.",
+        "comparison": "Oct 5–Nov 1: Anaheim 5 impressions, 1 click, avg position 4.8; Arcadia 11 impressions, 0 clicks, avg position 18.3636. Nov 2–29: Anaheim 8 impressions, 1 click, avg position 14.75; Arcadia 3 impressions, 0 clicks, avg position 9.6667. Statewide page returned no row in either period.",
+        "limitations": "No exact historical production deployment verification in this review; comparison is calendar-relative, not confirmed post-deployment. Sparse observations, no matched control, no query-level attribution, and potential intervening changes. No row is not proof of no impressions or deindexing. Anaheim impressions fell versus historical baseline despite clicks; Arcadia did not achieve the intended click improvement."
+      },
       "freezeRule": "Do not make further speculative internal-link/anchor changes on /california-appliance-pickup/ that target Anaheim or Arcadia before 2026-10-14. Only verified technical/factual/contact/indexability/safety fixes may interrupt the window."
     },
     {
