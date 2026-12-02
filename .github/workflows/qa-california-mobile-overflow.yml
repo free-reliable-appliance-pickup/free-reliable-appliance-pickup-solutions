@@ -8,7 +8,11 @@ permissions:
 jobs:
   overflow:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: |
           python -m pip install playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps ${{ matrix.browser }}
       - run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/qa-http.log 2>&1 &
           python - <<'PY'
@@ -34,7 +38,7 @@ jobs:
               return {tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),text:e.textContent.trim().slice(0,65),right:Math.round(r.right),width:Math.round(r.width),minWidth:s.minWidth,display:s.display,grid:s.gridTemplateColumns,whiteSpace:s.whiteSpace};})
           })"""
           with sync_playwright() as p:
-            browser = p.chromium.launch()
+            browser = getattr(p, '${{ matrix.browser }}').launch()
             for width in (320,360,390,430,480,481,600,703,767,768,1280):
               page=browser.new_page(viewport={'width':width,'height':850},service_workers='block')
               page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin+'/') and r.request.method in ('GET','HEAD') else r.abort())
@@ -50,6 +54,7 @@ jobs:
               assert form.count()==1
               result=form.evaluate("""f => ({action:f.action,method:f.method,labels:[...f.elements].filter(e=>['INPUT','SELECT','TEXTAREA'].includes(e.tagName)&&e.type!=='hidden').map(e=>({name:e.name,labeled:!!(e.labels?.length||e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))})),wired:f.dataset.customerRoutingWired})""")
               print('FORM',json.dumps(result),flush=True)
+              assert all(field['labeled'] for field in result['labels'])
               assert result['action']=='https://formspree.io/f/mvzeapzd' and result['method']=='post' and result['wired']=='1'
               form.evaluate("""(f,city)=>{f.querySelector('[name=city]').value=city; f.requestSubmit=()=>{}; f.submit=()=>{}; f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}""",city)
               page.wait_for_function("""document.querySelector('form[action*="formspree.io"]').dataset.customerRoutingQualified==='1'""")
