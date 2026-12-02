@@ -1,5 +1,10 @@
 # SEO change and decision register
 
+## 2026-12-01 — Los Angeles city and county Organization logo consistency (staged)
+
+- Verified on pinned main `2ef09d64fff3d4e8e6ff4eb19fa01e542aa3a342`: the LA city and county Organization schema uses the legacy logo URL while homepage and several California priority pages use the current brand WebP. Update only the Organization logo URL on those two pages; preserve all other JSON-LD properties and every byte outside JSON-LD. LA city also has a bare @id reference, not a conflicting second typed Organization. No change to title, canonical, robots, sitemap, imagery, coverage, navigation or intake. No search-ranking hypothesis or new experiment. Technical consistency maintenance; historical protected variables unchanged. Orange County deferred because of current anchor observation gate. Older LA County FAQ PR #681 must be reassessed separately; base currently contains no FAQPage.
+- Before merge: exact-head checks, independent review, confirm rendered pages/logo asset and exact maintainer approval. Rollback: revert this PR. Deployment, Google indexing and search impact not yet verified. Relates to #278/#1604.
+
 ## 2026-11-29 — Proposed Southeast LA laundry doorway recovery pilot (draft only)
 
 - Issue #278; September Search Central community warning; source audit run 46346261989. Six candidate pages: /cudahy-washer-dryer-pickup/, /bell-washer-dryer-pickup/, /bell-gardens-washer-dryer-pickup/, /commerce-washer-dryer-pickup/, /huntington-park-washer-dryer-pickup/, /south-gate-washer-dryer-pickup/. Repeated long paragraphs 56–69%; historical GSC web/image data extremely sparse, no recorded clicks in reviewed interval. This is a risk-based proposal, not a confirmed Google penalty or ranking experiment.
