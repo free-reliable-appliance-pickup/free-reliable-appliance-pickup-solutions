@@ -23,6 +23,45 @@
   },
   "experiments": [
     {
+      "id": "2026-11-30-riverside-laundry-customer-consolidation",
+      "market": "Riverside, California — washer and dryer pickup",
+      "hypothesis": "Consolidating repeated laundry testing/access guidance and replacing internal-facing network wording with a practical mixed-load handoff may clarify laundry intent without affecting customer intake. Search impact uncertain.",
+      "pagesChanged": [
+        "/riverside-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/riverside-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup riverside",
+      "baselinePeriod": {
+        "start": "2026-10-31",
+        "end": "2026-11-27"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai",
+        "webImpressions": 1,
+        "webClicks": 0,
+        "averagePosition": 5,
+        "scopeNote": "Metrics above are for the dedicated laundry page, not its owner query.",
+        "ownerQueryBaseline": {
+          "webImpressions": null,
+          "webClicks": null,
+          "averagePosition": null,
+          "note": "Exact owner-query baseline unavailable; do not calculate query-level change from page metrics."
+        },
+        "queryNote": "Nov 1–27 washer and dryer removal riverside appeared on general city page 3 impressions, 0 clicks, avg 14.33; no returned dedicated laundry query row. This is a different query from ownerQuery. Sparse evidence, no causal conclusion."
+      },
+      "change": "Replace network section heading and opening paragraph with direct customer mixed-load guidance; remove one repeated no-link testing paragraph already covered earlier. Preserve exact head, forms, links, images and scripts. No indexing, routing or sitemap changes.",
+      "successSignals": [
+        "Compare finalized laundry page impressions and clicks against the page-level baseline; examine general city page separately. Report owner-query observations descriptively unless an independent exact-query baseline is recovered.",
+        "Verify customer request routes remain unchanged.",
+        "Keep, revise or revert after observation."
+      ],
+      "lastChanged": "2026-11-30",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "running",
+      "freezeRule": "Running status activates guard on merge; observation begins only after verified production deployment. If deployment leaves fewer than 14 full observation days plus 3 finalization days before review, extend dates in a separately reviewed registry-only change before further substantive edits or evaluation."
+    },
+    {
       "id": "2026-12-01-california-statewide-redundant-sections-consolidation",
       "market": "California statewide appliance pickup",
       "hypothesis": "Remove four redundant sections while preserving every distinct destination, all original Anaheim and Arcadia anchors, and customer intake; improve navigation clarity. Search effect uncertain.",
