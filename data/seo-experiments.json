@@ -23,6 +23,50 @@
   },
   "experiments": [
     {
+      "id": "2026-12-01-california-statewide-redundant-sections-consolidation",
+      "market": "California statewide appliance pickup",
+      "hypothesis": "Remove four redundant sections while preserving every distinct destination, all original Anaheim and Arcadia anchors, and customer intake; improve navigation clarity. Search effect uncertain.",
+      "pagesChanged": [
+        "/california-appliance-pickup/"
+      ],
+      "protectedOwner": "/california-appliance-pickup/",
+      "ownerQuery": "free appliance pickup california",
+      "baselinePeriod": {
+        "start": "2026-11-02",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai, exact page URL",
+        "webImpressions": null,
+        "webClicks": null,
+        "averagePosition": null,
+        "note": "No returned statewide page row; do not interpret as zero or deindexing. Exact owner-query metrics unavailable.",
+        "observedCityPages": {
+          "anaheim": {
+            "impressions": 8,
+            "clicks": 1,
+            "averagePosition": 14.75
+          },
+          "arcadia": {
+            "impressions": 3,
+            "clicks": 0,
+            "averagePosition": 9.6667
+          }
+        }
+      },
+      "change": "Remove four repetitive sections (SGV/IE city block, hierarchy explanation, Southern California network, duplicate Sacramento block). Anchors 418 to 400, 272 distinct normalized destinations retained; no changes to head, intake, phone, images, scripts or sitemap within this draft.",
+      "successSignals": [
+        "Verify production navigation and unchanged form and phone routing without sending submissions.",
+        "Compare finalized statewide Web page metrics and Anaheim/Arcadia page impressions and clicks; do not compute percentage changes from unavailable baselines.",
+        "Record keep/revise/revert decision; no causal ranking claim."
+      ],
+      "lastChanged": "2026-12-01",
+      "evaluateNotBefore": "2027-01-03",
+      "preferredReview": "2027-01-06",
+      "status": "running",
+      "freezeRule": "Draft registry entry only until authorized merge. Observation starts only after verified deployment. Extend review dates if fewer than 14 full observation days plus 3 finalization days remain. No substantive statewide edits during observation except verified technical, factual, contact, indexability or safety corrections. Reconcile concurrent PR #1604 and confirm final source and release policy before deployment."
+    },
+    {
       "id": "2026-12-01-homepage-structural-consolidation",
       "market": "National homepage with California priority routes",
       "hypothesis": "Consolidate duplicated geographic and service navigation and bring the existing pickup form earlier to make the homepage easier for customers to use and clarify its national role. Search impact uncertain.",
