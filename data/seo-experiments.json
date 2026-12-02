@@ -23,6 +23,33 @@
   },
   "experiments": [
     {
+      "id": "2026-12-02-ca-inland-county-laundry-parent-navigation",
+      "market": "San Bernardino and Riverside counties — washer and dryer pickup",
+      "hypothesis": "Complete reciprocal navigation to existing regional laundry hub; improved discovery is possible but unproven.",
+      "pagesChanged": [
+        "/san-bernardino-county-washer-dryer-pickup/",
+        "/riverside-county-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/san-bernardino-county-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup san bernardino county",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "dataSource": "Finalized GSC via SMEPost: neither county laundry page returned a page row; limited three-day window."
+      },
+      "change": "Add one parent laundry hub link to the existing footer of each county page. No other markup, service claims, forms, contact, metadata, images, scripts or sitemap changes.",
+      "successSignals": [
+        "Relevant Google Web impressions and clicks on each county laundry page and parent hub; no lost local navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start only after approved deployment; extend to 14 finalized observation days plus finalization lag."
+    },
+    {
       "id": "2026-12-02-southern-california-regional-guidance-consolidation",
       "market": "Southern California — regional general appliance pickup",
       "hypothesis": "Consolidating redundant site-routing explanation into direct customer address guidance improves clarity; organic impact is uncertain.",
