@@ -23,6 +23,32 @@
   },
   "experiments": [
     {
+      "id": "2026-12-02-southern-california-regional-guidance-consolidation",
+      "market": "Southern California — regional general appliance pickup",
+      "hypothesis": "Consolidating redundant site-routing explanation into direct customer address guidance improves clarity; organic impact is uncertain.",
+      "pagesChanged": [
+        "/southern-california-appliance-pickup/"
+      ],
+      "protectedOwner": "/southern-california-appliance-pickup/",
+      "ownerQuery": "free appliance pickup southern california",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "dataSource": "Finalized GSC via SMEPost; no page or exact-query row returned. Public web discovery confirmed existing page; not a local Google ranking measurement."
+      },
+      "change": "Replace one routing paragraph and remove one redundant link-free routing section; preserve all links, metadata, photos, forms and scripts.",
+      "successSignals": [
+        "Relevant Google Web impressions and clicks accrue to the dedicated regional page without reducing city owner visibility or image visibility."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start only after approved deployment; extend to 14 finalized observation days plus finalization lag."
+    },
+    {
       "id": "2026-11-30-riverside-laundry-customer-consolidation",
       "market": "Riverside, California — washer and dryer pickup",
       "hypothesis": "Consolidating repeated laundry testing/access guidance and replacing internal-facing network wording with a practical mixed-load handoff may clarify laundry intent without affecting customer intake. Search impact uncertain.",
