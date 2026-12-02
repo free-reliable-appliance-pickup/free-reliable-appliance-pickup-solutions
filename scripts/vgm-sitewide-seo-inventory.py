@@ -8,7 +8,7 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -176,6 +176,53 @@ def inspect():
                             pickup_form='formspree.io/' in html))
     return urls,pages,missing,omitted
 
+DOORWAY_REVIEW_COHORT = {
+    '/'+city+'-washer-dryer-pickup/' for city in
+    ('cudahy','bell','bell-gardens','commerce','huntington-park','south-gate')
+}
+
+
+class AnchorParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            href = dict(attrs).get('href')
+            if href:
+                self.hrefs.append(href)
+
+
+def internal_anchor_targets(html, source):
+    parser = AnchorParser()
+    parser.feed(html)
+    targets = set()
+    for href in parser.hrefs:
+        try:
+            u = urlsplit(urljoin('https://freereliableappliancepickup.com'+source, href))
+        except ValueError:
+            continue
+        if u.scheme not in ('http','https') or u.hostname != 'freereliableappliancepickup.com':
+            continue
+        path = u.path or '/'
+        if path.endswith('/index.html'):
+            path = path[:-len('index.html')]
+        targets.add(path.rstrip('/')+'/')
+    return targets
+
+
+assert internal_anchor_targets(
+    '<a href="../bell-washer-dryer-pickup/#request">Bell</a>'
+    '<a href="https://example.org/bell-washer-dryer-pickup/">External</a>'
+    '<!-- <a href="/commerce-washer-dryer-pickup/">Comment</a> -->',
+    '/test/'
+) == {'/bell-washer-dryer-pickup/'}
+assert internal_anchor_targets(
+    '<a href="/cudahy-washer-dryer-pickup/index.html?x=1">Cudahy</a>', '/'
+) == {'/cudahy-washer-dryer-pickup/'}
+
+
 def write_report():
     urls,pages,missing,omitted=inspect()
     for p in pages:p['noindex']='noindex' in p['robots']
@@ -282,8 +329,8 @@ def write_report():
             path,'noindex' if p['noindex'] else 'indexable',canon,p['h1'],p['words'],k,n))
     def section(label,items,limit=30):
         lines.extend(['','## '+label])
-        lines.extend('- '+str(x) for x in items[:limit])
-        if len(items)>limit:lines.append('- And %d more'% (len(items)-limit))
+        lines.extend('- '+str(x) for x in (items if limit is None else items[:limit]))
+        if limit is not None and len(items)>limit:lines.append('- And %d more'% (len(items)-limit))
         if not items:lines.append('None found.')
     section('On-disk pages excluded from sitemap',[
         '%s | %s | canonical %s | form %s'%(p['path'],
@@ -304,10 +351,25 @@ def write_report():
     section('Unresolved sitemap URLs',['%s: %s'%(p,why) for p,why in missing])
     section('Sitemap noindex pages',[p['path'] for p in noindex],50)
     section('Non-self canonical',[p['path']+' -> '+p['canonical'] for p in crosscanon])
-    section('Thin indexable source pages',[p['path']+' (%d words)'%p['words'] for p in thin])
+    section('Thin indexable source pages',[p['path']+' (%d words)'%p['words'] for p in thin],None)
     section('Potential repeated-paragraph page clusters',[
         '%s (%d/%d long paragraphs repeated on 12+ indexable pages, %.0f%%)'%(path,k,n,ratio*100)
-        for ratio,k,n,path in copied],50)
+        for ratio,k,n,path in copied],None)
+    incoming = defaultdict(set)
+    inspected = 0
+    for p in active:
+        source = p['path']
+        raw = (ROOT / (source.lstrip('/')+'index.html')).read_text(encoding='utf-8', errors='replace')
+        inspected += 1
+        for target in internal_anchor_targets(raw, source) & DOORWAY_REVIEW_COHORT:
+            if target != source:
+                incoming[target].add(source)
+    lines.extend(['', '## Doorway review: incoming static anchors from active sitemap pages',
+                  'Scanned %d active sitemap source pages. Excludes dynamically inserted links, non-sitemap sources and external backlinks.' % inspected])
+    for target in sorted(DOORWAY_REVIEW_COHORT):
+        sources = sorted(incoming[target])
+        lines.append('- %s: %d distinct source URLs' % (target, len(sources)))
+        lines.extend('  - '+source for source in sources)
     section('Duplicate title examples',['%d URLs | %s | %s'%(len(v),k[:80],', '.join(v[:3])) for k,v in dt],15)
     section('Duplicate description examples',['%d URLs | %s | %s'%(len(v),k[:80],', '.join(v[:3])) for k,v in dd],15)
     lines.extend(['','## Decision gate',

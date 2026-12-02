@@ -41,7 +41,12 @@
         "webClicks": 0,
         "averagePosition": 5,
         "scopeNote": "Metrics above are for the dedicated laundry page, not its owner query.",
-        "ownerQueryBaseline": {"webImpressions": null, "webClicks": null, "averagePosition": null, "note": "Exact owner-query baseline unavailable; do not calculate query-level change from page metrics."},
+        "ownerQueryBaseline": {
+          "webImpressions": null,
+          "webClicks": null,
+          "averagePosition": null,
+          "note": "Exact owner-query baseline unavailable; do not calculate query-level change from page metrics."
+        },
         "queryNote": "Nov 1–27 washer and dryer removal riverside appeared on general city page 3 impressions, 0 clicks, avg 14.33; no returned dedicated laundry query row. This is a different query from ownerQuery. Sparse evidence, no causal conclusion."
       },
       "change": "Replace network section heading and opening paragraph with direct customer mixed-load guidance; remove one repeated no-link testing paragraph already covered earlier. Preserve exact head, forms, links, images and scripts. No indexing, routing or sitemap changes.",
@@ -10572,7 +10577,16 @@
       ],
       "evaluateNotBefore": "2026-10-16",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
+      "review": {
+        "reviewedOn": "2026-12-01",
+        "verdict": "inconclusive",
+        "decision": "Retain existing content; close historical measurement review without claiming a ranking gain. Any new experiment still requires its own baseline, evidence, review and authorization.",
+        "source": "First-party GSC Web via Windsor.ai, exact page-level URLs; historical source commit 367b2f816677d71bd3f6ebb57e48da41eddce807 is ancestor of successful October 7 Pages deployment b1bc1b1c62d0e03fb26aea2a6da7900a703edaec (run 37701560876). Exact initial deploy was cancelled; later same-day deployment confirmed via ancestry, not historical rendered-content inspection.",
+        "baseline": "Sep 7–Oct 4: Highland 1 impression, 0 clicks, position 56; no returned Riverside or Redlands rows.",
+        "comparison": "Oct 8–Nov 4 not independently measured; available Oct 7–Nov 3 window returned no page rows (includes deployment day). Nov 1–28: Redlands 2 impressions, 0 clicks, position 7; Riverside 1 impression, 0 clicks, position 5; Highland no row. Nov 1–28 query/page/device returned no rows for these pages.",
+        "limitations": "Sparse samples, intervening changes, no matched holdout, unknown anonymized query exposure, no fixed-location Google ranking or historical lead receipt verification. No causal claim or automatic permission to edit."
+      },
       "freezeRule": "Do not make further speculative title/meta/H1/body/internal-link/schema-intent edits to these three laundry pages before 2026-10-16 unless there is verified technical, factual, contact, indexability or safety breakage."
     },
     {
