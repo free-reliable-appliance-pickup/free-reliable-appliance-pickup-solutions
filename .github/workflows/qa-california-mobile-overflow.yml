@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '2ef09d64fff3d4e8e6ff4eb19fa01e542aa3a342'
+          ref: '8d6233d50673ce6b4fc8a12da6ad99742de739cf'
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -41,18 +41,12 @@ jobs:
           }
           with sync_playwright() as p:
             browser = p.chromium.launch()
-            for width in (320,360,390,430,768,1280):
+            for width in (320,360,390,430,480,481,600,703,767,768,1280):
               page=browser.new_page(viewport={'width':width,'height':850},service_workers='block')
               page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin+'/') and r.request.method in ('GET','HEAD') else r.abort())
               page.goto(origin+'/california-appliance-pickup/',wait_until='networkidle')
               print('BASE',width,json.dumps(page.evaluate(probe)),flush=True)
-              if width<=430:
-                for name,rule in rules.items():
-                  style=page.add_style_tag(content=rule)
-                  print('PROBE',width,name,json.dumps(page.evaluate(probe)),flush=True)
-                  style.evaluate('(e)=>e.remove()')
-                style=page.add_style_tag(content='\n'.join(rules.values()))
-                print('COMBINED',width,json.dumps(page.evaluate(probe)),flush=True)
+              assert page.evaluate(probe)['width'] <= width, f'Horizontal overflow at {width}px'
               page.close()
             browser.close()
           PY
