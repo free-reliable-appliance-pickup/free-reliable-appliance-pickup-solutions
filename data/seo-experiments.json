@@ -23,6 +23,47 @@
   },
   "experiments": [
     {
+      "id": "2026-12-02-sacramento-county-customer-routing",
+      "market": "Sacramento County, California",
+      "hypothesis": "Replace explicit search-engine-facing geographic ownership prose with practical address-based directions. This may improve clarity for visitors and distinguish county routing from city service intent; search impact uncertain.",
+      "pagesChanged": [
+        "/sacramento-county-appliance-pickup/"
+      ],
+      "protectedOwner": "/sacramento-county-appliance-pickup/",
+      "ownerQuery": "free appliance pickup sacramento county",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via SMEPost GSC SEO & Content Planner; three finalized days, no historical comparison",
+        "ownerQueryBaseline": null,
+        "overlapQuery": "sacramento appliance removal",
+        "city": {
+          "impressions": 4,
+          "clicks": 0,
+          "averagePosition": 23
+        },
+        "county": {
+          "impressions": 1,
+          "clicks": 0,
+          "averagePosition": 1
+        },
+        "note": "Only five reported impressions for this overlapping query; not evidence of a penalty or stable ranking. Exact county owner query baseline unavailable."
+      },
+      "change": "Replace one paragraph in Choose the Correct Sacramento Area Page section with customer-facing address guidance; preserve all links, metadata, forms, images, scripts, canonical and sitemap. City and metro pages unchanged.",
+      "successSignals": [
+        "Verify exact paragraph and existing routing links after deployment without submitting a lead.",
+        "Review finalized county and city page impressions and shared query observations separately; no causal claim from sparse samples.",
+        "Keep, revise or revert after a sufficiently informative observation period."
+      ],
+      "lastChanged": "2026-12-02",
+      "evaluateNotBefore": "2027-01-06",
+      "preferredReview": "2027-01-09",
+      "status": "running",
+      "freezeRule": "Guard activates only on merge; start observation after verified production deployment. Extend gate in reviewed registry-only change if required for at least 14 full observation days plus 3 finalization days."
+    },
+    {
       "id": "2026-11-30-riverside-laundry-customer-consolidation",
       "market": "Riverside, California — washer and dryer pickup",
       "hypothesis": "Consolidating repeated laundry testing/access guidance and replacing internal-facing network wording with a practical mixed-load handoff may clarify laundry intent without affecting customer intake. Search impact uncertain.",
