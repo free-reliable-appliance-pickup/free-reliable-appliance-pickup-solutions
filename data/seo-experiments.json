@@ -23,6 +23,32 @@
   },
   "experiments": [
     {
+      "id": "2026-12-02-socal-laundry-customer-guidance",
+      "market": "Southern California — washer and dryer pickup",
+      "hypothesis": "Replace explicit search-keyword and publishing-strategy language with customer preparation guidance; organic benefit unproven.",
+      "pagesChanged": [
+        "/southern-california-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/southern-california-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup southern california",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "dataSource": "Finalized GSC via SMEPost; no page or query row returned; limited three-day access."
+      },
+      "change": "Replace one link-free section with practical replacement timing, machine condition and access guidance; preserve all other markup, metadata, forms, photos, schema, links, routing and sitemaps.",
+      "successSignals": [
+        "Relevant Web impressions and clicks accrue to dedicated regional laundry page without weakening city owner visibility."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start only after approved deployment; extend to 14 finalized observation days plus finalization lag."
+    },
+    {
       "id": "2026-12-02-southern-california-regional-guidance-consolidation",
       "market": "Southern California — regional general appliance pickup",
       "hypothesis": "Consolidating redundant site-routing explanation into direct customer address guidance improves clarity; organic impact is uncertain.",
