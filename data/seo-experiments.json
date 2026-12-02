@@ -23,6 +23,33 @@
   },
   "experiments": [
     {
+      "id": "2026-12-02-irvine-customer-guidance",
+      "market": "Irvine, CA general appliance pickup",
+      "hypothesis": "Replacing internal search-targeting explanations with practical pickup guidance makes the existing customer page clearer; organic effect is uncertain.",
+      "pagesChanged": [
+        "/irvine-appliance-pickup/"
+      ],
+      "protectedOwner": "/irvine-appliance-pickup/",
+      "ownerQuery": "free appliance pickup irvine",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-02",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai",
+        "note": "No reported row for the general Irvine URL in the 28-day page report; not proof of deindexing."
+      },
+      "change": "Four exact text replacements only in three existing customer-facing passages; preserve all links, metadata, intake, scripts, images, canonicals and existing service qualifications.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks accrue to Irvine general page; specialty pages retain specific intent."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "proposed",
+      "freezeRule": "Begin observation only after approved deployment, extend for 14 finalized days plus data lag."
+    },
+    {
       "id": "2026-12-02-southern-california-regional-guidance-consolidation",
       "market": "Southern California — regional general appliance pickup",
       "hypothesis": "Consolidating redundant site-routing explanation into direct customer address guidance improves clarity; organic impact is uncertain.",
