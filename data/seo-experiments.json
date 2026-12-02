@@ -23,6 +23,39 @@
   },
   "experiments": [
     {
+      "id": "2026-12-01-homepage-structural-consolidation",
+      "market": "National homepage with California priority routes",
+      "hypothesis": "Consolidate duplicated geographic and service navigation and bring the existing pickup form earlier to make the homepage easier for customers to use and clarify its national role. Search impact uncertain.",
+      "pagesChanged": [
+        "/"
+      ],
+      "protectedOwner": "/",
+      "ownerQuery": "free appliance pickup near me",
+      "baselinePeriod": {
+        "start": "2026-11-01",
+        "end": "2026-11-28"
+      },
+      "baseline": {
+        "source": "Google Search Console Web via Windsor.ai, exact homepage URL",
+        "webImpressions": 23,
+        "webClicks": 0,
+        "averagePosition": 11.2609,
+        "ctr": 0,
+        "note": "Page aggregate, not an exact keyword ranking."
+      },
+      "change": "Reduce redundant geographic and service link blocks; retain 55 unique internal anchor destinations including required state guides and California links; bring the unchanged request form earlier. Preserve title, canonical, indexability, scripts, photos and contact routing. No new service-area claims.",
+      "successSignals": [
+        "Compare finalized 28-day homepage Web impressions and clicks and exact owner-query visibility after deployment.",
+        "Verify retained priority city and regional pages remain accessible, and check their non-branded query impressions.",
+        "Verify customer form and mobile ZIP routing without sending a lead."
+      ],
+      "lastChanged": "2026-12-01",
+      "evaluateNotBefore": "2027-01-05",
+      "preferredReview": "2027-01-08",
+      "status": "running",
+      "freezeRule": "Running status activates edit guard only on merge; no deployment asserted. Start observation after verified production deployment and record its date. Extend evaluation dates in reviewed registry-only change if needed to allow a full 28 days plus 3 finalization days before comparison. Do not infer penalty or causal ranking recovery."
+    },
+    {
       "id": "2026-11-29-sgv-ie-corridor-customer-consolidation",
       "market": "San Gabriel Valley–Inland Empire regional appliance pickup",
       "hypothesis": "Consolidate repeated routing guidance and replace search-facing heading with customer location choice; keep regional role and city handoffs clear. Search effect uncertain.",
@@ -3039,7 +3072,30 @@
       ],
       "evaluateNotBefore": "2026-10-14",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
+      "review": {
+        "reviewedOn": "2026-12-01",
+        "verdict": "inconclusive",
+        "decision": "Close historical measurement review: no observed CTR improvement. Retain existing metadata, no automatic rollback, and evaluate the distinct structural consolidation separately.",
+        "source": "Google Search Console Web exact homepage URL via Windsor.ai; baseline from existing experiment registry.",
+        "comparisonPeriod": {
+          "start": "2026-10-05",
+          "end": "2026-10-18",
+          "webImpressions": 41,
+          "webClicks": 0,
+          "averagePosition": 12.7805,
+          "ctr": 0
+        },
+        "latestPeriod": {
+          "start": "2026-11-01",
+          "end": "2026-11-28",
+          "webImpressions": 23,
+          "webClicks": 0,
+          "averagePosition": 11.2609,
+          "ctr": 0
+        },
+        "limitations": "Sparse observations, unequal early comparison window, and subsequent homepage metadata changes mean this is not an isolated causal test. Query mix and deployment chronology were not independently verified in this review."
+      },
       "freezeRule": "Do not change the homepage title or meta description again before 2026-10-14 unless there is verified technical breakage, factual error, indexability failure or safety issue.",
       "technicalExceptions": [
         {
