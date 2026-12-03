@@ -13539,6 +13539,32 @@
         "/claremont-washer-dryer-pickup/",
         "/glendora-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native city intake corrections",
+      "reason": "Correct missing native five-digit ZIP validation, service attribution, required photo-sharing response and missing structured location/stair controls on existing California general appliance intake forms. Preserve original form destinations, existing controls, all non-form HTML, images, coverage, canonicals and sitemaps. Source replacements reversible; no synthetic leads.",
+      "pages": [
+        "/anaheim-appliance-pickup/",
+        "/eastvale-appliance-pickup/",
+        "/norco-appliance-pickup/",
+        "/jurupa-valley-appliance-pickup/",
+        "/moreno-valley-appliance-pickup/",
+        "/redlands-appliance-pickup/",
+        "/rialto-appliance-pickup/",
+        "/yucaipa-appliance-pickup/",
+        "/banning-appliance-pickup/",
+        "/beaumont-appliance-pickup/",
+        "/hemet-appliance-pickup/",
+        "/san-jacinto-appliance-pickup/",
+        "/perris-appliance-pickup/",
+        "/menifee-appliance-pickup/",
+        "/murrieta-appliance-pickup/",
+        "/temecula-appliance-pickup/",
+        "/lake-elsinore-appliance-pickup/",
+        "/wildomar-appliance-pickup/",
+        "/calimesa-appliance-pickup/"
+      ]
     }
   ]
 }
