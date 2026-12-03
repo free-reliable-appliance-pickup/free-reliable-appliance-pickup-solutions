@@ -13629,6 +13629,210 @@
         "/claremont-washer-dryer-pickup/",
         "/glendora-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Add width and height only to seven existing California laundry hero tags. Original JPEG start-of-frame dimensions verified from asset bytes: Aliso Viejo 1152×1536, Apple Valley 1536×2048, Arcadia 1200×1600, Bakersfield and Cathedral City 864×1536, Brea and Burbank 1152×1536. Reversible source replacements; no image URL, copy, form, links, canonical, coverage or sitemap changes. Actual layout-shift and ranking effects unmeasured.",
+      "pages": [
+        "/aliso-viejo-washer-dryer-pickup/",
+        "/apple-valley-washer-dryer-pickup/",
+        "/arcadia-washer-dryer-pickup/",
+        "/bakersfield-washer-dryer-pickup/",
+        "/brea-washer-dryer-pickup/",
+        "/burbank-washer-dryer-pickup/",
+        "/cathedral-city-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Bermuda Dunes existing laundry form omitted city required by customer-routing.js, service attribution, native ZIP format, structured location/stairs and photo-sharing plan. Add missing fields only, including optional photo link and no-upload disclosure. Preserve existing endpoint, customer controls, links, non-form content, metadata, coverage and sitemaps. No synthetic lead or delivery claim.",
+      "pages": [
+        "/bermuda-dunes-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Five existing California laundry hero tags lacked dimensions. Verified original asset bytes: Costa Mesa 1536×1026 (JPEG signature despite .png filename), Duarte, Glendale and Hesperia 1536×2048; Fremont 864×1536. Add only width and height to existing tags; no URL or asset changes. Actual CLS and ranking effects unmeasured.",
+      "pages": [
+        "/costa-mesa-washer-dryer-pickup/",
+        "/duarte-washer-dryer-pickup/",
+        "/glendale-washer-dryer-pickup/",
+        "/hesperia-washer-dryer-pickup/",
+        "/fremont-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Fremont existing laundry form omitted city required by customer-routing.js, service attribution, native ZIP format, structured location/stairs and photo-sharing plan. Add missing fields, optional photo link and no-upload disclosure only; preserve endpoint, original customer controls and non-form content except separate verified hero dimensions. No synthetic submissions or delivery claim.",
+      "pages": [
+        "/fremont-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Eight existing California laundry hero tags lacked dimensions. Verified original JPEG asset bytes: Indian Wells, Indio, La Quinta and La Verne 864×1536; Laguna Beach 691×1536; Laguna Niguel 1152×1536; Lake Forest 1200×1600; Lancaster 1152×2048. Add only intrinsic width/height; preserve image URLs and content. Layout-shift and ranking effects unmeasured.",
+      "pages": [
+        "/indian-wells-washer-dryer-pickup/",
+        "/indio-washer-dryer-pickup/",
+        "/la-quinta-washer-dryer-pickup/",
+        "/la-verne-washer-dryer-pickup/",
+        "/laguna-beach-washer-dryer-pickup/",
+        "/laguna-niguel-washer-dryer-pickup/",
+        "/lake-forest-washer-dryer-pickup/",
+        "/lancaster-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified service attribution correction",
+      "reason": "Laguna Beach existing native laundry form had no explicit service field. Add hidden service attribution only; preserve Formspree destination, existing intake controls and all content except separately verified hero dimensions. No synthetic submission or delivery claim.",
+      "pages": [
+        "/laguna-beach-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Seven existing California laundry hero tags lacked dimensions. Verified original JPEG asset bytes: Long Beach and Palmdale 1536×2048; Mission Viejo 1200×1600; Modesto, Oakland, Palm Desert and Palm Springs 864×1536. Add only intrinsic width/height; preserve existing URLs and content. Newport Beach deliberately unchanged because its existing 4:3 frame reserves space and preserves intentional cropping. Actual layout-shift and ranking effects unmeasured.",
+      "pages": [
+        "/long-beach-washer-dryer-pickup/",
+        "/mission-viejo-washer-dryer-pickup/",
+        "/modesto-washer-dryer-pickup/",
+        "/oakland-washer-dryer-pickup/",
+        "/palm-desert-washer-dryer-pickup/",
+        "/palm-springs-washer-dryer-pickup/",
+        "/palmdale-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Oakland existing laundry form omitted city required by customer-routing.js, service attribution, native ZIP validation, structured location/stairs and photo-sharing plan. Add missing fields, optional photo link and no-upload disclosure; preserve endpoint, original controls and non-form content except separate verified hero dimensions. Modesto existing required photo_method and ZIP+4 validation already work and are unchanged. No synthetic submissions or delivery claim.",
+      "pages": [
+        "/oakland-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Sixteen existing California laundry hero tags lacked intrinsic dimensions. Original asset byte checks: Rancho Mirage, Sacramento, San Francisco, San Jose, San Luis Obispo, Santa Barbara, Santa Monica, Torrance, Ventura, Visalia 864×1536; Rancho Santa Margarita and San Diego 900×1600; San Clemente and Stockton 1152×1536; San Juan Capistrano 1536×1152; Victorville 1536×2048. Add only width/height, preserve source and content. Actual layout-shift and ranking impact unmeasured.",
+      "pages": [
+        "/rancho-mirage-washer-dryer-pickup/",
+        "/rancho-santa-margarita-washer-dryer-pickup/",
+        "/sacramento-washer-dryer-pickup/",
+        "/san-clemente-washer-dryer-pickup/",
+        "/san-diego-washer-dryer-pickup/",
+        "/san-francisco-washer-dryer-pickup/",
+        "/san-jose-washer-dryer-pickup/",
+        "/san-juan-capistrano-washer-dryer-pickup/",
+        "/san-luis-obispo-washer-dryer-pickup/",
+        "/santa-barbara-washer-dryer-pickup/",
+        "/santa-monica-washer-dryer-pickup/",
+        "/stockton-washer-dryer-pickup/",
+        "/torrance-washer-dryer-pickup/",
+        "/ventura-washer-dryer-pickup/",
+        "/victorville-washer-dryer-pickup/",
+        "/visalia-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Rancho Santa Margarita, Torrance and Victorville lacked explicit service attribution; San Francisco and San Luis Obispo lacked ZIP validation and required photo plan; Santa Barbara, Santa Monica and Ventura lacked city/service routing attribution and ZIP/photo controls, with Santa Barbara and Ventura location/stairs silently defaulting and Santa Monica missing these fields. Restore missing controls and blank required choices while preserving original options, destination and other fields; Stockton already has required text-photo plan and retains it. Non-form changes limited to separately verified dimensions. No synthetic submissions or delivery claim.",
+      "pages": [
+        "/rancho-santa-margarita-washer-dryer-pickup/",
+        "/san-francisco-washer-dryer-pickup/",
+        "/san-luis-obispo-washer-dryer-pickup/",
+        "/santa-barbara-washer-dryer-pickup/",
+        "/santa-monica-washer-dryer-pickup/",
+        "/torrance-washer-dryer-pickup/",
+        "/ventura-washer-dryer-pickup/",
+        "/victorville-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native regional intake correction",
+      "reason": "Southern California general pickup form lacked native five-digit ZIP validation and explicit service attribution; San Gabriel Valley laundry form lacked explicit service attribution. Add only matching controls already used on neighboring California regional forms. Existing endpoints, routing city/state/source values, all existing fields, photos, SEO content, links, canonicals and sitemaps unchanged. No synthetic submissions.",
+      "pages": [
+        "/southern-california-appliance-pickup/",
+        "/san-gabriel-valley-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native city intake corrections",
+      "reason": "Correct missing native five-digit ZIP validation, service attribution, required photo-sharing response and missing structured location/stair controls on existing California general appliance intake forms. Preserve original form destinations, existing controls, all non-form HTML, images, coverage, canonicals and sitemaps. Source replacements reversible; no synthetic leads.",
+      "pages": [
+        "/anaheim-appliance-pickup/",
+        "/eastvale-appliance-pickup/",
+        "/norco-appliance-pickup/",
+        "/jurupa-valley-appliance-pickup/",
+        "/moreno-valley-appliance-pickup/",
+        "/redlands-appliance-pickup/",
+        "/rialto-appliance-pickup/",
+        "/yucaipa-appliance-pickup/",
+        "/banning-appliance-pickup/",
+        "/beaumont-appliance-pickup/",
+        "/hemet-appliance-pickup/",
+        "/san-jacinto-appliance-pickup/",
+        "/perris-appliance-pickup/",
+        "/menifee-appliance-pickup/",
+        "/murrieta-appliance-pickup/",
+        "/temecula-appliance-pickup/",
+        "/lake-elsinore-appliance-pickup/",
+        "/wildomar-appliance-pickup/",
+        "/calimesa-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native city intake corrections",
+      "reason": "Correct missing native five-digit ZIP validation, service attribution and required existing photo-sharing, appliance location and stair response controls on fourteen existing Los Angeles County general appliance intake forms. Existing blank choice options, original Formspree destinations, all other controls, non-form HTML, images, coverage, canonical URLs and sitemaps preserved. No synthetic leads.",
+      "pages": [
+        "/rowland-heights-appliance-pickup/",
+        "/hacienda-heights-appliance-pickup/",
+        "/walnut-appliance-pickup/",
+        "/diamond-bar-appliance-pickup/",
+        "/azusa-appliance-pickup/",
+        "/duarte-appliance-pickup/",
+        "/arcadia-appliance-pickup/",
+        "/temple-city-appliance-pickup/",
+        "/monrovia-appliance-pickup/",
+        "/el-monte-appliance-pickup/",
+        "/baldwin-park-appliance-pickup/",
+        "/whittier-appliance-pickup/",
+        "/pico-rivera-appliance-pickup/",
+        "/montebello-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native city intake corrections",
+      "reason": "Correct missing native five-digit ZIP validation, service attribution, photo-sharing response and existing optional appliance location and stairs on sixteen Orange County general appliance intake forms. Original Formspree destinations, other controls, non-form HTML, images, coverage, canonicals and sitemaps preserved; no synthetic leads.",
+      "pages": [
+        "/brea-appliance-pickup/",
+        "/la-habra-appliance-pickup/",
+        "/placentia-appliance-pickup/",
+        "/yorba-linda-appliance-pickup/",
+        "/anaheim-hills-appliance-pickup/",
+        "/costa-mesa-appliance-pickup/",
+        "/newport-beach-appliance-pickup/",
+        "/fountain-valley-appliance-pickup/",
+        "/westminster-appliance-pickup/",
+        "/stanton-appliance-pickup/",
+        "/cypress-appliance-pickup/",
+        "/buena-park-appliance-pickup/",
+        "/tustin-appliance-pickup/",
+        "/lake-forest-appliance-pickup/",
+        "/mission-viejo-appliance-pickup/",
+        "/aliso-viejo-appliance-pickup/"
+      ]
     }
   ]
 }
