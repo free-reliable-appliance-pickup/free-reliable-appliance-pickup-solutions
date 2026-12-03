@@ -13092,6 +13092,23 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-02",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "San Gabriel Valley and Inland Empire laundry corridor hero lacks width and height. Original JPEG SOF2 header confirms 1200x1600. Add only intrinsic dimensions to reserve the correct aspect ratio; no asset replacement, SEO copy, links, metadata, coverage, forms, canonical or sitemap changes. Measured layout-shift improvement not established.",
+      "pages": [
+        "/san-gabriel-inland-empire-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "Southern California and Riverside County laundry hero img tags lack width and height. Original JPEG SOF headers verify 900x1600 and 1536x2048 respectively. Add only intrinsic dimensions to reserve the correct aspect ratio before load; no new image, content, metadata, forms, links, canonical, sitemap or ranking hypothesis changes. Actual layout-shift improvement remains unmeasured. This is a technical layout correction only within the existing protected observation windows; original asset dimensions were verified before the edit.",
+      "pages": [
+        "/southern-california-washer-dryer-pickup/",
+        "/riverside-county-washer-dryer-pickup/"
+      ]
+    },
+    {
       "date": "2026-11-28",
       "type": "verified customer-intake ZIP validation",
       "reason": "Fullerton and Huntington Beach general pickup forms have required text ZIP inputs but lack five-digit HTML validation. Add pattern, minlength, maxlength and accessible validation guidance using the existing California contract; no field names, endpoints, routing, SEO, photos or other content changed. Browser-native validation only; no backend guarantee or fake lead.",
