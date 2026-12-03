@@ -13123,6 +13123,14 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-03",
+      "type": "verified customer intake and routing correction",
+      "reason": "Wildomar laundry form omits city, service, native required floor/location, stairs and photo-sharing plan, and five-digit ZIP validation. Shared customer-routing.js qualifies only when city and state are present; its photo enhancement adds optional link but not required photo plan or access fields. Restore native qualification controls from existing Menifee laundry form with Wildomar-specific city. No SEO content, image, URL, or contact change.",
+      "pages": [
+        "/wildomar-washer-dryer-pickup/"
+      ]
+    },
+    {
       "date": "2026-12-02",
       "type": "verified intrinsic hero image dimensions",
       "reason": "San Gabriel Valley and Inland Empire laundry corridor hero lacks width and height. Original JPEG SOF2 header confirms 1200x1600. Add only intrinsic dimensions to reserve the correct aspect ratio; no asset replacement, SEO copy, links, metadata, coverage, forms, canonical or sitemap changes. Measured layout-shift improvement not established.",
