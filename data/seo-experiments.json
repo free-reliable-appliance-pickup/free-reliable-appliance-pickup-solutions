@@ -13539,6 +13539,29 @@
         "/claremont-washer-dryer-pickup/",
         "/glendora-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native city intake corrections",
+      "reason": "Correct missing native five-digit ZIP validation, service attribution, photo-sharing response and existing optional appliance location and stairs on sixteen Orange County general appliance intake forms. Original Formspree destinations, other controls, non-form HTML, images, coverage, canonicals and sitemaps preserved; no synthetic leads.",
+      "pages": [
+        "/brea-appliance-pickup/",
+        "/la-habra-appliance-pickup/",
+        "/placentia-appliance-pickup/",
+        "/yorba-linda-appliance-pickup/",
+        "/anaheim-hills-appliance-pickup/",
+        "/costa-mesa-appliance-pickup/",
+        "/newport-beach-appliance-pickup/",
+        "/fountain-valley-appliance-pickup/",
+        "/westminster-appliance-pickup/",
+        "/stanton-appliance-pickup/",
+        "/cypress-appliance-pickup/",
+        "/buena-park-appliance-pickup/",
+        "/tustin-appliance-pickup/",
+        "/lake-forest-appliance-pickup/",
+        "/mission-viejo-appliance-pickup/",
+        "/aliso-viejo-appliance-pickup/"
+      ]
     }
   ]
 }
