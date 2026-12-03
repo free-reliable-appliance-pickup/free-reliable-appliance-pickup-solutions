@@ -13123,6 +13123,31 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-03",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "Ten existing Inland Empire laundry JPEG SOF0 headers verified: Rialto, Redlands, Eastvale, Norco, Jurupa Valley, Moreno Valley and Perris 864x1536; Beaumont, Yucaipa and Banning 750x1000. Add only intrinsic dimensions; no asset replacement, metadata, SEO content, links or sitemap changes. No measured layout or ranking benefit claimed.",
+      "pages": [
+        "/rialto-washer-dryer-pickup/",
+        "/redlands-washer-dryer-pickup/",
+        "/beaumont-washer-dryer-pickup/",
+        "/yucaipa-washer-dryer-pickup/",
+        "/eastvale-washer-dryer-pickup/",
+        "/norco-washer-dryer-pickup/",
+        "/banning-washer-dryer-pickup/",
+        "/jurupa-valley-washer-dryer-pickup/",
+        "/moreno-valley-washer-dryer-pickup/",
+        "/perris-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified customer intake and routing correction",
+      "reason": "Norco laundry form missing city; customer-routing.js qualify exits when city or state absent. Add hidden city=Norco to existing fixed-city form; preserve all other fields and Formspree endpoint. No fake submission.",
+      "pages": [
+        "/norco-washer-dryer-pickup/"
+      ]
+    },
+    {
       "date": "2026-12-02",
       "type": "verified intrinsic hero image dimensions",
       "reason": "San Gabriel Valley and Inland Empire laundry corridor hero lacks width and height. Original JPEG SOF2 header confirms 1200x1600. Add only intrinsic dimensions to reserve the correct aspect ratio; no asset replacement, SEO copy, links, metadata, coverage, forms, canonical or sitemap changes. Measured layout-shift improvement not established.",
