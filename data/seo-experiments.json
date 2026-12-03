@@ -13833,6 +13833,23 @@
         "/mission-viejo-appliance-pickup/",
         "/aliso-viejo-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified required form control visibility correction",
+      "reason": "Independent review found required photo and access controls inside collapsed optional details on ten existing general appliance pages. Move these unchanged controls before the disclosure; retain optional property type, correct disclosure label and preserve all existing options, endpoints and validation. No fake leads or SEO content changes.",
+      "pages": [
+        "/baldwin-park-appliance-pickup/",
+        "/diamond-bar-appliance-pickup/",
+        "/el-monte-appliance-pickup/",
+        "/jurupa-valley-appliance-pickup/",
+        "/montebello-appliance-pickup/",
+        "/moreno-valley-appliance-pickup/",
+        "/norco-appliance-pickup/",
+        "/pico-rivera-appliance-pickup/",
+        "/rowland-heights-appliance-pickup/",
+        "/temple-city-appliance-pickup/"
+      ]
     }
   ]
 }
