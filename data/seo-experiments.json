@@ -23,6 +23,37 @@
   },
   "experiments": [
     {
+      "id": "2026-12-03-west-covina-laundry-county-navigation",
+      "market": "West Covina, Los Angeles County, California — washer and dryer pickup",
+      "hypothesis": "One direct link to the existing county laundry guide completes reciprocal city–county navigation and helps visitors find broader pickup guidance when their address is outside West Covina. Search impact is uncertain.",
+      "pagesChanged": [
+        "/west-covina-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/west-covina-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup west covina",
+      "baselinePeriod": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Google Search Console via Windsor.ai, US Web Search",
+        "pageRowReturned": false,
+        "countyLaundryPageRowReturned": false,
+        "note": "No reported rows for the West Covina laundry or Los Angeles County laundry URL; absence does not establish zero true impressions or deindexing. Public HTML confirms county laundry links to West Covina, but city links only to existing regional laundry hub, not county."
+      },
+      "change": "Add exactly one footer link to the existing Los Angeles County washer/dryer guide. Preserve all previous links, copy, image, form, phone, title, schema, canonical, routing, sitemap and other pages.",
+      "successSignals": [
+        "Verify reciprocal links and unchanged intake after deployment.",
+        "Compare finalized 28-day city and county Web Search page and exact-query performance separately; mark sparse data inconclusive.",
+        "Retain or revert after sufficient observation; no ranking guarantee."
+      ],
+      "lastChanged": "2026-12-03",
+      "evaluateNotBefore": "2027-01-07",
+      "preferredReview": "2027-01-10",
+      "status": "running",
+      "freezeRule": "Begin observation only after approved live deployment; extend review gate if needed to preserve the full observation window."
+    },
+    {
       "id": "2026-12-02-sacramento-county-customer-routing",
       "market": "Sacramento County, California",
       "hypothesis": "Replace explicit search-engine-facing geographic ownership prose with practical address-based directions. This may improve clarity for visitors and distinguish county routing from city service intent; search impact uncertain.",
