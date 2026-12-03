@@ -13125,6 +13125,22 @@
     {
       "date": "2026-12-03",
       "type": "verified customer intake and routing correction",
+      "reason": "Nine existing Orange County and San Gabriel Valley laundry forms audited: restore missing city/service attribution, ZIP validation, required floor/stairs and photo-sharing controls only where missing. Preserve all non-form content and existing fields. No new coverage or upload promises.",
+      "pages": [
+        "/westminster-washer-dryer-pickup/",
+        "/rowland-heights-washer-dryer-pickup/",
+        "/hacienda-heights-washer-dryer-pickup/",
+        "/walnut-washer-dryer-pickup/",
+        "/la-habra-washer-dryer-pickup/",
+        "/la-puente-washer-dryer-pickup/",
+        "/placentia-washer-dryer-pickup/",
+        "/cypress-washer-dryer-pickup/",
+        "/stanton-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified customer intake and routing correction",
       "reason": "Lake Elsinore and Calimesa laundry forms lack native required floor/location, stairs and photo-sharing plan and five-digit ZIP validation. Lake Elsinore additionally lacks city, blocking shared routing qualification. Restore existing native controls, source/service attribution and fixed Lake Elsinore city; preserve Calimesa editable city and all non-form content.",
       "pages": [
         "/lake-elsinore-washer-dryer-pickup/",
