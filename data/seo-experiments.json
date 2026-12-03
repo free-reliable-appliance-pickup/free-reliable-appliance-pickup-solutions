@@ -13123,6 +13123,96 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-03",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "Menifee, Murrieta and Temecula existing original JPEG images lack intrinsic dimensions in source HTML. Original SOF2 headers verify 1200×1600 for each; add only width and height. Preserve existing photos, copy, forms, metadata, links, coverage, canonical, sitemap and all SEO experiments. Runtime dimension removal is addressed separately in PR #1591; do not claim rendered stability or ranking improvement from source attributes alone.",
+      "pages": [
+        "/menifee-washer-dryer-pickup/",
+        "/murrieta-washer-dryer-pickup/",
+        "/temecula-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "Six existing California laundry hero JPEG SOF headers verified: Montclair 1200×1600, Chino Hills 1536×2048, San Dimas 1152×1536, Hemet 1536×2048, Wildomar 864×1536, Highland 1536×2048. Add width and height only, preserving original photos, content, forms, canonical, sitemap and experiments. No measured CLS or ranking benefit claimed.",
+      "pages": [
+        "/montclair-washer-dryer-pickup/",
+        "/chino-hills-washer-dryer-pickup/",
+        "/san-dimas-washer-dryer-pickup/",
+        "/hemet-washer-dryer-pickup/",
+        "/wildomar-washer-dryer-pickup/",
+        "/highland-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified customer intake and routing correction",
+      "reason": "Nine existing Orange County and San Gabriel Valley laundry forms audited: restore missing city/service attribution, ZIP validation, required floor/stairs and photo-sharing controls only where missing. Preserve all non-form content and existing fields. No new coverage or upload promises.",
+      "pages": [
+        "/westminster-washer-dryer-pickup/",
+        "/rowland-heights-washer-dryer-pickup/",
+        "/hacienda-heights-washer-dryer-pickup/",
+        "/walnut-washer-dryer-pickup/",
+        "/la-habra-washer-dryer-pickup/",
+        "/la-puente-washer-dryer-pickup/",
+        "/placentia-washer-dryer-pickup/",
+        "/cypress-washer-dryer-pickup/",
+        "/stanton-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified customer intake and routing correction",
+      "reason": "Lake Elsinore and Calimesa laundry forms lack native required floor/location, stairs and photo-sharing plan and five-digit ZIP validation. Lake Elsinore additionally lacks city, blocking shared routing qualification. Restore existing native controls, source/service attribution and fixed Lake Elsinore city; preserve Calimesa editable city and all non-form content.",
+      "pages": [
+        "/lake-elsinore-washer-dryer-pickup/",
+        "/calimesa-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified customer intake and routing correction",
+      "reason": "Wildomar laundry form omits city, service, native required floor/location, stairs and photo-sharing plan, and five-digit ZIP validation. Shared customer-routing.js qualifies only when city and state are present; its photo enhancement adds optional link but not required photo plan or access fields. Restore native qualification controls from existing Menifee laundry form with Wildomar-specific city. No SEO content, image, URL, or contact change.",
+      "pages": [
+        "/wildomar-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "Ten existing Inland Empire laundry JPEG SOF0 headers verified: Rialto, Redlands, Eastvale, Norco, Jurupa Valley, Moreno Valley and Perris 864x1536; Beaumont, Yucaipa and Banning 750x1000. Add only intrinsic dimensions; no asset replacement, metadata, SEO content, links or sitemap changes. No measured layout or ranking benefit claimed.",
+      "pages": [
+        "/rialto-washer-dryer-pickup/",
+        "/redlands-washer-dryer-pickup/",
+        "/beaumont-washer-dryer-pickup/",
+        "/yucaipa-washer-dryer-pickup/",
+        "/eastvale-washer-dryer-pickup/",
+        "/norco-washer-dryer-pickup/",
+        "/banning-washer-dryer-pickup/",
+        "/jurupa-valley-washer-dryer-pickup/",
+        "/moreno-valley-washer-dryer-pickup/",
+        "/perris-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified customer intake and routing correction",
+      "reason": "Norco laundry form missing city; customer-routing.js qualify exits when city or state absent. Add hidden city=Norco to existing fixed-city form; preserve all other fields and Formspree endpoint. No fake submission.",
+      "pages": [
+        "/norco-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "native laundry intake validation and photo-sharing repair",
+      "reason": "Reconcile the Pico Rivera and Montebello form-only corrections from conflicting PR #1566 against current main; add five-digit ZIP validation and required photo-sharing plan, optional photo link and truthful no-upload disclosure. All other form controls, original Formspree endpoint, non-form HTML, photos, metadata, links, canonicals and sitemaps preserved. No synthetic submissions or measured conversion/ranking claim. Registry overlap with pending #1629, #1630 and #1631 requires reconciliation after an approved release.",
+      "pages": [
+        "/pico-rivera-washer-dryer-pickup/",
+        "/montebello-washer-dryer-pickup/"
+      ]
+    },
+    {
       "date": "2026-12-02",
       "type": "verified intrinsic hero image dimensions",
       "reason": "San Gabriel Valley and Inland Empire laundry corridor hero lacks width and height. Original JPEG SOF2 header confirms 1200x1600. Add only intrinsic dimensions to reserve the correct aspect ratio; no asset replacement, SEO copy, links, metadata, coverage, forms, canonical or sitemap changes. Measured layout-shift improvement not established.",
