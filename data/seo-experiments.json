@@ -13561,6 +13561,26 @@
       "pages": [
         "/bermuda-dunes-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Five existing California laundry hero tags lacked dimensions. Verified original asset bytes: Costa Mesa 1536×1026 (JPEG signature despite .png filename), Duarte, Glendale and Hesperia 1536×2048; Fremont 864×1536. Add only width and height to existing tags; no URL or asset changes. Actual CLS and ranking effects unmeasured.",
+      "pages": [
+        "/costa-mesa-washer-dryer-pickup/",
+        "/duarte-washer-dryer-pickup/",
+        "/glendale-washer-dryer-pickup/",
+        "/hesperia-washer-dryer-pickup/",
+        "/fremont-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Fremont existing laundry form omitted city required by customer-routing.js, service attribution, native ZIP format, structured location/stairs and photo-sharing plan. Add missing fields, optional photo link and no-upload disclosure only; preserve endpoint, original customer controls and non-form content except separate verified hero dimensions. No synthetic submissions or delivery claim.",
+      "pages": [
+        "/fremont-washer-dryer-pickup/"
+      ]
     }
   ]
 }
