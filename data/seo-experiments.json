@@ -420,6 +420,33 @@
       "freezeRule": "Provisional gate; release by Dec 14 only, otherwise extend before merge. Start observation at verified production deployment and allow at least 14 days plus 3 days finalization."
     },
     {
+      "id": "2026-12-02-la-county-laundry-address-guidance",
+      "market": "Los Angeles County, CA — washer and dryer pickup",
+      "hypothesis": "Replacing repetitive geographic network wording with practical address and loading guidance improves customer clarity; organic effect is uncertain.",
+      "pagesChanged": [
+        "/los-angeles-county-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/los-angeles-county-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup los angeles county",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Google Search Console via SMEPost, finalized three-day page insights",
+        "note": "No reported page or query row; not proof of deindexing. Live HTTP 200, index/follow, self-declared canonical and membership in both sitemaps verified; general county page contains nine references to this URL."
+      },
+      "change": "Replace one repetitive H2 text and one paragraph only. Preserve section ID and all other bytes, including links, forms, phone routing, images, metadata, schema, scripts and sitemap membership.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks accrue to county laundry page without compromising city owner visibility or customer navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start observation only after approved deployment; extend to 14 finalized days plus data lag."
+    },
+    {
       "id": "2026-11-27-inland-empire-laundry-clarity",
       "productionDeployment": {
         "verifiedAt": "2026-11-29T03:50:25Z",
