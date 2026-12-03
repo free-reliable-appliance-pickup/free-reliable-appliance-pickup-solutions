@@ -13123,6 +13123,16 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-03",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "Menifee, Murrieta and Temecula existing original JPEG images lack intrinsic dimensions in source HTML. Original SOF2 headers verify 1200×1600 for each; add only width and height. Preserve existing photos, copy, forms, metadata, links, coverage, canonical, sitemap and all SEO experiments. Runtime dimension removal is addressed separately in PR #1591; do not claim rendered stability or ranking improvement from source attributes alone.",
+      "pages": [
+        "/menifee-washer-dryer-pickup/",
+        "/murrieta-washer-dryer-pickup/",
+        "/temecula-washer-dryer-pickup/"
+      ]
+    },
+    {
       "date": "2026-12-02",
       "type": "verified intrinsic hero image dimensions",
       "reason": "San Gabriel Valley and Inland Empire laundry corridor hero lacks width and height. Original JPEG SOF2 header confirms 1200x1600. Add only intrinsic dimensions to reserve the correct aspect ratio; no asset replacement, SEO copy, links, metadata, coverage, forms, canonical or sitemap changes. Measured layout-shift improvement not established.",
