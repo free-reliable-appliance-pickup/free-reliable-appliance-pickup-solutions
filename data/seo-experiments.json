@@ -23,6 +23,33 @@
   },
   "experiments": [
     {
+      "id": "2026-12-02-california-state-laundry-customer-guidance",
+      "market": "California statewide washer and dryer pickup",
+      "hypothesis": "Replace one search-engine-facing sentence with practical customer routing guidance. Ranking impact is uncertain.",
+      "pagesChanged": [
+        "/california-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/california-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup california",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Connected first-party Google Search Console via SMEPost",
+        "note": "No reported page row in the available three-day window; not proof of deindexing. No exact-query baseline available."
+      },
+      "change": "Replace one sentence only; preserve all links, repair guidance, forms, metadata, photos, sitemap, canonicals and coverage.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and qualified clicks on the statewide page; preserve local city-page ownership."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "proposed",
+      "freezeRule": "Begin observation only after approved deployment; extend to at least 14 finalized days plus reporting lag."
+    },
+    {
       "id": "2026-12-02-irvine-customer-guidance",
       "market": "Irvine, CA general appliance pickup",
       "hypothesis": "Replacing internal search-targeting explanations with practical pickup guidance makes the existing customer page clearer; organic effect is uncertain.",
