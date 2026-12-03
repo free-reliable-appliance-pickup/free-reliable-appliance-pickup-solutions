@@ -564,6 +564,60 @@
       "freezeRule": "Provisional conservative gate: release against this record only through 2026-12-14; for later release extend the gate before merge. Record verified production deployment in a registry-only follow-up and ensure evaluateNotBefore is at least 17 days after deployment. No speculative changes before evaluation."
     },
     {
+      "id": "2026-12-02-santa-ana-general-customer-guidance",
+      "market": "Santa Ana, CA — general appliance pickup",
+      "hypothesis": "Replace explicit search-intent wording with clear customer address and request guidance; organic effect uncertain.",
+      "pagesChanged": [
+        "/santa-ana-appliance-pickup/"
+      ],
+      "protectedOwner": "/santa-ana-appliance-pickup/",
+      "ownerQuery": "free appliance pickup santa ana",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console via SMEPost",
+        "note": "No reported page row in three-day period; not proof of deindexing. Live HTTP 200, self-declared canonical and request form verified."
+      },
+      "change": "Replace two text phrases in one existing paragraph; preserve all other HTML bytes, including links, forms, phone, images, schema, metadata and indexability.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks on the dedicated city page; preserve customer navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start observation after approved deployment; extend to 14 finalized days plus data lag."
+    },
+    {
+      "id": "2026-12-02-huntington-beach-general-customer-guidance",
+      "market": "Huntington Beach, CA — general appliance pickup",
+      "hypothesis": "Replace explicit search-intent wording with clear customer address and request guidance; organic effect uncertain.",
+      "pagesChanged": [
+        "/huntington-beach-appliance-pickup/"
+      ],
+      "protectedOwner": "/huntington-beach-appliance-pickup/",
+      "ownerQuery": "free appliance pickup huntington beach",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console via SMEPost",
+        "note": "No reported page row in three-day period; not proof of deindexing. Live HTTP 200, self-declared canonical and request form verified."
+      },
+      "change": "Replace one existing heading-like phrase in a paragraph; preserve all other HTML bytes, including links, forms, phone, images, schema, metadata and indexability.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks on the dedicated city page; preserve customer navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start observation after approved deployment; extend to 14 finalized days plus data lag."
+    },
+    {
       "id": "2026-11-27-ca-four-laundry-clarity-pilot",
       "market": "Pasadena, Pomona, Long Beach and Fresno — California washer and dryer pickup",
       "hypothesis": "Condense one overlapping information section per page, retaining distinct local and equipment guidance; measure whether customer clarity and search discovery improve.",
