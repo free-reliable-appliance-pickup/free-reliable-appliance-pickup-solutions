@@ -13539,6 +13539,28 @@
         "/claremont-washer-dryer-pickup/",
         "/glendora-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Add width and height only to seven existing California laundry hero tags. Original JPEG start-of-frame dimensions verified from asset bytes: Aliso Viejo 1152×1536, Apple Valley 1536×2048, Arcadia 1200×1600, Bakersfield and Cathedral City 864×1536, Brea and Burbank 1152×1536. Reversible source replacements; no image URL, copy, form, links, canonical, coverage or sitemap changes. Actual layout-shift and ranking effects unmeasured.",
+      "pages": [
+        "/aliso-viejo-washer-dryer-pickup/",
+        "/apple-valley-washer-dryer-pickup/",
+        "/arcadia-washer-dryer-pickup/",
+        "/bakersfield-washer-dryer-pickup/",
+        "/brea-washer-dryer-pickup/",
+        "/burbank-washer-dryer-pickup/",
+        "/cathedral-city-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Bermuda Dunes existing laundry form omitted city required by customer-routing.js, service attribution, native ZIP format, structured location/stairs and photo-sharing plan. Add missing fields only, including optional photo link and no-upload disclosure. Preserve existing endpoint, customer controls, links, non-form content, metadata, coverage and sitemaps. No synthetic lead or delivery claim.",
+      "pages": [
+        "/bermuda-dunes-washer-dryer-pickup/"
+      ]
     }
   ]
 }
