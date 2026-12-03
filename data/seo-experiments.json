@@ -13539,6 +13539,27 @@
         "/claremont-washer-dryer-pickup/",
         "/glendora-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native city intake corrections",
+      "reason": "Correct missing native five-digit ZIP validation, service attribution and required existing photo-sharing, appliance location and stair response controls on fourteen existing Los Angeles County general appliance intake forms. Existing blank choice options, original Formspree destinations, all other controls, non-form HTML, images, coverage, canonical URLs and sitemaps preserved. No synthetic leads.",
+      "pages": [
+        "/rowland-heights-appliance-pickup/",
+        "/hacienda-heights-appliance-pickup/",
+        "/walnut-appliance-pickup/",
+        "/diamond-bar-appliance-pickup/",
+        "/azusa-appliance-pickup/",
+        "/duarte-appliance-pickup/",
+        "/arcadia-appliance-pickup/",
+        "/temple-city-appliance-pickup/",
+        "/monrovia-appliance-pickup/",
+        "/el-monte-appliance-pickup/",
+        "/baldwin-park-appliance-pickup/",
+        "/whittier-appliance-pickup/",
+        "/pico-rivera-appliance-pickup/",
+        "/montebello-appliance-pickup/"
+      ]
     }
   ]
 }
