@@ -23,6 +23,347 @@
   },
   "experiments": [
     {
+      "id": "2026-12-03-west-covina-laundry-county-navigation",
+      "market": "West Covina, Los Angeles County, California — washer and dryer pickup",
+      "hypothesis": "One direct link to the existing county laundry guide completes reciprocal city–county navigation and helps visitors find broader pickup guidance when their address is outside West Covina. Search impact is uncertain.",
+      "pagesChanged": [
+        "/west-covina-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/west-covina-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup west covina",
+      "baselinePeriod": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Google Search Console via Windsor.ai, US Web Search",
+        "pageRowReturned": false,
+        "countyLaundryPageRowReturned": false,
+        "note": "No reported rows for the West Covina laundry or Los Angeles County laundry URL; absence does not establish zero true impressions or deindexing. Public HTML confirms county laundry links to West Covina, but city links only to existing regional laundry hub, not county."
+      },
+      "change": "Add exactly one footer link to the existing Los Angeles County washer/dryer guide. Preserve all previous links, copy, image, form, phone, title, schema, canonical, routing, sitemap and other pages.",
+      "successSignals": [
+        "Verify reciprocal links and unchanged intake after deployment.",
+        "Compare finalized 28-day city and county Web Search page and exact-query performance separately; mark sparse data inconclusive.",
+        "Retain or revert after sufficient observation; no ranking guarantee."
+      ],
+      "lastChanged": "2026-12-03",
+      "evaluateNotBefore": "2027-01-07",
+      "preferredReview": "2027-01-10",
+      "status": "running",
+      "freezeRule": "Begin observation only after approved live deployment; extend review gate if needed to preserve the full observation window."
+    },
+    {
+      "id": "2026-12-02-sacramento-county-customer-routing",
+      "market": "Sacramento County, California",
+      "hypothesis": "Replace explicit search-engine-facing geographic ownership prose with practical address-based directions. This may improve clarity for visitors and distinguish county routing from city service intent; search impact uncertain.",
+      "pagesChanged": [
+        "/sacramento-county-appliance-pickup/"
+      ],
+      "protectedOwner": "/sacramento-county-appliance-pickup/",
+      "ownerQuery": "free appliance pickup sacramento county",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via SMEPost GSC SEO & Content Planner; three finalized days, no historical comparison",
+        "ownerQueryBaseline": null,
+        "overlapQuery": "sacramento appliance removal",
+        "city": {
+          "impressions": 4,
+          "clicks": 0,
+          "averagePosition": 23
+        },
+        "county": {
+          "impressions": 1,
+          "clicks": 0,
+          "averagePosition": 1
+        },
+        "note": "Only five reported impressions for this overlapping query; not evidence of a penalty or stable ranking. Exact county owner query baseline unavailable."
+      },
+      "change": "Replace one paragraph in Choose the Correct Sacramento Area Page section with customer-facing address guidance; preserve all links, metadata, forms, images, scripts, canonical and sitemap. City and metro pages unchanged.",
+      "successSignals": [
+        "Verify exact paragraph and existing routing links after deployment without submitting a lead.",
+        "Review finalized county and city page impressions and shared query observations separately; no causal claim from sparse samples.",
+        "Keep, revise or revert after a sufficiently informative observation period."
+      ],
+      "lastChanged": "2026-12-02",
+      "evaluateNotBefore": "2027-01-06",
+      "preferredReview": "2027-01-09",
+      "status": "running",
+      "freezeRule": "Guard activates only on merge; start observation after verified production deployment. Extend gate in reviewed registry-only change if required for at least 14 full observation days plus 3 finalization days."
+    },
+    {
+      "id": "2026-12-02-california-state-laundry-customer-guidance",
+      "market": "California statewide washer and dryer pickup",
+      "hypothesis": "Replace one search-engine-facing sentence with practical customer routing guidance. Ranking impact is uncertain.",
+      "pagesChanged": [
+        "/california-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/california-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup california",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Connected first-party Google Search Console via SMEPost",
+        "note": "No reported page row in the available three-day window; not proof of deindexing. No exact-query baseline available."
+      },
+      "change": "Replace one sentence only; preserve all links, repair guidance, forms, metadata, photos, sitemap, canonicals and coverage.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and qualified clicks on the statewide page; preserve local city-page ownership."
+      ],
+      "evaluateNotBefore": "2027-01-06",
+      "preferredReview": "2027-01-09",
+      "status": "running",
+      "freezeRule": "Activate protection on approved merge. Observation begins only after verified live deployment. The January 6 gate is valid only if deployment occurs by December 19, 2026; otherwise extend the gate before release to at least 14 finalized days plus 3 reporting days after deployment. No speculative edits during observation."
+    },
+    {
+      "id": "2026-12-02-irvine-customer-guidance",
+      "market": "Irvine, CA general appliance pickup",
+      "hypothesis": "Replacing internal search-targeting explanations with practical pickup guidance makes the existing customer page clearer; organic effect is uncertain.",
+      "pagesChanged": [
+        "/irvine-appliance-pickup/"
+      ],
+      "protectedOwner": "/irvine-appliance-pickup/",
+      "ownerQuery": "free appliance pickup irvine",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-02",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai",
+        "note": "No reported row for the general Irvine URL in the 28-day page report; not proof of deindexing."
+      },
+      "change": "Four exact text replacements only in three existing customer-facing passages; preserve all links, metadata, intake, scripts, images, canonicals and existing service qualifications.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks accrue to Irvine general page; specialty pages retain specific intent."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "proposed",
+      "freezeRule": "Begin observation only after approved deployment, extend for 14 finalized days plus data lag."
+    },
+    {
+      "id": "2026-12-02-socal-laundry-customer-guidance",
+      "market": "Southern California — washer and dryer pickup",
+      "hypothesis": "Replace explicit search-keyword and publishing-strategy language with customer preparation guidance; organic benefit unproven.",
+      "pagesChanged": [
+        "/southern-california-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/southern-california-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup southern california",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "dataSource": "Finalized GSC via SMEPost; no page or query row returned; limited three-day access."
+      },
+      "change": "Replace one link-free section with practical replacement timing, machine condition and access guidance; preserve all other markup, metadata, forms, photos, schema, links, routing and sitemaps.",
+      "successSignals": [
+        "Relevant Web impressions and clicks accrue to dedicated regional laundry page without weakening city owner visibility."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start only after approved deployment; extend to 14 finalized observation days plus finalization lag."
+    },
+    {
+      "id": "2026-12-02-la-county-laundry-address-guidance",
+      "market": "Los Angeles County, CA — washer and dryer pickup",
+      "hypothesis": "Replacing repetitive geographic network wording with practical address and loading guidance improves customer clarity; organic effect is uncertain.",
+      "pagesChanged": [
+        "/los-angeles-county-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/los-angeles-county-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup los angeles county",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Google Search Console via SMEPost, finalized three-day page insights",
+        "note": "No reported page or query row; not proof of deindexing. Live HTTP 200, index/follow, self-declared canonical and membership in both sitemaps verified; general county page contains nine references to this URL."
+      },
+      "change": "Replace one repetitive H2 text and one paragraph only. Preserve section ID and all other bytes, including links, forms, phone routing, images, metadata, schema, scripts and sitemap membership.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks accrue to county laundry page without compromising city owner visibility or customer navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start observation only after approved deployment; extend to 14 finalized days plus data lag."
+    },
+    {
+      "id": "2026-12-02-santa-ana-general-customer-guidance",
+      "market": "Santa Ana, CA — general appliance pickup",
+      "hypothesis": "Replace explicit search-intent wording with clear customer address and request guidance; organic effect uncertain.",
+      "pagesChanged": [
+        "/santa-ana-appliance-pickup/"
+      ],
+      "protectedOwner": "/santa-ana-appliance-pickup/",
+      "ownerQuery": "free appliance pickup santa ana",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console via SMEPost",
+        "note": "No reported page row in three-day period; not proof of deindexing. Live HTTP 200, self-declared canonical and request form verified."
+      },
+      "change": "Replace two text phrases in one existing paragraph; preserve all other HTML bytes, including links, forms, phone, images, schema, metadata and indexability.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks on the dedicated city page; preserve customer navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start observation after approved deployment; extend to 14 finalized days plus data lag."
+    },
+    {
+      "id": "2026-12-02-huntington-beach-general-customer-guidance",
+      "market": "Huntington Beach, CA — general appliance pickup",
+      "hypothesis": "Replace explicit search-intent wording with clear customer address and request guidance; organic effect uncertain.",
+      "pagesChanged": [
+        "/huntington-beach-appliance-pickup/"
+      ],
+      "protectedOwner": "/huntington-beach-appliance-pickup/",
+      "ownerQuery": "free appliance pickup huntington beach",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console via SMEPost",
+        "note": "No reported page row in three-day period; not proof of deindexing. Live HTTP 200, self-declared canonical and request form verified."
+      },
+      "change": "Replace one existing heading-like phrase in a paragraph; preserve all other HTML bytes, including links, forms, phone, images, schema, metadata and indexability.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and clicks on the dedicated city page; preserve customer navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start observation after approved deployment; extend to 14 finalized days plus data lag."
+    },
+    {
+      "id": "2026-11-29-rancho-cooling-repetition-recovery",
+      "market": "Rancho Cucamonga, CA",
+      "hypothesis": "Removing redundant scope and search-phrase boilerplate from cooling specialty pages may improve customer clarity and reduce competing general query signals; not a proven cause or fix for sitewide decline.",
+      "pagesChanged": [
+        "/rancho-cucamonga-freezer-pickup/",
+        "/rancho-cucamonga-refrigerator-pickup/"
+      ],
+      "lastChanged": "2026-11-29",
+      "baselinePeriod": {
+        "start": "2026-10-27",
+        "end": "2026-11-23"
+      },
+      "baseline": {
+        "dataSource": "Windsor.ai connected Google Search Console web query+page, all countries",
+        "refrigeratorExactQuery": {
+          "general": {
+            "impressions": 24,
+            "position": 5.1667
+          },
+          "freezer": {
+            "impressions": 12,
+            "position": 21.25
+          },
+          "refrigerator": {
+            "impressions": 9,
+            "position": 9.2222
+          }
+        },
+        "generalExactQuery": {
+          "general": {
+            "impressions": 22,
+            "position": 10.1364
+          },
+          "refrigerator": {
+            "impressions": 8,
+            "position": 35
+          },
+          "freezer": {
+            "impressions": 3,
+            "position": 16.3333
+          }
+        },
+        "caveat": "No clicks for these rows; November 24 onward reported sitewide drop requires completeness verification; compare matched windows and holdouts."
+      },
+      "change": "Remove duplicate scope note and redundant 'If you searched for' paragraph on each cooling page. Retain one natural near-me query reference in the existing scope paragraph to meet California Gold Model parity; keep its city routing link, titles, metadata, forms, schema, images, canonicals, main city and laundry pages unchanged.",
+      "successSignals": [
+        "Correct specialty and city URL ownership for exact queries",
+        "No loss of qualified clicks or form access; assess against sitewide trend"
+      ],
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2026-12-31",
+      "status": "running",
+      "freezeRule": "The running status activates the existing edit guard on merge to main, not the measurement window. Record verified production deployment before starting observation. If deployment occurs after December 14, 2026, or leaves fewer than 14 full observation days plus 3 finalization days, extend evaluateNotBefore and preferredReview through a separately reviewed registry-only change before any evaluation, keep/revise/revert decision, or substantive page edits. No speculative edits before review."
+    },
+    {
+      "id": "2026-12-02-ca-inland-county-laundry-parent-navigation",
+      "market": "San Bernardino and Riverside counties — washer and dryer pickup",
+      "hypothesis": "Complete reciprocal navigation to existing regional laundry hub; improved discovery is possible but unproven.",
+      "pagesChanged": [
+        "/san-bernardino-county-washer-dryer-pickup/",
+        "/riverside-county-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/san-bernardino-county-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup san bernardino county",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "dataSource": "Finalized GSC via SMEPost: neither county laundry page returned a page row; limited three-day window."
+      },
+      "change": "Add one parent laundry hub link to the existing footer of each county page. No other markup, service claims, forms, contact, metadata, images, scripts or sitemap changes.",
+      "successSignals": [
+        "Relevant Google Web impressions and clicks on each county laundry page and parent hub; no lost local navigation."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start only after approved deployment; extend to 14 finalized observation days plus finalization lag."
+    },
+    {
+      "id": "2026-12-02-southern-california-regional-guidance-consolidation",
+      "market": "Southern California — regional general appliance pickup",
+      "hypothesis": "Consolidating redundant site-routing explanation into direct customer address guidance improves clarity; organic impact is uncertain.",
+      "pagesChanged": [
+        "/southern-california-appliance-pickup/"
+      ],
+      "protectedOwner": "/southern-california-appliance-pickup/",
+      "ownerQuery": "free appliance pickup southern california",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "dataSource": "Finalized GSC via SMEPost; no page or exact-query row returned. Public web discovery confirmed existing page; not a local Google ranking measurement."
+      },
+      "change": "Replace one routing paragraph and remove one redundant link-free routing section; preserve all links, metadata, photos, forms and scripts. Replace existing priority-city grouping with an alphabetical directory of 83 existing sitemap-listed city destinations: 82 direct links and one Ventura jump to the existing coastal owner link, preserving all prior anchors and regional links. City catalog membership is not proof of service availability; keep conditional request disclosure.",
+      "successSignals": [
+        "Relevant Google Web impressions and clicks accrue to the dedicated regional page without reducing city owner visibility or image visibility."
+      ],
+      "evaluateNotBefore": "2026-12-19",
+      "preferredReview": "2026-12-22",
+      "status": "running",
+      "freezeRule": "Start only after approved deployment; extend to 14 finalized observation days plus finalization lag."
+    },
+    {
       "id": "2026-11-30-riverside-laundry-customer-consolidation",
       "market": "Riverside, California — washer and dryer pickup",
       "hypothesis": "Consolidating repeated laundry testing/access guidance and replacing internal-facing network wording with a practical mixed-load handoff may clarify laundry intent without affecting customer intake. Search impact uncertain.",
@@ -12781,6 +13122,23 @@
     }
   ],
   "technicalMaintenance": [
+    {
+      "date": "2026-12-02",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "San Gabriel Valley and Inland Empire laundry corridor hero lacks width and height. Original JPEG SOF2 header confirms 1200x1600. Add only intrinsic dimensions to reserve the correct aspect ratio; no asset replacement, SEO copy, links, metadata, coverage, forms, canonical or sitemap changes. Measured layout-shift improvement not established.",
+      "pages": [
+        "/san-gabriel-inland-empire-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "type": "verified intrinsic hero image dimensions",
+      "reason": "Southern California and Riverside County laundry hero img tags lack width and height. Original JPEG SOF headers verify 900x1600 and 1536x2048 respectively. Add only intrinsic dimensions to reserve the correct aspect ratio before load; no new image, content, metadata, forms, links, canonical, sitemap or ranking hypothesis changes. Actual layout-shift improvement remains unmeasured. This is a technical layout correction only within the existing protected observation windows; original asset dimensions were verified before the edit.",
+      "pages": [
+        "/southern-california-washer-dryer-pickup/",
+        "/riverside-county-washer-dryer-pickup/"
+      ]
+    },
     {
       "date": "2026-11-28",
       "type": "verified customer-intake ZIP validation",
