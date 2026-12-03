@@ -13539,6 +13539,15 @@
         "/claremont-washer-dryer-pickup/",
         "/glendora-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native regional intake correction",
+      "reason": "Southern California general pickup form lacked native five-digit ZIP validation and explicit service attribution; San Gabriel Valley laundry form lacked explicit service attribution. Add only matching controls already used on neighboring California regional forms. Existing endpoints, routing city/state/source values, all existing fields, photos, SEO content, links, canonicals and sitemaps unchanged. No synthetic submissions.",
+      "pages": [
+        "/southern-california-appliance-pickup/",
+        "/san-gabriel-valley-washer-dryer-pickup/"
+      ]
     }
   ]
 }
