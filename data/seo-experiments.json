@@ -13626,6 +13626,44 @@
       "pages": [
         "/oakland-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Sixteen existing California laundry hero tags lacked intrinsic dimensions. Original asset byte checks: Rancho Mirage, Sacramento, San Francisco, San Jose, San Luis Obispo, Santa Barbara, Santa Monica, Torrance, Ventura, Visalia 864×1536; Rancho Santa Margarita and San Diego 900×1600; San Clemente and Stockton 1152×1536; San Juan Capistrano 1536×1152; Victorville 1536×2048. Add only width/height, preserve source and content. Actual layout-shift and ranking impact unmeasured.",
+      "pages": [
+        "/rancho-mirage-washer-dryer-pickup/",
+        "/rancho-santa-margarita-washer-dryer-pickup/",
+        "/sacramento-washer-dryer-pickup/",
+        "/san-clemente-washer-dryer-pickup/",
+        "/san-diego-washer-dryer-pickup/",
+        "/san-francisco-washer-dryer-pickup/",
+        "/san-jose-washer-dryer-pickup/",
+        "/san-juan-capistrano-washer-dryer-pickup/",
+        "/san-luis-obispo-washer-dryer-pickup/",
+        "/santa-barbara-washer-dryer-pickup/",
+        "/santa-monica-washer-dryer-pickup/",
+        "/stockton-washer-dryer-pickup/",
+        "/torrance-washer-dryer-pickup/",
+        "/ventura-washer-dryer-pickup/",
+        "/victorville-washer-dryer-pickup/",
+        "/visalia-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Rancho Santa Margarita, Torrance and Victorville lacked explicit service attribution; San Francisco and San Luis Obispo lacked ZIP validation and required photo plan; Santa Barbara, Santa Monica and Ventura lacked city/service routing attribution and ZIP/photo controls, with Santa Barbara and Ventura location/stairs silently defaulting and Santa Monica missing these fields. Restore missing controls and blank required choices while preserving original options, destination and other fields; Stockton already has required text-photo plan and retains it. Non-form changes limited to separately verified dimensions. No synthetic submissions or delivery claim.",
+      "pages": [
+        "/rancho-santa-margarita-washer-dryer-pickup/",
+        "/san-francisco-washer-dryer-pickup/",
+        "/san-luis-obispo-washer-dryer-pickup/",
+        "/santa-barbara-washer-dryer-pickup/",
+        "/santa-monica-washer-dryer-pickup/",
+        "/torrance-washer-dryer-pickup/",
+        "/ventura-washer-dryer-pickup/",
+        "/victorville-washer-dryer-pickup/"
+      ]
     }
   ]
 }
