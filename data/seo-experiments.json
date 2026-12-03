@@ -13604,6 +13604,28 @@
       "pages": [
         "/laguna-beach-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Seven existing California laundry hero tags lacked dimensions. Verified original JPEG asset bytes: Long Beach and Palmdale 1536×2048; Mission Viejo 1200×1600; Modesto, Oakland, Palm Desert and Palm Springs 864×1536. Add only intrinsic width/height; preserve existing URLs and content. Newport Beach deliberately unchanged because its existing 4:3 frame reserves space and preserves intentional cropping. Actual layout-shift and ranking effects unmeasured.",
+      "pages": [
+        "/long-beach-washer-dryer-pickup/",
+        "/mission-viejo-washer-dryer-pickup/",
+        "/modesto-washer-dryer-pickup/",
+        "/oakland-washer-dryer-pickup/",
+        "/palm-desert-washer-dryer-pickup/",
+        "/palm-springs-washer-dryer-pickup/",
+        "/palmdale-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified native customer intake and routing repair",
+      "reason": "Oakland existing laundry form omitted city required by customer-routing.js, service attribution, native ZIP validation, structured location/stairs and photo-sharing plan. Add missing fields, optional photo link and no-upload disclosure; preserve endpoint, original controls and non-form content except separate verified hero dimensions. Modesto existing required photo_method and ZIP+4 validation already work and are unchanged. No synthetic submissions or delivery claim.",
+      "pages": [
+        "/oakland-washer-dryer-pickup/"
+      ]
     }
   ]
 }
