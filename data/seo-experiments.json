@@ -23,6 +23,74 @@
   },
   "experiments": [
     {
+      "id": "2026-12-02-sacramento-county-customer-routing",
+      "market": "Sacramento County, California",
+      "hypothesis": "Replace explicit search-engine-facing geographic ownership prose with practical address-based directions. This may improve clarity for visitors and distinguish county routing from city service intent; search impact uncertain.",
+      "pagesChanged": [
+        "/sacramento-county-appliance-pickup/"
+      ],
+      "protectedOwner": "/sacramento-county-appliance-pickup/",
+      "ownerQuery": "free appliance pickup sacramento county",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via SMEPost GSC SEO & Content Planner; three finalized days, no historical comparison",
+        "ownerQueryBaseline": null,
+        "overlapQuery": "sacramento appliance removal",
+        "city": {
+          "impressions": 4,
+          "clicks": 0,
+          "averagePosition": 23
+        },
+        "county": {
+          "impressions": 1,
+          "clicks": 0,
+          "averagePosition": 1
+        },
+        "note": "Only five reported impressions for this overlapping query; not evidence of a penalty or stable ranking. Exact county owner query baseline unavailable."
+      },
+      "change": "Replace one paragraph in Choose the Correct Sacramento Area Page section with customer-facing address guidance; preserve all links, metadata, forms, images, scripts, canonical and sitemap. City and metro pages unchanged.",
+      "successSignals": [
+        "Verify exact paragraph and existing routing links after deployment without submitting a lead.",
+        "Review finalized county and city page impressions and shared query observations separately; no causal claim from sparse samples.",
+        "Keep, revise or revert after a sufficiently informative observation period."
+      ],
+      "lastChanged": "2026-12-02",
+      "evaluateNotBefore": "2027-01-06",
+      "preferredReview": "2027-01-09",
+      "status": "running",
+      "freezeRule": "Guard activates only on merge; start observation after verified production deployment. Extend gate in reviewed registry-only change if required for at least 14 full observation days plus 3 finalization days."
+    },
+    {
+      "id": "2026-12-02-california-state-laundry-customer-guidance",
+      "market": "California statewide washer and dryer pickup",
+      "hypothesis": "Replace one search-engine-facing sentence with practical customer routing guidance. Ranking impact is uncertain.",
+      "pagesChanged": [
+        "/california-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/california-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup california",
+      "lastChanged": "2026-12-02",
+      "baselinePeriod": {
+        "start": "2026-11-28",
+        "end": "2026-11-30"
+      },
+      "baseline": {
+        "source": "Connected first-party Google Search Console via SMEPost",
+        "note": "No reported page row in the available three-day window; not proof of deindexing. No exact-query baseline available."
+      },
+      "change": "Replace one sentence only; preserve all links, repair guidance, forms, metadata, photos, sitemap, canonicals and coverage.",
+      "successSignals": [
+        "Relevant finalized Google Web impressions and qualified clicks on the statewide page; preserve local city-page ownership."
+      ],
+      "evaluateNotBefore": "2027-01-06",
+      "preferredReview": "2027-01-09",
+      "status": "running",
+      "freezeRule": "Activate protection on approved merge. Observation begins only after verified live deployment. The January 6 gate is valid only if deployment occurs by December 19, 2026; otherwise extend the gate before release to at least 14 finalized days plus 3 reporting days after deployment. No speculative edits during observation."
+    },
+    {
       "id": "2026-12-02-irvine-customer-guidance",
       "market": "Irvine, CA general appliance pickup",
       "hypothesis": "Replacing internal search-targeting explanations with practical pickup guidance makes the existing customer page clearer; organic effect is uncertain.",
