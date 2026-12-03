@@ -13581,6 +13581,29 @@
       "pages": [
         "/fremont-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified image layout correction",
+      "reason": "Eight existing California laundry hero tags lacked dimensions. Verified original JPEG asset bytes: Indian Wells, Indio, La Quinta and La Verne 864×1536; Laguna Beach 691×1536; Laguna Niguel 1152×1536; Lake Forest 1200×1600; Lancaster 1152×2048. Add only intrinsic width/height; preserve image URLs and content. Layout-shift and ranking effects unmeasured.",
+      "pages": [
+        "/indian-wells-washer-dryer-pickup/",
+        "/indio-washer-dryer-pickup/",
+        "/la-quinta-washer-dryer-pickup/",
+        "/la-verne-washer-dryer-pickup/",
+        "/laguna-beach-washer-dryer-pickup/",
+        "/laguna-niguel-washer-dryer-pickup/",
+        "/lake-forest-washer-dryer-pickup/",
+        "/lancaster-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified service attribution correction",
+      "reason": "Laguna Beach existing native laundry form had no explicit service field. Add hidden service attribution only; preserve Formspree destination, existing intake controls and all content except separately verified hero dimensions. No synthetic submission or delivery claim.",
+      "pages": [
+        "/laguna-beach-washer-dryer-pickup/"
+      ]
     }
   ]
 }
