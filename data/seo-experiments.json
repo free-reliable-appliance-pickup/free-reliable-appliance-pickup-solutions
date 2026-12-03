@@ -13123,6 +13123,15 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-03",
+      "type": "native laundry intake validation and photo-sharing repair",
+      "reason": "Reconcile the Pico Rivera and Montebello form-only corrections from conflicting PR #1566 against current main; add five-digit ZIP validation and required photo-sharing plan, optional photo link and truthful no-upload disclosure. All other form controls, original Formspree endpoint, non-form HTML, photos, metadata, links, canonicals and sitemaps preserved. No synthetic submissions or measured conversion/ranking claim. Registry overlap with pending #1629, #1630 and #1631 requires reconciliation after an approved release.",
+      "pages": [
+        "/pico-rivera-washer-dryer-pickup/",
+        "/montebello-washer-dryer-pickup/"
+      ]
+    },
+    {
       "date": "2026-12-02",
       "type": "verified intrinsic hero image dimensions",
       "reason": "San Gabriel Valley and Inland Empire laundry corridor hero lacks width and height. Original JPEG SOF2 header confirms 1200x1600. Add only intrinsic dimensions to reserve the correct aspect ratio; no asset replacement, SEO copy, links, metadata, coverage, forms, canonical or sitemap changes. Measured layout-shift improvement not established.",
