@@ -13125,6 +13125,16 @@
     {
       "date": "2026-12-03",
       "type": "verified intrinsic hero image dimensions",
+      "reason": "Menifee, Murrieta and Temecula existing original JPEG images lack intrinsic dimensions in source HTML. Original SOF2 headers verify 1200×1600 for each; add only width and height. Preserve existing photos, copy, forms, metadata, links, coverage, canonical, sitemap and all SEO experiments. Runtime dimension removal is addressed separately in PR #1591; do not claim rendered stability or ranking improvement from source attributes alone.",
+      "pages": [
+        "/menifee-washer-dryer-pickup/",
+        "/murrieta-washer-dryer-pickup/",
+        "/temecula-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified intrinsic hero image dimensions",
       "reason": "Six existing California laundry hero JPEG SOF headers verified: Montclair 1200×1600, Chino Hills 1536×2048, San Dimas 1152×1536, Hemet 1536×2048, Wildomar 864×1536, Highland 1536×2048. Add width and height only, preserving original photos, content, forms, canonical, sitemap and experiments. No measured CLS or ranking benefit claimed.",
       "pages": [
         "/montclair-washer-dryer-pickup/",
