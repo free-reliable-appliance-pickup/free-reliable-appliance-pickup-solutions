@@ -1,5 +1,11 @@
 # SEO change and decision register
 
+## 2026-12-04 — Southern Oregon consolidated production verification (PR #1652)
+
+- Exact reviewed head `97c5fd333e70a45dfd3a04f325bd23a63b7dfcaf`; CodeRabbit and Codex reported no actionable findings; 48 pre-merge and 37 post-merge workflows succeeded. Owner authorized conditional merge. Production merge `18655a4d10e858e53e8f3cd8cff5b3997ee3a46c`; IndexNow workflow succeeded.
+- Fresh public HTTP 200 responses confirmed regional navigation on `/oregon-appliance-pickup/`, local alternatives on `/grants-pass-appliance-pickup/`, and actual city, ZIP and photo handoff on `/grants-pass-refrigerator-pickup/` and `/grants-pass-stove-pickup/`; self-canonicals verified. No new city URLs. Related prior releases #1645 and #1651 cover regional laundry and ZIP intake.
+- General experiment `2026-12-04-rogue-valley-general-local-alternatives` enters observation on 2026-12-04; preserve January 4 evaluation gate and January 7 preferred review. GSC Web query-level Windsor report for Nov 4–Dec 2 returned no rows; prior page-level baseline is retained. Google-selected canonical, indexing, organic gain and actual lead receipt remain unverified. No fake leads. Rollback: revert affected release if a verified customer regression occurs. Dedicated Medford/Ashland eligibility remains tracked in #1648; no expansion authorized.
+
 ## 2026-12-01 — Los Angeles city and county Organization logo consistency (staged)
 
 - Verified on pinned main `2ef09d64fff3d4e8e6ff4eb19fa01e542aa3a342`: the LA city and county Organization schema uses the legacy logo URL while homepage and several California priority pages use the current brand WebP. Update only the Organization logo URL on those two pages; preserve all other JSON-LD properties and every byte outside JSON-LD. LA city also has a bare @id reference, not a conflicting second typed Organization. No change to title, canonical, robots, sitemap, imagery, coverage, navigation or intake. No search-ranking hypothesis or new experiment. Technical consistency maintenance; historical protected variables unchanged. Orange County deferred because of current anchor observation gate. Older LA County FAQ PR #681 must be reassessed separately; base currently contains no FAQPage.
