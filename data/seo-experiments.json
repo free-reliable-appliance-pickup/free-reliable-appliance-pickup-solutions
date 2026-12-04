@@ -13892,6 +13892,14 @@
         "/rowland-heights-appliance-pickup/",
         "/temple-city-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "verified cross-state navigation correction",
+      "reason": "California statewide Los Angeles County city list linked Lakewood to the Colorado general appliance page. Actual source title, H1 and hidden state confirm /lakewood-appliance-pickup/ is Colorado and /lakewood-ca-appliance-pickup/ is California, self-contained and submitted in sitemap. Change only this single href; preserve protected statewide SEO observation window, all other links, forms, text and metadata. No new page or coverage change. No ranking claim.",
+      "pages": [
+        "/california-appliance-pickup/"
+      ]
     }
   ]
 }
