@@ -13186,6 +13186,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Southern Oregon ZIP request handoff correction",
+      "reason": "Homepage ZIP checker sends verified Southern Oregon ZIPs to generic Oregon hub despite existing regional general/laundry request pages and owner priority. Add 13 exact standard ZIPs for Rogue Valley regional conditional request review and existing laundry link, preserve every other ZIP behavior, homepage copy, title, form, phone, canonical and active experiments. Exhaustive 100,000 five-digit inputs comparison: 13 intended changed routes, 99,987 identical; no new URLs or guaranteed pickup. ZIP references https://www.zipdatamaps.com/en/us/zip-list/state/zip-codes-in-oregon and https://postalup.com/county/jackson-or. Stacked draft depends on #1649 and #1647; reconcile after dependencies and rerun release checks.",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Southern Oregon refrigerator and electric stove intake correction",
       "reason": "The two remaining regional appliance forms prefilled Grants Pass even for Medford/Ashland requests and accepted unconstrained ZIP input. Require actual pickup city and five-digit ZIP, explicit photo status and optional photo link or existing Oregon SMS handoff; clarify conditional Ashland request review. Preserve endpoint, phone, existing field names/values, appliance types, titles, images, canonicals, sitemap and routing. No automatic partner assignment or guarantee of local pickup.",
       "pages": [
