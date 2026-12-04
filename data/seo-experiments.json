@@ -13186,6 +13186,20 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Portland metro existing regional intake correction",
+      "reason": "Six existing suburban forms lack five-digit ZIP validation and explicit photo status; all seven targeted forms prefill city and leave access/test notes optional. Require actual city, native ZIP validation and required access notes; add explicit photo status, optional link and existing Oregon SMS handoff where missing. Preserve field names and existing values, endpoints, phone, hidden attribution, optional paid quote choice, and all outside-form HTML. No new URLs, coverage promises, metadata or protected experiment changes. Portland general form already has required actual city, ZIP, photos and access and is left unchanged. Technical intake correction, not a ranking experiment.",
+      "pages": [
+        "/beaverton-appliance-pickup/",
+        "/hillsboro-appliance-pickup/",
+        "/tigard-appliance-pickup/",
+        "/gresham-appliance-pickup/",
+        "/happy-valley-appliance-pickup/",
+        "/oregon-city-appliance-pickup/",
+        "/portland-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Salem Keizer shared ZIP and laundry intake handoff",
       "reason": "ZIP 97303 covers Keizer and North Salem as explicitly documented on the existing Keizer page. Homepage currently falls back to statewide Oregon and omits dedicated Salem laundry handoff. Add shared ZIP intake with separate Keizer/North Salem choices and Salem laundry link for existing six Salem ZIPs and shared ZIP. Never infer city from ZIP, preserve conditional qualification, phone, all other routing, homepage SEO copy, metadata and protected experiments. Exhaustive route comparison across 100,000 five-digit inputs: only 97303 changed; 99,999 route results identical. No new pages or coverage promises.",
       "pages": [
