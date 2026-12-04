@@ -13155,6 +13155,23 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Southern Oregon refrigerator and electric stove intake correction",
+      "reason": "The two remaining regional appliance forms prefilled Grants Pass even for Medford/Ashland requests and accepted unconstrained ZIP input. Require actual pickup city and five-digit ZIP, explicit photo status and optional photo link or existing Oregon SMS handoff; clarify conditional Ashland request review. Preserve endpoint, phone, existing field names/values, appliance types, titles, images, canonicals, sitemap and routing. No automatic partner assignment or guarantee of local pickup.",
+      "pages": [
+        "/grants-pass-refrigerator-pickup/",
+        "/grants-pass-stove-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "Southern Oregon priority request navigation",
+      "reason": "Owner reports partners waiting in Grants Pass, Medford and Ashland. Clarify existing Oregon statewide Rogue Valley card, prioritize laundry request link and explain actual city and ZIP plus conditional eligibility. All prior link destinations, statewide form, metadata and sitemap preserved; no new URLs or guaranteed coverage. Release after or together with PR #1645 because that change improves actual-city and Ashland intake. Reconcile shared registry against main before release. GSC Web statewide baseline Nov 4–Dec 1: 1 impression, zero clicks; no ranking claim.",
+      "pages": [
+        "/oregon-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Southern Oregon owner-confirmed request area and intake clarification",
       "reason": "Owner reports partners waiting for appliances in Grants Pass, Medford and Ashland. Existing Rogue Valley general and laundry pages now explicitly include Ashland for conditional address review; avoid guaranteed availability, new URLs, or automatic partner assignments. Require actual city instead of prefilled Grants Pass; validate laundry ZIP, explicit photo selection, optional photo link, SMS photo handoff and optional paid quote preference. Preserve existing endpoint, state, source, phone, titles, canonicals, photos, sitemap, routing and all experiments. Windsor finalized Web Nov 4–Dec 1: general 1 impression, laundry 2, both zero clicks. Not a ranking experiment or a claim of confirmed partner availability per address.",
       "pages": [
