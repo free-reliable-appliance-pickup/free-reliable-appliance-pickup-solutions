@@ -131,7 +131,14 @@ class StateFreePickupHeadings(unittest.TestCase):
                 self.assertIn(f'name="source_page" value="{slug}-appliance-pickup"', form)
                 self.assertIn('<div class="site-request-next-steps">', html)
                 self.assertLess(html.index("</form>"), html.index('class="site-request-next-steps"'))
-                self.assertIn('name="robots" content="index, follow', html)
+                directive = "noindex" if slug in ("florida", "georgia", "new-mexico", "new-york") else "index"
+                self.assertIn(f'name="robots" content="{directive}, follow', html)
+                sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+                url = f"<loc>https://freereliableappliancepickup.com/{slug}-appliance-pickup/</loc>"
+                if directive == "noindex":
+                    self.assertNotIn(url, sitemap)
+                else:
+                    self.assertIn(url, sitemap)
                 self.assertIn("Free Reliable Appliance Pickup", html)
                 self.assertEqual(len(re.findall(r"<h1\b", html, re.I)), 1)
 

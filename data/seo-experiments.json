@@ -13850,6 +13850,31 @@
         "/rowland-heights-appliance-pickup/",
         "/temple-city-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "request-only state hub indexing eligibility correction",
+      "reason": "Six statewide hubs have request-only state defaults and no direct or partner-supported market records in data/market-routing.json. Align robots directives and standard sitemap with docs/TTG_RELEASE_POLICY.md; reconcile superseded Georgia-only PR #1594. No change to customer access, intake, links, content, images, routing or California URLs. Image sitemap already excludes these six URLs. No claim of ranking uplift or Google deindexing before recrawl. Restore index eligibility only after real operator coverage and intake verification.",
+      "pages": [
+        "/florida-appliance-pickup/",
+        "/georgia-appliance-pickup/",
+        "/new-mexico-appliance-pickup/",
+        "/new-york-appliance-pickup/",
+        "/north-carolina-appliance-pickup/",
+        "/texas-appliance-pickup/",
+        "/sitemap.xml"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "type": "request-only state link and eligibility regression alignment",
+      "reason": "Exact-head QA on PR 1633 identified 20 incoming links from four indexable pages to six retiring statewide hubs and legacy FL/TX indexability assertions. Route those links to existing nationwide intake; remove six stale approval entries; strengthen tests to require noindex for the six request-only hubs while retaining existing form, routing and other state safeguards. Correct misleading directory wording. No California city page or intake form changes. No ranking claim. Homepage and service-directory link edits are strictly required indexability corrections, not new ranking experiments: the protected observation windows remain in force. Replace obsolete mandatory Florida/Texas homepage links with the nationwide fallback and enforce noindex plus sitemap exclusion; preserve all other homepage safeguards. This is the existing technical exception, subject to exact-head CI and independent review.",
+      "pages": [
+        "/",
+        "/appliance-buyers-resellers/",
+        "/nationwide-appliance-pickup/",
+        "/service-areas/"
+      ]
     }
   ]
 }

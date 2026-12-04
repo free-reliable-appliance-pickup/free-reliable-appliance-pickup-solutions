@@ -83,8 +83,7 @@ jobs:
             # Priority existing state hubs, with pickup still subject to review.
             'washington-appliance-pickup',
             'nevada-appliance-pickup',
-            'texas-appliance-pickup',
-            'florida-appliance-pickup',
+            'nationwide-appliance-pickup',
             'los-angeles-county-appliance-pickup',
             'san-gabriel-valley-appliance-pickup',
             'inland-empire-appliance-pickup',
@@ -101,6 +100,21 @@ jobs:
           for slug in required_links:
               if f'/{slug}/' not in s:
                   failures.append(f'missing priority homepage link: {slug}')
+
+          # Request-only states must use the existing nationwide intake, not
+          # direct links to excluded hubs. Preserve customer access.
+          if 'href="/nationwide-appliance-pickup/#request"' not in s:
+              failures.append('missing nationwide request fallback')
+          sitemap=Path('sitemap.xml').read_text(encoding='utf-8')
+          for state in ('texas','florida'):
+              slug=f'{state}-appliance-pickup'
+              state_page=Path(f'{slug}/index.html').read_text(encoding='utf-8')
+              if slug in unique:
+                  failures.append(f'homepage links directly to request-only hub: {slug}')
+              if 'name="robots" content="noindex, follow' not in state_page:
+                  failures.append(f'request-only hub must remain noindex: {slug}')
+              if f'<loc>https://freereliableappliancepickup.com/{slug}/</loc>' in sitemap:
+                  failures.append(f'request-only hub must be absent from sitemap: {slug}')
 
           # Both secondary state hubs must still be reachable via the service-area directory.
           directory_path=Path('service-areas/index.html')

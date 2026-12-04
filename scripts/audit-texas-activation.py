@@ -133,8 +133,8 @@ def collect():
         if in_sitemap and noindex:
             errors.append(f"{page_slug}: noindex page found in sitemap")
         if page_slug == "texas-appliance-pickup":
-            if noindex or not in_sitemap or page_slug not in approved:
-                errors.append("texas-appliance-pickup: statewide indexable hub lost approval")
+            if not noindex or in_sitemap or page_slug in approved:
+                errors.append("texas-appliance-pickup: request-only statewide hub must be noindex and absent from sitemap and approvals")
         elif not noindex:
             # A TX city can NEVER become indexable solely because a page exists.
             if page_slug not in approved or not in_sitemap:
@@ -290,7 +290,7 @@ def markdown(result):
         "**Read-only website source audit.** This does not prove real pickup availability or Google indexing.",
         "",
         f"- Texas pickup request pages inspected: **{a['texas_pages']}**",
-        f"- Indexable Texas pickup pages: **{a['indexable_pages']}** (includes statewide hub)",
+        f"- Indexable Texas pickup pages: **{a['indexable_pages']}**",
         f"- Texas pilot request pages with noindex: **{a['request_only_pages']}**",
         f"- Cities mapped: **{a['cities']}** across **{a['regions']}** regions",
         f"- Regions with a valid recorded operator/route: **{a['regions_with_recorded_operator']}**",

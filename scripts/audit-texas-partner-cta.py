@@ -54,8 +54,8 @@ if parsed.form_methods != ['post']:
     errors.append('Texas customer form must submit by POST, never expose contact data in a GET URL')
 if len(parsed.images) != 2:
     errors.append('Texas statewide page should have one logo and one real garage photo')
-if '<meta name="robots" content="index, follow' not in page:
-    errors.append('Texas statewide index directive was changed')
+if '<meta name="robots" content="noindex, follow' not in page:
+    errors.append('Texas request-only statewide hub must remain noindex, follow')
 if '<link rel="canonical" href="https://freereliableappliancepickup.com/texas-appliance-pickup/">' not in page:
     errors.append('Texas statewide canonical URL changed')
 if '<title>Free Appliance Pickup in Texas | Free Reliable Appliance Pickup</title>' not in page:

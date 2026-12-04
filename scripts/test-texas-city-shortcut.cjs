@@ -6,7 +6,7 @@ assert.match(html,/<button id="texas-quick-continue" type="button"/);
 assert.match(html,/<datalist id="texas-city-suggestions"/);
 assert.match(html,/<script src="\/assets\/texas-city-shortcut\.js" defer><\/script>/);
 assert.equal((html.match(/<form\b/g)||[]).length,1,'no extra lead form');
-assert.match(html,/<meta name="robots" content="index, follow/);
+assert.match(html,/<meta name="robots" content="noindex, follow/);
 const nodes={};
 function el(x={}){return Object.assign({value:'',textContent:'',children:[],handlers:{},focus(){this.focused=true},addEventListener(k,fn){this.handlers[k]=fn},dispatchEvent(e){(this.events||(this.events=[])).push(e.type)},appendChild(n){this.children.push(n)}},x)}
 const input=el(),button=el(),list=el(),status=el(),city=el(),name=el();
