@@ -13186,6 +13186,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Eugene Springfield regional ZIP intake handoff",
+      "reason": "Confirmed homepage exact ZIP lookup omitted Eugene and Springfield, falling back to statewide Oregon despite existing general and laundry request pages. Route 19 verified postal ZIPs only to existing request-review forms; shared ZIPs are intake starting points, not coverage determinations. Sources: https://www.oregon.gov/dor/programs/businesses/Pages/Lane-County-Transit-District-Payroll-tax.aspx ; https://postalup.com/county/lane-or ; https://www.zipdatamaps.com/97446 . Exhaustive before/after comparison across 100,000 five-digit inputs: 19 intended changes, 99,981 identical. Preserve Oregon contact, conditional availability, all other routing, homepage SEO copy, metadata, form and protected experiments. No new URLs, partner assignment or guarantee.",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Eugene and Springfield regional intake correction",
       "reason": "Existing eight approved indexable pages prefill city even for nearby-community requests; seven omit native five-digit ZIP validation; five general/specialty photo selectors default to Yes without an explicit choice and two stove forms lack structured photo status. Correct only request form fields: actual city input, ZIP constraint, explicit photo selection and optional photo link/SMS where missing. Preserve endpoints, original nonempty field values, phone, all content outside forms, titles, canonicals, sitemap, service scope and ranking signals. GSC Web Sep 11–Dec 2: Eugene 65 impressions/1 click, Springfield 13/0. Technical intake correction, not a ranking experiment. No fake leads, new URLs, automatic partner assignment or guarantee.",
       "pages": [

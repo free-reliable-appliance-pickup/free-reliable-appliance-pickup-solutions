@@ -188,6 +188,8 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
     // Exact city ZIP intake paths from the corresponding city pages.
     // These routes identify where to request a review, never confirmed pickup coverage.
     var cityZipRoutes=[
+      {name:'Eugene / nearby communities, OR',zip:['97401','97402','97403','97404','97405','97408','97424','97426','97431','97437','97446','97448','97487'],phone:'503-868-4455',tel:'+15038684455',href:'/eugene-appliance-pickup/'},
+      {name:'Springfield / McKenzie corridor, OR',zip:['97452','97454','97455','97477','97478','97489'],phone:'503-868-4455',tel:'+15038684455',href:'/springfield-appliance-pickup/'},
       // Southern Oregon residential ZIPs: regional review only, never guaranteed coverage.
       {name:'Southern Oregon / Rogue Valley, OR',zip:['97501','97502','97503','97504','97520','97524','97525','97526','97527','97530','97535','97537','97540'],phone:'503-868-4455',tel:'+15038684455',href:'/grants-pass-appliance-pickup/'},
       // Verified exact-city ZIP exceptions before broad LA/Coachella regional fallbacks.
@@ -259,6 +261,8 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
         // Offer both existing service paths for the four verified ZIP-to-city intake routes.
         // Neither link confirms pickup availability; qualification and route review still apply.
         var laundryLinks={
+          '/eugene-appliance-pickup/':'/eugene-washer-dryer-pickup/#request',
+          '/springfield-appliance-pickup/':'/springfield-washer-dryer-pickup/#request',
           '/grants-pass-appliance-pickup/':'/grants-pass-washer-dryer-pickup/#request',
           '/rancho-cucamonga-appliance-pickup/':'/rancho-cucamonga-washer-dryer-pickup/#request',
           '/fontana-appliance-pickup/':'/fontana-washer-dryer-pickup/#request',
