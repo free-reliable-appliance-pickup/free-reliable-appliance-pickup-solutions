@@ -23,6 +23,37 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-rogue-valley-general-local-alternatives",
+      "market": "Southern Oregon — general appliance pickup",
+      "hypothesis": "A concise sourced local alternatives section can improve the usefulness of the existing general page for residents in Grants Pass, Medford and Ashland without new competing URLs.",
+      "pagesChanged": [
+        "/grants-pass-appliance-pickup/"
+      ],
+      "protectedOwner": "/grants-pass-appliance-pickup/",
+      "ownerQuery": "free appliance pickup grants pass",
+      "baselinePeriod": {
+        "start": "2026-11-04",
+        "end": "2026-12-01"
+      },
+      "baseline": {
+        "source": "First-party GSC Web through Windsor.ai",
+        "impressions": 1,
+        "clicks": 0,
+        "averagePosition": 6,
+        "queryNote": "No disclosed query rows matching Grants Pass, Medford or Ashland in this period."
+      },
+      "change": "One customer-help section with verified Grants Pass city recycling, Rogue Disposal bulky pickup, and Recology Ashland transfer station links. Preserve all existing text, title, H1, form, endpoint, canonical, images and sitemap. Do not modify the protected laundry page. No partner claims or fee guarantees.",
+      "successSignals": [
+        "Compare finalized Web impressions, named city query rows, clicks and real qualified requests over matched windows.",
+        "Preserve the existing working request flow and customer distinction between reuse and separate disposal options."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "proposed",
+      "freezeRule": "Draft stacked on #1647; retarget to main after dependency merges. Set observation start on actual deployment and allow at least 14 observation days plus 3 finalization days. No additional speculative edits during observation."
+    },
+    {
       "id": "2026-12-04-rogue-valley-laundry-regional-title",
       "market": "Southern Oregon — Grants Pass, Medford and Ashland laundry pickup",
       "hypothesis": "A clear title naming the three owner-identified priority communities may improve relevance for regional laundry pickup searches using the existing indexable URL, without creating competing thin pages.",
