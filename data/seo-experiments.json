@@ -13155,6 +13155,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Southern Oregon ZIP intake handoff technical correction",
+      "reason": "Verified homepage routeForZip sends 13 Southern Oregon ZIPs to the statewide hub although the regional general and laundry forms are already deployed. Correct only routing lookup and laundry-link map; no SEO copy, metadata, page inventory, canonical, form, pricing or contact change. Exhaustive comparison across 100,000 five-digit inputs: 13 intended regional changes, 99,987 unchanged. Technical-only branch from current main; supersedes stacked draft #1650 which failed SEO Experiment Guard. Keep all protected experiment records, do not modify guard or dates, obtain independent review and exact-head approval; reconcile shared registry with pending #1647 if main advances.",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Southern Oregon owner-confirmed request area and intake clarification",
       "reason": "Owner reports partners waiting for appliances in Grants Pass, Medford and Ashland. Existing Rogue Valley general and laundry pages now explicitly include Ashland for conditional address review; avoid guaranteed availability, new URLs, or automatic partner assignments. Require actual city instead of prefilled Grants Pass; validate laundry ZIP, explicit photo selection, optional photo link, SMS photo handoff and optional paid quote preference. Preserve existing endpoint, state, source, phone, titles, canonicals, photos, sitemap, routing and all experiments. Windsor finalized Web Nov 4–Dec 1: general 1 impression, laundry 2, both zero clicks. Not a ranking experiment or a claim of confirmed partner availability per address.",
       "pages": [

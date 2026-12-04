@@ -188,6 +188,8 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
     // Exact city ZIP intake paths from the corresponding city pages.
     // These routes identify where to request a review, never confirmed pickup coverage.
     var cityZipRoutes=[
+      // Southern Oregon residential ZIPs: regional review only, never guaranteed coverage.
+      {name:'Southern Oregon / Rogue Valley, OR',zip:['97501','97502','97503','97504','97520','97524','97525','97526','97527','97530','97535','97537','97540'],phone:'503-868-4455',tel:'+15038684455',href:'/grants-pass-appliance-pickup/'},
       // Verified exact-city ZIP exceptions before broad LA/Coachella regional fallbacks.
       // Routes identify an intake review page, not guaranteed pickup coverage.
       {name:'Buena Park, CA',zip:['90620','90621'],phone:'909-375-6685',tel:'+19093756685',href:'/buena-park-appliance-pickup/'},
@@ -257,6 +259,7 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
         // Offer both existing service paths for the four verified ZIP-to-city intake routes.
         // Neither link confirms pickup availability; qualification and route review still apply.
         var laundryLinks={
+          '/grants-pass-appliance-pickup/':'/grants-pass-washer-dryer-pickup/#request',
           '/rancho-cucamonga-appliance-pickup/':'/rancho-cucamonga-washer-dryer-pickup/#request',
           '/fontana-appliance-pickup/':'/fontana-washer-dryer-pickup/#request',
           '/ontario-appliance-pickup/':'/ontario-washer-dryer-pickup/#request',
