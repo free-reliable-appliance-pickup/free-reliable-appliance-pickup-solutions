@@ -13186,6 +13186,18 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Salem and Keizer existing regional intake correction",
+      "reason": "Five existing forms prefill city, three lack five-digit ZIP patterns, three lack explicit photo status and in-form SMS handoff; Salem laundry and Keizer access details optional. Require actual city, native ZIP validation, explicit photo status and safe access details, preserve existing field names/values, endpoints, phone and all outside-form HTML. Add photo link and Oregon SMS disclosure only where photo status absent. No new pages, service coverage, fee promises, metadata, links outside forms, or SEO experiment edits. GSC Web baseline Sep 11–Dec 2 Salem 312 impressions/11 clicks; Keizer 11/1.",
+      "pages": [
+        "/salem-appliance-pickup/",
+        "/salem-washer-dryer-pickup/",
+        "/salem-refrigerator-freezer-pickup/",
+        "/salem-stove-pickup/",
+        "/keizer-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Eugene Springfield regional ZIP intake handoff",
       "reason": "Confirmed homepage exact ZIP lookup omitted Eugene and Springfield, falling back to statewide Oregon despite existing general and laundry request pages. Route 19 verified postal ZIPs only to existing request-review forms; shared ZIPs are intake starting points, not coverage determinations. Sources: https://www.oregon.gov/dor/programs/businesses/Pages/Lane-County-Transit-District-Payroll-tax.aspx ; https://postalup.com/county/lane-or ; https://www.zipdatamaps.com/97446 . Exhaustive before/after comparison across 100,000 five-digit inputs: 19 intended changes, 99,981 identical. Preserve Oregon contact, conditional availability, all other routing, homepage SEO copy, metadata, form and protected experiments. No new URLs, partner assignment or guarantee.",
       "pages": [
