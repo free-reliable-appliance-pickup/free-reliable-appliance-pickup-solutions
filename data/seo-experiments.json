@@ -13186,6 +13186,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Salem Keizer shared ZIP and laundry intake handoff",
+      "reason": "ZIP 97303 covers Keizer and North Salem as explicitly documented on the existing Keizer page. Homepage currently falls back to statewide Oregon and omits dedicated Salem laundry handoff. Add shared ZIP intake with separate Keizer/North Salem choices and Salem laundry link for existing six Salem ZIPs and shared ZIP. Never infer city from ZIP, preserve conditional qualification, phone, all other routing, homepage SEO copy, metadata and protected experiments. Exhaustive route comparison across 100,000 five-digit inputs: only 97303 changed; 99,999 route results identical. No new pages or coverage promises.",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Salem and Keizer existing regional intake correction",
       "reason": "Five existing forms prefill city, three lack five-digit ZIP patterns, three lack explicit photo status and in-form SMS handoff; Salem laundry and Keizer access details optional. Require actual city, native ZIP validation, explicit photo status and safe access details, preserve existing field names/values, endpoints, phone and all outside-form HTML. Add photo link and Oregon SMS disclosure only where photo status absent. No new pages, service coverage, fee promises, metadata, links outside forms, or SEO experiment edits. GSC Web baseline Sep 11–Dec 2 Salem 312 impressions/11 clicks; Keizer 11/1.",
       "pages": [
