@@ -110,7 +110,6 @@ el-monte-washer-dryer-pickup
 el-segundo-washer-dryer-pickup
 encinitas-washer-dryer-pickup
 escondido-washer-dryer-pickup
-florida-appliance-pickup
 fontana-freezer-pickup
 fontana-refrigerator-pickup
 fontana-stove-oven-pickup
@@ -127,7 +126,6 @@ fresno-washer-dryer-pickup
 fullerton-washer-dryer-pickup
 garden-grove-washer-dryer-pickup
 gardena-washer-dryer-pickup
-georgia-appliance-pickup
 gilbert-stove-oven-pickup
 gilbert-washer-dryer-pickup
 glendale-az-washer-dryer-pickup
@@ -217,12 +215,9 @@ muscoy-washer-dryer-pickup
 national-city-washer-dryer-pickup
 nationwide-appliance-pickup
 nationwide-washer-dryer-pickup
-new-mexico-appliance-pickup
 new-river-washer-dryer-pickup
-new-york-appliance-pickup
 newport-beach-washer-dryer-pickup
 norco-washer-dryer-pickup
-north-carolina-appliance-pickup
 norwalk-washer-dryer-pickup
 oakland-washer-dryer-pickup
 oceanside-washer-dryer-pickup
@@ -349,7 +344,6 @@ temecula-washer-dryer-pickup
 tempe-stove-oven-pickup
 tempe-washer-dryer-pickup
 temple-city-washer-dryer-pickup
-texas-appliance-pickup
 thousand-palms-washer-dryer-pickup
 tolleson-washer-dryer-pickup
 torrance-washer-dryer-pickup

@@ -226,7 +226,7 @@ def main():
                 expected = f'href="/{neighbor_slug}-fl-{kind}-pickup/"'
                 if content.count(expected) != 1:
                     errors.append(f"{page_path}: missing or duplicated nearby guide {neighbor_slug} ({kind})")
-    if 'name="robots" content="index, follow' not in hub: errors.append("Florida statewide hub lost index status")
+    if 'name="robots" content="noindex, follow' not in hub: errors.append("Florida request-only statewide hub must remain noindex, follow")
     print("FLORIDA_MAJOR_MARKET_CITIES",len(data["cities"]))
     print("FLORIDA_GUIDES_AUDITED",len(paths))
     print("FLORIDA_AUDIT_ERRORS",len(errors))
