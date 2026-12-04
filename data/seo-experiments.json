@@ -23,6 +23,37 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-rogue-valley-laundry-regional-title",
+      "market": "Southern Oregon — Grants Pass, Medford and Ashland laundry pickup",
+      "hypothesis": "A clear title naming the three owner-identified priority communities may improve relevance for regional laundry pickup searches using the existing indexable URL, without creating competing thin pages.",
+      "pagesChanged": [
+        "/grants-pass-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/grants-pass-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup grants pass",
+      "baselinePeriod": {
+        "start": "2026-11-04",
+        "end": "2026-12-01"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai, all countries/devices",
+        "impressions": 2,
+        "clicks": 0,
+        "averagePosition": 6.5,
+        "queryNote": "No reported query rows containing Grants Pass, Medford or Ashland for the property during this window; absence is not proof of no searches or deindexing."
+      },
+      "change": "Synchronize HTML title, og:title and WebPage name to Free Washer & Dryer Pickup | Grants Pass, Medford, Ashland OR. Preserve H1, description, canonical, robots, images, sitemap and staged form/scope maintenance. Concurrent maintenance and demand may confound attribution.",
+      "successSignals": [
+        "Compare finalized Web page impressions/clicks and named city laundry queries over matched windows; separate Image data.",
+        "Verify actual city, ZIP, photo handoff and existing lead destination; no fake submissions."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "Observation begins only on verified live deployment; extend gate if required for at least 14 observation days plus 3 finalization days. No further speculative changes until evaluation."
+    },
+    {
       "id": "2026-12-03-west-covina-laundry-county-navigation",
       "market": "West Covina, Los Angeles County, California — washer and dryer pickup",
       "hypothesis": "One direct link to the existing county laundry guide completes reciprocal city–county navigation and helps visitors find broader pickup guidance when their address is outside West Covina. Search impact is uncertain.",
@@ -13122,6 +13153,15 @@
     }
   ],
   "technicalMaintenance": [
+    {
+      "date": "2026-12-04",
+      "type": "Southern Oregon owner-confirmed request area and intake clarification",
+      "reason": "Owner reports partners waiting for appliances in Grants Pass, Medford and Ashland. Existing Rogue Valley general and laundry pages now explicitly include Ashland for conditional address review; avoid guaranteed availability, new URLs, or automatic partner assignments. Require actual city instead of prefilled Grants Pass; validate laundry ZIP, explicit photo selection, optional photo link, SMS photo handoff and optional paid quote preference. Preserve existing endpoint, state, source, phone, titles, canonicals, photos, sitemap, routing and all experiments. Windsor finalized Web Nov 4–Dec 1: general 1 impression, laundry 2, both zero clicks. Not a ranking experiment or a claim of confirmed partner availability per address.",
+      "pages": [
+        "/grants-pass-appliance-pickup/",
+        "/grants-pass-washer-dryer-pickup/"
+      ]
+    },
     {
       "date": "2026-12-03",
       "type": "verified intrinsic hero image dimensions",
