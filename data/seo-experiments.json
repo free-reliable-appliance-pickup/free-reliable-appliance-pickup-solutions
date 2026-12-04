@@ -13186,6 +13186,21 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Eugene and Springfield regional intake correction",
+      "reason": "Existing eight approved indexable pages prefill city even for nearby-community requests; seven omit native five-digit ZIP validation; five general/specialty photo selectors default to Yes without an explicit choice and two stove forms lack structured photo status. Correct only request form fields: actual city input, ZIP constraint, explicit photo selection and optional photo link/SMS where missing. Preserve endpoints, original nonempty field values, phone, all content outside forms, titles, canonicals, sitemap, service scope and ranking signals. GSC Web Sep 11–Dec 2: Eugene 65 impressions/1 click, Springfield 13/0. Technical intake correction, not a ranking experiment. No fake leads, new URLs, automatic partner assignment or guarantee.",
+      "pages": [
+        "/eugene-appliance-pickup/",
+        "/eugene-washer-dryer-pickup/",
+        "/eugene-refrigerator-pickup/",
+        "/eugene-stove-pickup/",
+        "/springfield-appliance-pickup/",
+        "/springfield-washer-dryer-pickup/",
+        "/springfield-refrigerator-pickup/",
+        "/springfield-stove-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Southern Oregon refrigerator and electric stove intake correction",
       "reason": "The two remaining regional appliance forms prefilled Grants Pass even for Medford/Ashland requests and accepted unconstrained ZIP input. Require actual pickup city and five-digit ZIP, explicit photo status and optional photo link or existing Oregon SMS handoff; clarify conditional Ashland request review. Preserve endpoint, phone, existing field names/values, appliance types, titles, images, canonicals, sitemap and routing. No automatic partner assignment or guarantee of local pickup.",
       "pages": [
