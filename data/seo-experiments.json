@@ -50,8 +50,8 @@
       "lastChanged": "2026-12-04",
       "evaluateNotBefore": "2027-01-04",
       "preferredReview": "2027-01-07",
-      "status": "proposed",
-      "freezeRule": "Draft stacked on #1647; retarget to main after dependency merges. Set observation start on actual deployment and allow at least 14 observation days plus 3 finalization days. No additional speculative edits during observation."
+      "status": "running",
+      "freezeRule": "Live verified 2026-12-04 (PR #1652, production merge 18655a4d10e858e53e8f3cd8cff5b3997ee3a46c). Observation starts 2026-12-04; retain the existing evaluation gate. No additional speculative edits during observation."
     },
     {
       "id": "2026-12-04-rogue-valley-laundry-regional-title",
