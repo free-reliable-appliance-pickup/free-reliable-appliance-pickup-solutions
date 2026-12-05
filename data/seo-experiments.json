@@ -13253,6 +13253,29 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Colorado existing intake validation",
+      "reason": "Native five-digit ZIP validation, required address and appliance/access details, required photo availability, optional paid quote preference without booking or charge. Preserve existing Colorado city attribution, telephone, endpoints, qualification choices, content outside forms, routing, indexability, sitemap and active experiments. Lakewood washer-dryer URL is California and is deliberately excluded.",
+      "pages": [
+        "/denver-appliance-pickup/",
+        "/denver-washer-dryer-pickup/",
+        "/aurora-appliance-pickup/",
+        "/aurora-washer-dryer-pickup/",
+        "/colorado-appliance-pickup/",
+        "/lakewood-appliance-pickup/",
+        "/arvada-appliance-pickup/",
+        "/westminster-appliance-pickup/",
+        "/thornton-appliance-pickup/",
+        "/centennial-appliance-pickup/",
+        "/denver-refrigerator-pickup/",
+        "/denver-freezer-pickup/",
+        "/denver-stove-oven-pickup/",
+        "/aurora-refrigerator-pickup/",
+        "/aurora-freezer-pickup/",
+        "/aurora-stove-oven-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Phoenix metro existing intake validation",
       "reason": "Native five-digit ZIP validation, required address and appliance/access details, required photo availability, optional paid quote preference without booking or charge. Preserve existing city attribution, telephone, endpoints, qualification choices, page content outside forms, routing, indexability, sitemap and active experiments.",
       "pages": [
