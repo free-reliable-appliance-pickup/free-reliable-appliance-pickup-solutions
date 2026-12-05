@@ -13186,6 +13186,16 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Puget Sound and Washington existing intake validation",
+      "reason": "Two regional forms lack native five-digit ZIP validation and three existing forms omit required loading access details and optional paid quote preference. Restore those controls using existing validated Portland wording, preserve all existing fields and values, endpoints, phone, conditional coverage and approval language, outside-form content, SEO experiments, sitemap and market status. No partner availability or paid removal promise.",
+      "pages": [
+        "/puget-sound-appliance-pickup/",
+        "/puget-sound-washer-dryer-pickup/",
+        "/washington-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Portland metro optional quote preference parity",
       "reason": "Existing Vancouver and six Oregon suburb general request forms omit the optional paid-removal preference already present in Portland general and laundry intake. Copy existing opt-in field and wording exactly; free-only and quote-ok remain optional, no booking, charge or availability promise. Preserve all existing form fields, endpoints, phone, SEO metadata, indexability, body outside form, experiments and routing.",
       "pages": [
