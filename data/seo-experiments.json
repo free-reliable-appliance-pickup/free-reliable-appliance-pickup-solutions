@@ -13187,7 +13187,7 @@
     {
       "date": "2026-12-04",
       "type": "Portland and Vancouver ZIP intake handoff",
-      "reason": "Homepage ZIP checker omitted dedicated Portland laundry request link and sent six Vancouver ZIP examples documented on the existing Vancouver page to the Washington state hub. Add Portland laundry link and six exact Vancouver local-review routes; exhaustive comparison of 100,000 ZIP strings changes only those six route results. Keep phone, qualification language, all other routes, metadata, sitemap and protected experiment pages unchanged. Technical routing correction, not a ranking experiment.",
+      "reason": "Homepage ZIP checker omitted dedicated Portland laundry request link and sent six Vancouver ZIP examples documented on the existing Vancouver page to the Washington state hub. Add Portland laundry link and six exact Vancouver local-review routes; exhaustive comparison of 100,000 ZIP strings changes only those six route results. Keep phone, qualification language, all other routes, metadata, sitemap and protected experiment pages unchanged. Technical routing correction, not a ranking experiment. The homepage structural-consolidation observation window remains intact: only verified customer ZIP handoff logic changes, not search-facing content.",
       "pages": [
         "/"
       ]
