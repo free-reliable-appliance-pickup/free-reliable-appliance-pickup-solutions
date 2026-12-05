@@ -13186,6 +13186,16 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Nevada existing intake validation",
+      "reason": "Restore required actual city, explicit static source and service attribution on Las Vegas Valley general intake, native five-digit ZIP validation and photo availability controls on both regional forms, required access details and optional free-only/quote preference on all three existing forms. Preserve endpoints, all existing qualification options, conditional coverage, routing registry, SEO experiments, page content outside forms and sitemap. No Nevada business phone or local partner assignment is verified; do not add or imply either.",
+      "pages": [
+        "/las-vegas-valley-appliance-pickup/",
+        "/las-vegas-valley-washer-dryer-pickup/",
+        "/nevada-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Puget Sound and Washington existing intake validation",
       "reason": "Two regional forms lack native five-digit ZIP validation and three existing forms omit required loading access details and optional paid quote preference. Restore those controls using existing validated Portland wording, preserve all existing fields and values, endpoints, phone, conditional coverage and approval language, outside-form content, SEO experiments, sitemap and market status. No partner availability or paid removal promise.",
       "pages": [
