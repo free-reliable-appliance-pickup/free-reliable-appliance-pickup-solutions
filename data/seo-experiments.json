@@ -13298,6 +13298,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Parker Colorado existing intake validation",
+      "reason": "Live Parker form lacked native five-digit ZIP validation, required access notes and photo availability, and optional paid quote preference. Add those controls and optional photo link with truthful SMS handoff to existing Colorado number. Preserve existing options, endpoint, attribution, content outside form, indexability, sitemap, routing and all experiments. No fake submissions.",
+      "pages": [
+        "/parker-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Colorado existing intake validation",
       "reason": "Native five-digit ZIP validation, required address and appliance/access details, required photo availability, optional paid quote preference without booking or charge. Preserve existing Colorado city attribution, telephone, endpoints, qualification choices, content outside forms, routing, indexability, sitemap and active experiments. Lakewood washer-dryer URL is California and is deliberately excluded.",
       "pages": [
