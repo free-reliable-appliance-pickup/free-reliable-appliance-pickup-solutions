@@ -23,6 +23,43 @@
   },
   "experiments": [
     {
+      "id": "2026-12-05-whittier-laundry-qualification-clarity",
+      "market": "Whittier, California",
+      "hypothesis": "Remove one repeated machine qualification overview; retain the immediately following more useful checklist, and measure whether dedicated laundry visibility improves.",
+      "pagesChanged": [
+        "/whittier-washer-dryer-pickup/"
+      ],
+      "protectedOwners": [
+        "/whittier-washer-dryer-pickup/"
+      ],
+      "ownerQuery": "free washer and dryer pickup whittier",
+      "lastChanged": "2026-12-05",
+      "baselinePeriod": {
+        "start": "2026-11-05",
+        "end": "2026-12-02"
+      },
+      "baseline": {
+        "source": "Windsor.ai Google Search Console, Web and Image page filters",
+        "current": "No returned Web or Image page rows",
+        "previous": {
+          "start": "2026-10-08",
+          "end": "2026-11-04",
+          "result": "No returned Web or Image page rows"
+        },
+        "caution": "No returned rows does not prove zero impressions, noindex, or text-only ranking. Earlier Oct 6 concentration experiment passed Oct 16 gate but visibility success not demonstrated; no causal claim."
+      },
+      "change": "Remove exactly the first repeated qualification section (Whittier Washer & Dryer Pickup Review); keep following qualification checklist and access details, all links, forms, images, metadata, scripts and other pages.",
+      "successSignals": [
+        "No intake, qualification or navigation regression",
+        "Evaluate dedicated page Web and Image data separately; compare exact query/page visibility and localized organic text results when available",
+        "Keep, revise or revert based on finalized evidence"
+      ],
+      "evaluateNotBefore": "2027-01-05",
+      "preferredReview": "2027-01-08",
+      "status": "running",
+      "freezeRule": "Draft only until independent review, required exact-head CI and explicit maintainer approval. Observation starts on verified production deployment; if deployed after Dec 19 extend gate before release to retain 14 observation days plus 3 finalization days."
+    },
+    {
       "id": "2026-12-05-rancho-laundry-redundant-section-pilot",
       "market": "Rancho Cucamonga, California",
       "hypothesis": "Removing one repeated laundry qualification and request block makes the existing dedicated laundry page more concise without sacrificing service details or customer access. Organic text ranking improvement is a hypothesis, not a measured result.",
