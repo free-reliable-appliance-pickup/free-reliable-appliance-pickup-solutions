@@ -23,6 +23,83 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-huntington-beach-laundry-navigation-repetition",
+      "market": "Huntington Beach, California — washer and dryer pickup",
+      "hypothesis": "Removing a duplicate nearby-route block may reduce repetitive navigation and improve readability; search effect uncertain.",
+      "pagesChanged": [
+        "/huntington-beach-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/huntington-beach-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup huntington beach",
+      "baselinePeriod": {
+        "start": "2026-11-04",
+        "end": "2026-12-01"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console through Windsor.ai, Web, all countries/devices",
+        "laundryPage": null,
+        "generalPage": {
+          "impressions": 8,
+          "clicks": 0,
+          "averagePosition": 6.75
+        },
+        "note": "No returned laundry page row; exact owner query baseline not available. Absence is not proof of deindexing or zero demand."
+      },
+      "change": "Remove only the 488-character Nearby Premium Orange County Connections section. All four anchor destinations appear elsewhere. Retain all distinct links, local neighborhood guidance, head, forms, scripts, images, canonical and sitemaps.",
+      "successSignals": [
+        "Verify unchanged customer intake and every distinct link destination.",
+        "Compare finalized Web impressions, clicks and owner query for general and laundry pages after recrawl.",
+        "Assess readability and search performance without claiming causality from sparse data."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "Observation starts at verified production deployment; extend gate if necessary for at least 14 observation days plus 3 days finalization. No further speculative changes before evaluation."
+    },
+    {
+      "id": "2026-12-04-sacramento-laundry-repetition-pilot",
+      "market": "Sacramento, California — washer and dryer pickup",
+      "hypothesis": "Removing one redundant testing and city/metro handoff section may improve customer readability and reduce repetitive text. Search effect uncertain.",
+      "pagesChanged": [
+        "/sacramento-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/sacramento-washer-dryer-pickup/",
+      "ownerQuery": "washer and dryer removal sacramento",
+      "baselinePeriod": {
+        "start": "2026-11-04",
+        "end": "2026-12-01"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via Windsor.ai, Web, all countries/devices",
+        "laundryPage": {
+          "impressions": 2,
+          "clicks": 0,
+          "averagePosition": 9
+        },
+        "generalPage": {
+          "impressions": 206,
+          "clicks": 10,
+          "averagePosition": 13
+        },
+        "query": "washer and dryer removal sacramento",
+        "generalQueryImpressions": 4,
+        "generalQueryAveragePosition": 19.25,
+        "note": "Sparse page and exact query data; no inference of deindexing, penalty or causation."
+      },
+      "change": "Remove only one redundant body section headed Sacramento City Washer and Dryer Pickup Details. Keep detailed washer/dryer testing, exact address and city/metro instructions elsewhere, and every distinct anchor destination; preserve head, forms, images, scripts, canonical, service scope and sitemaps.",
+      "successSignals": [
+        "Verify all original distinct link destinations and unchanged customer intake.",
+        "Compare finalized city laundry and general page impressions, clicks and exact owner query before and after.",
+        "Assess after sufficient observations; no ranking guarantee."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "Activate only on verified deployment; release by Dec 18 or extend gate. Minimum 14 observation days plus 3 days finalization. No further speculative changes until evaluation."
+    },
+    {
       "id": "2026-12-05-whittier-laundry-qualification-clarity",
       "market": "Whittier, California",
       "hypothesis": "Remove one repeated machine qualification overview; retain the immediately following more useful checklist, and measure whether dedicated laundry visibility improves.",
