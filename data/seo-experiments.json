@@ -23,6 +23,48 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-sacramento-laundry-repetition-pilot",
+      "market": "Sacramento, California — washer and dryer pickup",
+      "hypothesis": "Removing one redundant testing and city/metro handoff section may improve customer readability and reduce repetitive text. Search effect uncertain.",
+      "pagesChanged": [
+        "/sacramento-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/sacramento-washer-dryer-pickup/",
+      "ownerQuery": "washer and dryer removal sacramento",
+      "baselinePeriod": {
+        "start": "2026-11-04",
+        "end": "2026-12-01"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via Windsor.ai, Web, all countries/devices",
+        "laundryPage": {
+          "impressions": 2,
+          "clicks": 0,
+          "averagePosition": 9
+        },
+        "generalPage": {
+          "impressions": 206,
+          "clicks": 10,
+          "averagePosition": 13
+        },
+        "query": "washer and dryer removal sacramento",
+        "generalQueryImpressions": 4,
+        "generalQueryAveragePosition": 19.25,
+        "note": "Sparse page and exact query data; no inference of deindexing, penalty or causation."
+      },
+      "change": "Remove only one redundant body section headed Sacramento City Washer and Dryer Pickup Details. Keep detailed washer/dryer testing, exact address and city/metro instructions elsewhere, and every distinct anchor destination; preserve head, forms, images, scripts, canonical, service scope and sitemaps.",
+      "successSignals": [
+        "Verify all original distinct link destinations and unchanged customer intake.",
+        "Compare finalized city laundry and general page impressions, clicks and exact owner query before and after.",
+        "Assess after sufficient observations; no ranking guarantee."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "Activate only on verified deployment; release by Dec 18 or extend gate. Minimum 14 observation days plus 3 days finalization. No further speculative changes until evaluation."
+    },
+    {
       "id": "2026-12-05-rancho-laundry-redundant-section-pilot",
       "market": "Rancho Cucamonga, California",
       "hypothesis": "Removing one repeated laundry qualification and request block makes the existing dedicated laundry page more concise without sacrificing service details or customer access. Organic text ranking improvement is a hypothesis, not a measured result.",
