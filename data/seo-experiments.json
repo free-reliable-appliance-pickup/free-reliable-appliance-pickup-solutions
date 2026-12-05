@@ -14224,6 +14224,14 @@
       "pages": [
         "/california-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "verified Florida directory factual correction",
+      "reason": "Florida hub contains 64 city entries, each linking to the same statewide general request form and four city-specific category guides (256 category links). Correct inaccurate claim of 320 dedicated guides and distinguish noindex directive from observed Google index status. Preserve all links, metadata, forms, coverage, sitemap and indexing controls; no ranking claim or operator activation.",
+      "pages": [
+        "/florida-appliance-pickup/"
+      ]
     }
   ]
 }
