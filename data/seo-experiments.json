@@ -13217,6 +13217,34 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Phoenix metro existing intake validation",
+      "reason": "Native five-digit ZIP validation, required address and appliance/access details, required photo availability, optional paid quote preference without booking or charge. Preserve existing city attribution, telephone, endpoints, qualification choices, page content outside forms, routing, indexability, sitemap and active experiments.",
+      "pages": [
+        "/phoenix-appliance-pickup/",
+        "/phoenix-washer-dryer-pickup/",
+        "/scottsdale-appliance-pickup/",
+        "/scottsdale-washer-dryer-pickup/",
+        "/mesa-appliance-pickup/",
+        "/mesa-washer-dryer-pickup/",
+        "/chandler-appliance-pickup/",
+        "/chandler-washer-dryer-pickup/",
+        "/gilbert-appliance-pickup/",
+        "/gilbert-washer-dryer-pickup/",
+        "/tempe-appliance-pickup/",
+        "/tempe-washer-dryer-pickup/",
+        "/peoria-az-appliance-pickup/",
+        "/peoria-az-washer-dryer-pickup/",
+        "/goodyear-appliance-pickup/",
+        "/goodyear-washer-dryer-pickup/",
+        "/surprise-appliance-pickup/",
+        "/surprise-washer-dryer-pickup/",
+        "/avondale-appliance-pickup/",
+        "/avondale-washer-dryer-pickup/",
+        "/phoenix-metro-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Nevada existing intake validation",
       "reason": "Restore required actual city, explicit static source and service attribution on Las Vegas Valley general intake, native five-digit ZIP validation and photo availability controls on both regional forms, required access details and optional free-only/quote preference on all three existing forms. Preserve endpoints, all existing qualification options, conditional coverage, routing registry, SEO experiments, page content outside forms and sitemap. No Nevada business phone or local partner assignment is verified; do not add or imply either.",
       "pages": [
