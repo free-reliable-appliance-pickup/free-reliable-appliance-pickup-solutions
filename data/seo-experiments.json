@@ -23,6 +23,37 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-reno-sparks-nevada-hub",
+      "market": "Northern Nevada — Reno and Sparks",
+      "hypothesis": "Strengthen one existing indexable state hub with differentiated northern Nevada request guidance and links to four existing manifest-listed request-only pages; improve relevance and qualified navigation without creating indexable city or regional duplicates.",
+      "pagesChanged": [
+        "/nevada-appliance-pickup/"
+      ],
+      "protectedOwner": "/nevada-appliance-pickup/",
+      "ownerQuery": "free appliance pickup reno",
+      "baselinePeriod": {
+        "start": "2026-11-30",
+        "end": "2026-12-02"
+      },
+      "baseline": {
+        "source": "Google Search Console Web page insights",
+        "impressions": 1,
+        "clicks": 0,
+        "averagePosition": 11,
+        "queryNote": "No disclosed query rows; page-level aggregate only, not Reno-specific."
+      },
+      "change": "Replace existing Reno/Sparks section with local access and laundry guidance, four links to existing noindex request pages, separately labeled northern communities, official WM Reno, City of Sparks and NDEP alternatives, partner application link. No change to metadata, request forms, images, sitemap, allowlists, routing or existing city pages. No verified accepting operator.",
+      "successSignals": [
+        "Compare finalized GSC page and Reno/Sparks general/laundry queries over matched observation windows.",
+        "Track qualified northern Nevada requests and accepting operator confirmation; keep city pages noindex until operational eligibility and separately reviewed freeze policy permit activation."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "Preserve existing indexed hub and all noindex city pages. No speculative changes during observation; no new sitemap URLs or indexability without separately reviewed policy change."
+    },
+    {
       "id": "2026-12-04-rogue-valley-general-local-alternatives",
       "market": "Southern Oregon — general appliance pickup",
       "hypothesis": "A concise sourced local alternatives section can improve the usefulness of the existing general page for residents in Grants Pass, Medford and Ashland without new competing URLs.",
