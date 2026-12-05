@@ -23,6 +23,37 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-tucson-southern-arizona-hub",
+      "market": "Tucson and Southern Arizona",
+      "hypothesis": "Add one distinct regional request section to existing indexed statewide hub to improve navigation and Tucson/Southern Arizona relevance without newly indexable city or duplicate landing pages.",
+      "pagesChanged": [
+        "/arizona-appliance-pickup/"
+      ],
+      "protectedOwner": "/arizona-appliance-pickup/",
+      "ownerQuery": "free appliance pickup tucson",
+      "baselinePeriod": {
+        "start": "2026-11-30",
+        "end": "2026-12-02"
+      },
+      "baseline": {
+        "source": "GSC Web page insights",
+        "impressions": null,
+        "clicks": null,
+        "averagePosition": null,
+        "queryNote": "No reported page or query rows; not proof of zero impressions or deindexing."
+      },
+      "change": "Add Tucson and six surrounding communities with existing manifest-listed noindex general and laundry request links, qualified access guidance, existing official independent resource links and partner application. Preserve existing Phoenix routing, titles, metadata, form, images, sitemap, market routing and city-page indexability.",
+      "successSignals": [
+        "Compare finalized GSC page and Tucson-area general/laundry queries over matched windows.",
+        "Track qualified southern Arizona requests and verified accepting operator before any activation."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "No speculative edits during observation. Existing city pages remain noindex and absent from sitemap until separately reviewed coverage and expansion policy allow activation."
+    },
+    {
       "id": "2026-12-04-reno-sparks-nevada-hub",
       "market": "Northern Nevada — Reno and Sparks",
       "hypothesis": "Strengthen one existing indexable state hub with differentiated northern Nevada request guidance and links to four existing manifest-listed request-only pages; improve relevance and qualified navigation without creating indexable city or regional duplicates.",
@@ -9018,8 +9049,13 @@
       ],
       "evaluateNotBefore": "2026-10-15",
       "preferredReview": "2026-10-20",
-      "status": "running",
-      "freezeRule": "Do not make speculative title/meta/H1/body/internal-link/schema-intent edits to /arizona-appliance-pickup/ before 2026-10-15 unless there is verified technical, factual, contact, indexability or safety breakage."
+      "status": "inconclusive",
+      "freezeRule": "Do not make speculative title/meta/H1/body/internal-link/schema-intent edits to /arizona-appliance-pickup/ before 2026-10-15 unless there is verified technical, factual, contact, indexability or safety breakage.",
+      "review": {
+        "date": "2026-12-04",
+        "decision": "Retain existing Phoenix routing architecture; baseline unavailable and latest short-window GSC page report has no rows, so ranking benefit cannot be established. Extend state hub with a distinct southern Arizona request section after elapsed observation gate.",
+        "source": "GSC Web page insights Nov 30–Dec 2, 2026; no page or query rows; not proof of zero impressions."
+      }
     },
     {
       "id": "2026-10-05-colorado-state-hub-routing-concentration",
