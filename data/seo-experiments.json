@@ -14232,6 +14232,16 @@
       "pages": [
         "/florida-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "verified retired general pickup link correction",
+      "reason": "Exact-head audit flagged seven Southern Arizona and two Reno–Sparks general location links from indexable state hubs to non-sitemap request-only pages. Route only these nine general requests to their existing statewide forms with required actual city and ZIP; label the shared destination. Preserve all category links, SEO directives, coverage, metadata and forms. Also express Florida city-guide indexing restriction in plain language to avoid a literal-text false positive on the active hub. No workflow changes or new pages.",
+      "pages": [
+        "/arizona-appliance-pickup/",
+        "/nevada-appliance-pickup/",
+        "/florida-appliance-pickup/"
+      ]
     }
   ]
 }
