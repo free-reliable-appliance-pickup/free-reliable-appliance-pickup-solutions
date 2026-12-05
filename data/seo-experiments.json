@@ -13186,6 +13186,20 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-04",
+      "type": "Portland metro optional quote preference parity",
+      "reason": "Existing Vancouver and six Oregon suburb general request forms omit the optional paid-removal preference already present in Portland general and laundry intake. Copy existing opt-in field and wording exactly; free-only and quote-ok remain optional, no booking, charge or availability promise. Preserve all existing form fields, endpoints, phone, SEO metadata, indexability, body outside form, experiments and routing.",
+      "pages": [
+        "/beaverton-appliance-pickup/",
+        "/hillsboro-appliance-pickup/",
+        "/tigard-appliance-pickup/",
+        "/gresham-appliance-pickup/",
+        "/oregon-city-appliance-pickup/",
+        "/happy-valley-appliance-pickup/",
+        "/vancouver-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
       "type": "Portland and Vancouver ZIP intake handoff",
       "reason": "Homepage ZIP checker omitted dedicated Portland laundry request link and sent six Vancouver ZIP examples documented on the existing Vancouver page to the Washington state hub. Add Portland laundry link and six exact Vancouver local-review routes; exhaustive comparison of 100,000 ZIP strings changes only those six route results. Keep phone, qualification language, all other routes, metadata, sitemap and protected experiment pages unchanged. Technical routing correction, not a ranking experiment. The homepage structural-consolidation observation window remains intact: only verified customer ZIP handoff logic changes, not search-facing content.",
       "pages": [
