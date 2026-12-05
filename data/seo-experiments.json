@@ -23,6 +23,46 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-colorado-laundry-city-routing",
+      "market": "Denver–Aurora and Colorado Front Range laundry",
+      "hypothesis": "Direct state-hub links to existing Denver and Aurora laundry pages plus accurate suburban general pickup paths improve user navigation and organic discovery without new indexable pages or cross-state confusion.",
+      "pagesChanged": [
+        "/colorado-appliance-pickup/"
+      ],
+      "protectedOwner": "/colorado-appliance-pickup/",
+      "baselinePeriod": {
+        "start": "2026-11-30",
+        "end": "2026-12-02"
+      },
+      "baseline": {
+        "source": "GSC Web page insights",
+        "stateHub": null,
+        "denverGeneral": {
+          "impressions": 18,
+          "clicks": 1,
+          "averagePosition": 24.8888888889
+        },
+        "denverLaundry": {
+          "impressions": 3,
+          "clicks": 0,
+          "averagePosition": 8.6666666667
+        },
+        "auroraGeneral": null,
+        "auroraLaundry": null,
+        "queryNote": "Null means no reported rows, not confirmed zero or deindexing."
+      },
+      "change": "Add one laundry-routing block linking existing Denver and Aurora laundry pages and six existing Colorado general city pages for suburban laundry requests. Preserve existing form, titles, metadata, sitemap, routing, nationwide pages and city pages.",
+      "successSignals": [
+        "Evaluate matched finalized GSC windows for Colorado state hub and dedicated Denver/Aurora laundry pages.",
+        "Track qualified laundry requests using correct city attribution; avoid routing Lakewood Colorado to California."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "No speculative edits during observation; no new indexable pages without separate expansion policy review."
+    },
+    {
       "id": "2026-12-04-tucson-southern-arizona-hub",
       "market": "Tucson and Southern Arizona",
       "hypothesis": "Add one distinct regional request section to existing indexed statewide hub to improve navigation and Tucson/Southern Arizona relevance without newly indexable city or duplicate landing pages.",
@@ -9097,8 +9137,13 @@
       ],
       "evaluateNotBefore": "2026-10-15",
       "preferredReview": "2026-10-20",
-      "status": "running",
-      "freezeRule": "Do not make speculative title/meta/H1/body/internal-link/schema-intent edits to /colorado-appliance-pickup/ before 2026-10-15 unless there is verified technical, factual, contact, indexability or safety breakage."
+      "status": "inconclusive",
+      "freezeRule": "Do not make speculative title/meta/H1/body/internal-link/schema-intent edits to /colorado-appliance-pickup/ before 2026-10-15 unless there is verified technical, factual, contact, indexability or safety breakage.",
+      "review": {
+        "date": "2026-12-04",
+        "decision": "Retain state and city routing architecture. Prior baseline one impression and recent three-day state page report has no rows; unequal windows and sparse data do not establish ranking impact. Existing state hub lacks direct links to two dedicated Colorado laundry owners; add clear address-based routing.",
+        "source": "GSC Web page insights November 30–December 2, 2026"
+      }
     },
     {
       "id": "2026-10-05-old-appliance-disposal-intent-rebuild",
