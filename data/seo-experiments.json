@@ -23,6 +23,41 @@
   },
   "experiments": [
     {
+      "id": "2026-12-04-huntington-beach-laundry-navigation-repetition",
+      "market": "Huntington Beach, California — washer and dryer pickup",
+      "hypothesis": "Removing a duplicate nearby-route block may reduce repetitive navigation and improve readability; search effect uncertain.",
+      "pagesChanged": [
+        "/huntington-beach-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/huntington-beach-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup huntington beach",
+      "baselinePeriod": {
+        "start": "2026-11-04",
+        "end": "2026-12-01"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console through Windsor.ai, Web, all countries/devices",
+        "laundryPage": null,
+        "generalPage": {
+          "impressions": 8,
+          "clicks": 0,
+          "averagePosition": 6.75
+        },
+        "note": "No returned laundry page row; exact owner query baseline not available. Absence is not proof of deindexing or zero demand."
+      },
+      "change": "Remove only the 488-character Nearby Premium Orange County Connections section. All four anchor destinations appear elsewhere. Retain all distinct links, local neighborhood guidance, head, forms, scripts, images, canonical and sitemaps.",
+      "successSignals": [
+        "Verify unchanged customer intake and every distinct link destination.",
+        "Compare finalized Web impressions, clicks and owner query for general and laundry pages after recrawl.",
+        "Assess readability and search performance without claiming causality from sparse data."
+      ],
+      "lastChanged": "2026-12-04",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-07",
+      "status": "running",
+      "freezeRule": "Observation starts at verified production deployment; extend gate if necessary for at least 14 observation days plus 3 days finalization. No further speculative changes before evaluation."
+    },
+    {
       "id": "2026-12-05-rancho-laundry-redundant-section-pilot",
       "market": "Rancho Cucamonga, California",
       "hypothesis": "Removing one repeated laundry qualification and request block makes the existing dedicated laundry page more concise without sacrificing service details or customer access. Organic text ranking improvement is a hypothesis, not a measured result.",
