@@ -23,6 +23,76 @@
   },
   "experiments": [
     {
+      "id": "2026-12-05-rancho-laundry-redundant-section-pilot",
+      "market": "Rancho Cucamonga, California",
+      "hypothesis": "Removing one repeated laundry qualification and request block makes the existing dedicated laundry page more concise without sacrificing service details or customer access. Organic text ranking improvement is a hypothesis, not a measured result.",
+      "pagesChanged": [
+        "/rancho-cucamonga-washer-dryer-pickup/"
+      ],
+      "protectedOwners": [
+        "/rancho-cucamonga-washer-dryer-pickup/"
+      ],
+      "lastChanged": "2026-12-05",
+      "baselinePeriod": {
+        "start": "2026-11-05",
+        "end": "2026-12-02"
+      },
+      "baseline": {
+        "source": "Windsor.ai connected Google Search Console, finalized 28-day window; web and image search types separated. Web results may include image modules; exact ordinary text ranking not verified.",
+        "laundryWeb": {
+          "impressions": 64,
+          "clicks": 0,
+          "position": 16.2031
+        },
+        "laundryImage": {
+          "impressions": 15,
+          "clicks": 0,
+          "position": 10.0667
+        },
+        "generalWeb": {
+          "impressions": 365,
+          "clicks": 3,
+          "position": 7.6575
+        },
+        "exactLaundryQuery": {
+          "query": "free washer and dryer pickup rancho cucamonga",
+          "dedicated": {
+            "impressions": 17,
+            "clicks": 0,
+            "position": 11.3529
+          },
+          "general": {
+            "impressions": 13,
+            "clicks": 0,
+            "position": 7.1538
+          }
+        },
+        "exactGeneralQuery": {
+          "query": "free appliance pickup rancho cucamonga",
+          "dedicated": {
+            "impressions": 10,
+            "clicks": 0,
+            "position": 21.1
+          },
+          "general": {
+            "impressions": 19,
+            "clicks": 0,
+            "position": 10.5789
+          }
+        }
+      },
+      "change": "Remove only the repeated 516-character section with class rancho-laundry-request-details. The earlier retained laundry options section, machine tests, form, unique links and whole head are unchanged. No new pages, canonical, robots, sitemap, image, routing or contact changes. This narrower current-main pilot overlaps stale draft PR #1553; do not merge both without reconciliation.",
+      "successSignals": [
+        "Verify live deployment and retained machine-specific content, contact links and customer form.",
+        "Compare exact query/page web and image search metrics separately after finalized observation; obtain fixed-location organic text SERP observations, not image results, when available.",
+        "Keep/revise/revert based on evidence; no guaranteed ranking gain."
+      ],
+      "evaluateNotBefore": "2027-01-05",
+      "preferredReview": "2027-01-08",
+      "status": "running",
+      "freezeRule": "Provisional gate. Observation starts only on verified production deployment; if deployed after December 19, extend gate before release to allow at least 14 days observation plus 3 days finalization. No speculative edits before evaluation. Draft review and explicit exact-head approval required."
+    },
+    {
       "id": "2026-12-04-florida-statewide-laundry-request-intent",
       "market": "Florida statewide",
       "hypothesis": "A concise customer-facing washer and dryer request section with working-condition and access guidance improves the existing statewide hub's usefulness for laundry search intent while preserving request-only coverage.",
