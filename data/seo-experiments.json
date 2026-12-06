@@ -14457,6 +14457,18 @@
         "/nevada-appliance-pickup/",
         "/florida-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "type": "optional general appliance photo-link intake consistency",
+      "reason": "Five existing California general appliance forms accept photo-sharing status but lack a dedicated optional photo URL field. Preserve all existing choices and controls; add one photo-link choice, optional URL and truthful no-direct-upload guidance. Exclude Santa Ana, Huntington Beach and West Covina to respect active experiment windows. No changes to endpoints, routing, eligibility, metadata, SEO copy, images or sitemaps; no conversion or ranking claim.",
+      "pages": [
+        "/anaheim-appliance-pickup/",
+        "/fullerton-appliance-pickup/",
+        "/irvine-appliance-pickup/",
+        "/pasadena-appliance-pickup/",
+        "/glendora-appliance-pickup/"
+      ]
     }
   ]
 }
