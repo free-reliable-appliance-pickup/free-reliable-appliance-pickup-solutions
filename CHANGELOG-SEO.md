@@ -1,5 +1,11 @@
 # SEO change and decision register
 
+## 2026-12-05 — Rancho Cucamonga and Whittier laundry sitemap dates (staged technical correction)
+
+- On main `e2d2c0cc150e18b4a4fb7a4f2109ccd704a54f62`, the two existing sitemap entries still report November 18. PR #1674 and PR #1677 merged December 5; their production deploy jobs succeeded and public text retrieval December 5 confirmed the deleted redundant headings were absent while the request forms remained visible. Update only these two lastmod values to December 5; exact reverse replacement reproduces the original sitemap. No URL inventory, canonical, indexing directives, page HTML, images, contacts, intake, routing or experiment registry changes. Low-risk factual sitemap maintenance, not a ranking experiment.
+- Require exact-head applicable CI, review and maintainer authorization before merge. Verify public sitemap after release; revert only this PR if dates or XML regress. Google-selected canonicals, indexation, search impact and actual form receipt remain unverified. Separate production diagnostics reported missing Minnesota/Illinois hub links and a scheduled repair workflow lacks permission to open PRs; do not change permissions or other markets in this California scope. Related #278, #1674, #1677; pending #1680 remains independent.
+
+
 ## 2026-12-04 — Southern Oregon consolidated production verification (PR #1652)
 
 - Exact reviewed head `97c5fd333e70a45dfd3a04f325bd23a63b7dfcaf`; CodeRabbit and Codex reported no actionable findings; 48 pre-merge and 37 post-merge workflows succeeded. Owner authorized conditional merge. Production merge `18655a4d10e858e53e8f3cd8cff5b3997ee3a46c`; IndexNow workflow succeeded.
