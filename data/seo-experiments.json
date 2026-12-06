@@ -55,7 +55,14 @@
       "evaluateNotBefore": "2027-01-04",
       "preferredReview": "2027-01-07",
       "status": "running",
-      "freezeRule": "Observation starts at verified production deployment; extend gate if necessary for at least 14 observation days plus 3 days finalization. No further speculative changes before evaluation."
+      "freezeRule": "Observation starts at verified production deployment; extend gate if necessary for at least 14 observation days plus 3 days finalization. No further speculative changes before evaluation.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "9d81e2af308a8f728beda91fb85a5685e7cabf6c",
+        "pullRequest": 1680,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Removed redundant heading absent. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-12-04-sacramento-laundry-repetition-pilot",
@@ -97,7 +104,14 @@
       "evaluateNotBefore": "2027-01-04",
       "preferredReview": "2027-01-07",
       "status": "running",
-      "freezeRule": "Activate only on verified deployment; release by Dec 18 or extend gate. Minimum 14 observation days plus 3 days finalization. No further speculative changes until evaluation."
+      "freezeRule": "Activate only on verified deployment; release by Dec 18 or extend gate. Minimum 14 observation days plus 3 days finalization. No further speculative changes until evaluation.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "9d81e2af308a8f728beda91fb85a5685e7cabf6c",
+        "pullRequest": 1680,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Removed redundant heading absent. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-12-05-whittier-laundry-qualification-clarity",
@@ -134,7 +148,14 @@
       "evaluateNotBefore": "2027-01-05",
       "preferredReview": "2027-01-08",
       "status": "running",
-      "freezeRule": "Draft only until independent review, required exact-head CI and explicit maintainer approval. Observation starts on verified production deployment; if deployed after Dec 19 extend gate before release to retain 14 observation days plus 3 finalization days."
+      "freezeRule": "Draft only until independent review, required exact-head CI and explicit maintainer approval. Observation starts on verified production deployment; if deployed after Dec 19 extend gate before release to retain 14 observation days plus 3 finalization days.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "2a90d5fa964f69acca4e6317dd8b93c1d61d9110",
+        "pullRequest": 1677,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Removed redundant heading absent. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-12-05-rancho-laundry-redundant-section-pilot",
@@ -204,7 +225,14 @@
       "evaluateNotBefore": "2027-01-05",
       "preferredReview": "2027-01-08",
       "status": "running",
-      "freezeRule": "Provisional gate. Observation starts only on verified production deployment; if deployed after December 19, extend gate before release to allow at least 14 days observation plus 3 days finalization. No speculative edits before evaluation. Draft review and explicit exact-head approval required."
+      "freezeRule": "Provisional gate. Observation starts only on verified production deployment; if deployed after December 19, extend gate before release to allow at least 14 days observation plus 3 days finalization. No speculative edits before evaluation. Draft review and explicit exact-head approval required.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "3d918f5aa460e226accac2c51fc8882d8cb833c3",
+        "pullRequest": 1674,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Removed redundant section marker absent. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-12-04-florida-statewide-laundry-request-intent",
@@ -933,8 +961,15 @@
       "lastChanged": "2026-11-28",
       "evaluateNotBefore": "2026-12-31",
       "preferredReview": "2027-01-03",
-      "status": "proposed",
-      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization."
+      "status": "running",
+      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "453786c7ecc94ebed37d7bbe9745e2e4b04d434d",
+        "pullRequest": 1589,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Approved customer-guidance paragraph present. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-11-28-los-angeles-laundry-request-clarity",
@@ -972,8 +1007,15 @@
       "lastChanged": "2026-11-28",
       "evaluateNotBefore": "2026-12-31",
       "preferredReview": "2027-01-03",
-      "status": "proposed",
-      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization."
+      "status": "running",
+      "freezeRule": "Observation starts only after verified deployment. Release by Dec 14 or extend the gate; minimum 14 days observation plus 3 days finalization.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "453786c7ecc94ebed37d7bbe9745e2e4b04d434d",
+        "pullRequest": 1589,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Approved customer-guidance paragraph present. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-11-28-ontario-laundry-corridor-clarity",
@@ -1637,10 +1679,17 @@
         "No regression in regional request button, photo, form required fields and phone routing.",
         "Settled Search Console page/query organic Web clicks/qualified leads provide a comparison after release."
       ],
-      "evaluateNotBefore": "2026-12-09",
-      "preferredReview": "2026-12-12",
-      "status": "proposed",
-      "freezeRule": "On approved deployment, avoid further speculative content or link edits to Inland Empire general hub and Riverside city laundry guide until at least Dec 9; factual, technical, safety, indexing and form corrections excepted."
+      "evaluateNotBefore": "2026-12-23",
+      "preferredReview": "2026-12-26",
+      "status": "running",
+      "freezeRule": "On approved deployment, avoid further speculative content or link edits to Inland Empire general hub and Riverside city laundry guide until at least Dec 9; factual, technical, safety, indexing and form corrections excepted. Administrative correction: preserve protection through December 23 based on the conservative verified observation start; no change to experiment variables.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "9a19fe00b520c9ed41930d343f92325778bff6fc",
+        "pullRequest": 1535,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Approved direct Riverside city laundry link present. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-11-22-homepage-bay-area-sacramento-zip-handoff",
@@ -1732,10 +1781,17 @@
         "The dedicated Riverside city laundry URL earns reportable Google Web impressions or qualified search clicks on city-specific laundry terms after finalized data accumulates.",
         "Existing county and city contacts/forms, qualification terms, photography and search index directives do not regress."
       ],
-      "evaluateNotBefore": "2026-12-09",
-      "preferredReview": "2026-12-12",
-      "status": "proposed",
-      "freezeRule": "After reviewed/approved deployment, hold additional speculative link/content/SEO changes to this county hub and the Riverside city laundry page through at least Dec 9. Verified factual, form, contact, indexability or safety fixes excepted."
+      "evaluateNotBefore": "2026-12-23",
+      "preferredReview": "2026-12-26",
+      "status": "running",
+      "freezeRule": "After reviewed/approved deployment, hold additional speculative link/content/SEO changes to this county hub and the Riverside city laundry page through at least Dec 9. Verified factual, form, contact, indexability or safety fixes excepted. Administrative correction: preserve protection through December 23 based on the conservative verified observation start; no change to experiment variables.",
+      "productionDeployment": {
+        "verifiedAt": "2026-12-06T02:39:49Z",
+        "productionCommit": "2a260890b548ffa703546662e8ed51d81d98892c",
+        "pullRequest": 1527,
+        "observationStart": "2026-12-06",
+        "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Approved direct Riverside city laundry link present. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      }
     },
     {
       "id": "2026-11-21-garden-grove-laundry-county-context-link",

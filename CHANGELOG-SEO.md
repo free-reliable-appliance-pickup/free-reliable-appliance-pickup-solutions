@@ -1,5 +1,11 @@
 # SEO change and decision register
 
+## 2026-12-06 UTC — California eight-experiment production reconciliation (staged documentation)
+
+- Maintainer-approved PRs #1680 and #1681 merged at `9d81e2af308a8f728beda91fb85a5685e7cabf6c` and `cc1a9137f3e8ec5f1fc9ebb3769838fe88d2fc57`. Both had successful exact-head automated reviews and 105 total successful pre-merge checks. Fresh public HTML verified both removed headings, retained self-canonicals and Formspree endpoints; public sitemap returned both corrected December 5 lastmod dates. Push workflows: 69 successful, one cancelled CodeQL workflow (pre-merge CodeQL passed); IndexNow success. See #1680 production verification comment.
+- Fresh public checks also verified Rancho Cucamonga and Whittier redundant-section removals (#1674/#1677), Los Angeles and West Covina customer-guidance paragraphs (#1589), and direct Riverside city laundry links in Inland Empire and Riverside County hubs (#1535/#1527). All eight responses HTTP 200 with expected self-canonicals and intake endpoints. Mark four stale proposed records running and add production evidence to eight existing records only. Use conservative observation start December 6 UTC, not an inferred first deployment timestamp. Extend two Riverside evaluation gates to December 23; retain all other gates. All hypotheses, baselines, success signals, and page content unchanged. No new URLs or SEO variables. Google-selected canonical, indexation, rank, mobile interaction and actual form receipt remain unverified. Revert registry-only correction if inaccurate; do not roll back customer pages.
+
+
 ## 2026-12-05 — Rancho Cucamonga and Whittier laundry sitemap dates (staged technical correction)
 
 - On main `e2d2c0cc150e18b4a4fb7a4f2109ccd704a54f62`, the two existing sitemap entries still report November 18. PR #1674 and PR #1677 merged December 5; their production deploy jobs succeeded and public text retrieval December 5 confirmed the deleted redundant headings were absent while the request forms remained visible. Update only these two lastmod values to December 5; exact reverse replacement reproduces the original sitemap. No URL inventory, canonical, indexing directives, page HTML, images, contacts, intake, routing or experiment registry changes. Low-risk factual sitemap maintenance, not a ranking experiment.
