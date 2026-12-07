@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/gsc-sitewide-url-inspection.py'
       - '.github/workflows/gsc-sitewide-url-inspection.yml'
+  schedule:
+    # Weekly priority cohort; Google index data changes on a slower timescale.
+    - cron: '23 15 * * 1'
   workflow_dispatch:
     inputs:
       property:
@@ -23,6 +26,9 @@ on:
         default: 40
 permissions:
   contents: read
+concurrency:
+  group: gsc-url-inspection-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -30,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/gsc-sitewide-url-inspection.py --self-test
   inspect:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -40,9 +46,9 @@ jobs:
       - name: Obtain Google indexing verdicts
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
-          GSC_PROPERTY: ${{ inputs.property }}
-          GSC_OFFSET: ${{ inputs.offset }}
-          GSC_LIMIT: ${{ inputs.limit }}
+          GSC_PROPERTY: ${{ github.event_name == 'schedule' && 'sc-domain:freereliableappliancepickup.com' || inputs.property }}
+          GSC_OFFSET: ${{ github.event_name == 'schedule' && '0' || inputs.offset }}
+          GSC_LIMIT: ${{ github.event_name == 'schedule' && '40' || inputs.limit }}
         run: |
           python3 scripts/gsc-sitewide-url-inspection.py \
             --property "$GSC_PROPERTY" --offset "$GSC_OFFSET" --limit "$GSC_LIMIT"
