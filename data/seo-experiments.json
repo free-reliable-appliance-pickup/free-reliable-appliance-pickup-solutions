@@ -23,6 +23,89 @@
   },
   "experiments": [
     {
+      "id": "2026-12-06-fontana-general-redundancy-pilot",
+      "market": "Fontana, California — general appliance pickup",
+      "hypothesis": "Remove one redundant section to improve customer readability and concentrate the existing city page's useful information. Ranking effect uncertain.",
+      "pagesChanged": [
+        "/fontana-appliance-pickup/"
+      ],
+      "protectedOwner": "/fontana-appliance-pickup/",
+      "ownerQuery": "free appliance pickup fontana",
+      "baselinePeriod": {
+        "start": "2026-11-21",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "Google Search Console via Windsor.ai, finalized Web search only, all devices/countries; prior comparison Nov 6–19.",
+        "before": {
+          "impressions": 3,
+          "clicks": 0,
+          "position": 5
+        },
+        "after": {
+          "impressions": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        "exactQuery": {
+          "page": "/service-areas/",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        "caution": "Nov 21 is merge day for previous title experiment, not a full post-deployment day. Complete settled post-deployment evaluation and record keep/revise/revert before releasing this draft. No exact city query row on target does not prove deindexing."
+      },
+      "change": "Remove only the repeated Start Your Fontana Appliance Pickup Review section (1124 characters); preserve distinct destinations and all head, forms, H1, images and scripts.",
+      "successSignals": [
+        "No regression in customer intake, unique links or local qualification information.",
+        "Compare finalized Web impressions, clicks and exact city query-page selection after verified deployment."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-09",
+      "preferredReview": "2027-01-12",
+      "status": "proposed",
+      "freezeRule": "Draft only: do not release until prior title experiments have a complete finalized evaluation and independent review. After verified release, allow at least 14 observation days plus 3 days finalization; extend gate if needed."
+    },
+    {
+      "id": "2026-12-06-upland-general-redundancy-pilot",
+      "market": "Upland, California — general appliance pickup",
+      "hypothesis": "Remove one redundant section to improve customer readability and concentrate the existing city page's useful information. Ranking effect uncertain.",
+      "pagesChanged": [
+        "/upland-appliance-pickup/"
+      ],
+      "protectedOwner": "/upland-appliance-pickup/",
+      "ownerQuery": "free appliance pickup upland",
+      "baselinePeriod": {
+        "start": "2026-11-21",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "Google Search Console via Windsor.ai, finalized Web search only, all devices/countries; prior comparison Nov 6–19.",
+        "before": {
+          "impressions": 4,
+          "clicks": 0,
+          "position": 3.75
+        },
+        "after": {
+          "impressions": 8,
+          "clicks": 0,
+          "position": 15.25
+        },
+        "exactQuery": null,
+        "caution": "Nov 21 is merge day for previous title experiment, not a full post-deployment day. Complete settled post-deployment evaluation and record keep/revise/revert before releasing this draft. No exact city query row on target does not prove deindexing."
+      },
+      "change": "Remove only the repeated Upland Appliance Pickup: Foothill Route Requests section (705 characters); preserve distinct destinations and all head, forms, H1, images and scripts.",
+      "successSignals": [
+        "No regression in customer intake, unique links or local qualification information.",
+        "Compare finalized Web impressions, clicks and exact city query-page selection after verified deployment."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-09",
+      "preferredReview": "2027-01-12",
+      "status": "proposed",
+      "freezeRule": "Draft only: do not release until prior title experiments have a complete finalized evaluation and independent review. After verified release, allow at least 14 observation days plus 3 days finalization; extend gate if needed."
+    },
+    {
       "id": "2026-12-06-fullerton-general-customer-clarity",
       "market": "Fullerton, California — general appliance pickup",
       "hypothesis": "Removing redundant request instructions and search-engine-facing wording may improve readability and intent clarity without changing city eligibility or customer intake.",
