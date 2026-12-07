@@ -14700,6 +14700,18 @@
     },
     {
       "date": "2026-12-07",
+      "type": "verified missing form source attribution",
+      "reason": "Five existing California general or regional appliance intake forms have no source_page field. Add one hidden slug field per existing form; retain all other bytes and endpoint, routing, form controls, page copy, metadata, canonicals, indexing and sitemap. Exclude protected corridor page and noindex Oak Glen for separate review. No ranking or delivery claim.",
+      "pages": [
+        "/appliance-removal/",
+        "/la-canada-flintridge-washer-dryer-pickup/",
+        "/sf-bay-area-appliance-pickup/",
+        "/south-orange-county-appliance-pickup/",
+        "/south-orange-county-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "type": "verified missing photo and access intake controls",
       "reason": "Five existing California pickup forms lack explicit photo-sharing plan controls, and Arcadia refrigerator also lacks structured location and stairs controls. Reuse existing reviewed Montrose photo plan/link and Altadena access controls. Insert only inside existing forms; retain all existing fields, endpoint, page content, canonical, robots, sitemap, and routing. No ranking or delivery claim.",
       "pages": [

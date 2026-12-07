@@ -1,0 +1,149 @@
+name: Turbo Recovery - consolidated evidence
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/turbo-recovery-engine.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/turbo-recovery-engine.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '43 12 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: turbo-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    name: Evidence / ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        lane: [sitewide, inventory, intake, competitor, browser]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser when needed
+        if: matrix.lane == 'browser'
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install chromium
+      - name: Run evidence lane (no website writes or submissions)
+        shell: bash
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          mkdir -p turbo-evidence
+          run_check() {
+            local status=0
+            printf '\n=== %s ===\n' "$*" 
+            "$@" || status=$?
+            printf 'EXIT_STATUS=%s\n' "$status"
+            if [ "$status" -ne 0 ]; then failed=1; fi
+          }
+          failed=0
+          {
+            echo "SOURCE_SHA=$(git rev-parse HEAD)"
+            echo "LANE=$LANE"
+            case "$LANE" in
+              sitewide)
+                run_check python scripts/audit-sitewide-recovery.py
+                if [ -s reports/sitewide-recovery-audit.json ]; then
+                  cp reports/sitewide-recovery-audit.json turbo-evidence/
+                else
+                  echo 'Missing sitewide inventory'; failed=1
+                fi
+                ;;
+              inventory)
+                run_check python scripts/vgm-sitewide-seo-inventory.py --output turbo-evidence/sitewide-inventory.md
+                if [ ! -s turbo-evidence/sitewide-inventory.md ]; then failed=1; fi
+                ;;
+              intake)
+                run_check python scripts/audit-priority-pickup-forms.py
+                run_check python scripts/audit-california-laundry-handoff.py --self-test
+                run_check python scripts/audit-california-laundry-handoff.py
+                run_check python scripts/audit-priority-intake-contract.py --self-test
+                run_check python scripts/audit-priority-intake-contract.py
+                run_check python scripts/audit-sfv-paid-quote-static.py
+                run_check python scripts/audit-coastal-paid-quote-static.py
+                ;;
+              competitor)
+                run_check python scripts/audit-competitor-gap.py
+                ;;
+              browser)
+                run_check python scripts/vgm_browser_smoke.py
+                ;;
+              *) echo 'Unexpected lane'; exit 2 ;;
+            esac
+            echo "LANE_FAILED=$failed"
+          } > turbo-evidence/lane.log 2>&1
+          cat turbo-evidence/lane.log
+          test "$failed" -eq 0
+      - name: Preserve diagnostic evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turbo-${{ matrix.lane }}
+          path: turbo-evidence/
+          if-no-files-found: error
+          retention-days: 7
+  summary:
+    name: Consolidated recovery evidence
+    if: always()
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: turbo-*
+          path: evidence
+      - name: Summarize scope and missing or failed lanes
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          AUDIT_RESULT: ${{ needs.audit.result }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          lanes = ('sitewide', 'inventory', 'intake', 'competitor', 'browser')
+          sha = os.environ['EXPECTED_SHA']
+          lines = ['# Turbo recovery evidence', '', f'Source commit: `{sha}`',
+                   '', '| Lane | Result |', '|---|---|']
+          failed = False
+          for lane in lanes:
+              path = Path('evidence') / ('turbo-' + lane) / 'lane.log'
+              if not path.is_file():
+                  status = 'MISSING'
+              else:
+                  log = path.read_text(encoding='utf-8', errors='replace').splitlines()
+                  if f'SOURCE_SHA={sha}' not in log:
+                      status = 'SHA MISMATCH'
+                  elif log.count('LANE_FAILED=0') == 1 and 'LANE_FAILED=1' not in log:
+                      status = 'COMPLETED'
+                  else:
+                      status = 'FAILED OR INCOMPLETE'
+              failed |= status != 'COMPLETED'
+              lines.append(f'| {lane} | {status} |')
+          lines += ['', 'Completed means the command ran successfully, not that all SEO findings were resolved.',
+                    'Inspect each artifact for nonzero audited page counts and individual findings.',
+                    'Competitor lane is a source heuristic, not live organic SERP or backlink evidence.',
+                    'Google URL inspection and finalized query/page/device baselines must be obtained separately.',
+                    'Browser smoke is not a verified business inbox receipt or live production test.',
+                    'No pages are rewritten, no leads are submitted, and no merge is authorized by this workflow.']
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+              out.write('\n'.join(lines) + '\n')
+          if failed or os.environ['AUDIT_RESULT'] != 'success':
+              raise SystemExit('Incomplete or failed audit evidence')
+          PY
