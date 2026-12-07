@@ -106,6 +106,73 @@
       "freezeRule": "Draft only: do not release until prior title experiments have a complete finalized evaluation and independent review. After verified release, allow at least 14 observation days plus 3 days finalization; extend gate if needed."
     },
     {
+      "id": "2026-12-06-fullerton-general-customer-clarity",
+      "market": "Fullerton, California — general appliance pickup",
+      "hypothesis": "Removing redundant request instructions and search-engine-facing wording may improve readability and intent clarity without changing city eligibility or customer intake.",
+      "pagesChanged": [
+        "/fullerton-appliance-pickup/"
+      ],
+      "protectedOwner": "/fullerton-appliance-pickup/",
+      "ownerQuery": "free appliance pickup fullerton",
+      "baselinePeriod": {
+        "start": "2026-11-07",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via Windsor.ai; finalized Web Search only",
+        "impressions": 11,
+        "clicks": 0,
+        "avgPosition": 6.4545,
+        "priorPeriod": {
+          "start": "2026-10-10",
+          "end": "2026-11-06",
+          "impressions": 16,
+          "clicks": 1,
+          "avgPosition": 8.25
+        },
+        "exactOwnerQuery": "No reported row in 54-phrase query batch; not proof of nonindexing."
+      },
+      "change": "Remove two duplicate sections: search-facing Free Appliance Removal in Fullerton and repeated How Fullerton Appliance Pickup Works. Retain Start Your Fullerton Appliance Pickup Review, qualification, photo and access guidance, city-specific content and every distinct link destination.",
+      "successSignals": [
+        "No regressions in request, photo, contact, local guidance and navigation.",
+        "Compare finalized Web impressions, clicks and owner-query selection after verified deployment."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-09",
+      "preferredReview": "2027-01-12",
+      "status": "proposed",
+      "freezeRule": "Independent review, exact-head CI and owner approval before release; minimum observation 14 days plus finalized data delay after verified deployment."
+    },
+    {
+      "id": "2026-12-06-sgv-ie-laundry-redundant-city-navigation",
+      "market": "San Gabriel Valley–Inland Empire, California — regional laundry pickup",
+      "hypothesis": "Removing one redundant Inland Empire city-link block may improve navigation clarity while preserving every distinct destination and dedicated city ownership; search effect uncertain.",
+      "pagesChanged": [
+        "/san-gabriel-inland-empire-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/san-gabriel-inland-empire-washer-dryer-pickup/",
+      "ownerQuery": "washer and dryer pickup san gabriel valley inland empire",
+      "baselinePeriod": {
+        "start": "2026-12-02",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via SMEPost, finalized available three-day period, page-level; search type not independently exposed",
+        "regionalPage": null,
+        "note": "No performance row returned; exact query baseline unavailable and this does not prove deindexing. Dedicated Rancho Cucamonga laundry recorded one exact-city query impression at position 12 and homepage one at position 9."
+      },
+      "change": "Remove only the 1173-character duplicate Inland Empire Washer & Dryer Pickup Cities section. All ten destinations remain in other sections. Preserve head, forms, scripts, images, canonical, all distinct destinations and sitemaps.",
+      "successSignals": [
+        "Verify no unique link destinations or customer intake lost.",
+        "Compare settled Google Web impressions, clicks and page selection for regional and dedicated city URLs after verified deployment; do not infer causality from sparse observations."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-06",
+      "preferredReview": "2027-01-09",
+      "status": "proposed",
+      "freezeRule": "Observation starts at verified production deployment; extend gate if needed for at least 14 observation days plus 3 days finalization."
+    },
+    {
       "id": "2026-12-04-huntington-beach-laundry-navigation-repetition",
       "market": "Huntington Beach, California — washer and dryer pickup",
       "hypothesis": "Removing a duplicate nearby-route block may reduce repetitive navigation and improve readability; search effect uncertain.",
