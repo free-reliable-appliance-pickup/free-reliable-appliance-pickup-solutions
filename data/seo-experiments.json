@@ -14721,6 +14721,14 @@
         "/central-coast-appliance-pickup/",
         "/san-diego-county-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "verified corridor form source attribution",
+      "reason": "Correct confirmed missing source_page on the existing SGV–Inland Empire customer pickup form, as flagged by corrected Turbo audit run 47791435962. Add one hidden field only; preserve all other HTML bytes, form endpoint and visible controls, routing, protected copy experiment, metadata, canonicals, robots and sitemap. No ranking or delivery claim.",
+      "pages": [
+        "/san-gabriel-inland-empire-appliance-pickup/"
+      ]
     }
   ]
 }
