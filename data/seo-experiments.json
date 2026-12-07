@@ -14697,6 +14697,18 @@
         "/pasadena-appliance-pickup/",
         "/glendora-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "verified missing photo and access intake controls",
+      "reason": "Five existing California pickup forms lack explicit photo-sharing plan controls, and Arcadia refrigerator also lacks structured location and stairs controls. Reuse existing reviewed Montrose photo plan/link and Altadena access controls. Insert only inside existing forms; retain all existing fields, endpoint, page content, canonical, robots, sitemap, and routing. No ranking or delivery claim.",
+      "pages": [
+        "/altadena-washer-dryer-pickup/",
+        "/arcadia-refrigerator-pickup/",
+        "/la-crescenta-washer-dryer-pickup/",
+        "/central-coast-appliance-pickup/",
+        "/san-diego-county-appliance-pickup/"
+      ]
     }
   ]
 }
