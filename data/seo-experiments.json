@@ -23,6 +23,44 @@
   },
   "experiments": [
     {
+      "id": "2026-12-06-fullerton-general-customer-clarity",
+      "market": "Fullerton, California — general appliance pickup",
+      "hypothesis": "Removing redundant request instructions and search-engine-facing wording may improve readability and intent clarity without changing city eligibility or customer intake.",
+      "pagesChanged": [
+        "/fullerton-appliance-pickup/"
+      ],
+      "protectedOwner": "/fullerton-appliance-pickup/",
+      "ownerQuery": "free appliance pickup fullerton",
+      "baselinePeriod": {
+        "start": "2026-11-07",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console via Windsor.ai; finalized Web Search only",
+        "impressions": 11,
+        "clicks": 0,
+        "avgPosition": 6.4545,
+        "priorPeriod": {
+          "start": "2026-10-10",
+          "end": "2026-11-06",
+          "impressions": 16,
+          "clicks": 1,
+          "avgPosition": 8.25
+        },
+        "exactOwnerQuery": "No reported row in 54-phrase query batch; not proof of nonindexing."
+      },
+      "change": "Remove two duplicate sections: search-facing Free Appliance Removal in Fullerton and repeated How Fullerton Appliance Pickup Works. Retain Start Your Fullerton Appliance Pickup Review, qualification, photo and access guidance, city-specific content and every distinct link destination.",
+      "successSignals": [
+        "No regressions in request, photo, contact, local guidance and navigation.",
+        "Compare finalized Web impressions, clicks and owner-query selection after verified deployment."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-09",
+      "preferredReview": "2027-01-12",
+      "status": "proposed",
+      "freezeRule": "Independent review, exact-head CI and owner approval before release; minimum observation 14 days plus finalized data delay after verified deployment."
+    },
+    {
       "id": "2026-12-04-huntington-beach-laundry-navigation-repetition",
       "market": "Huntington Beach, California — washer and dryer pickup",
       "hypothesis": "Removing a duplicate nearby-route block may reduce repetitive navigation and improve readability; search effect uncertain.",
