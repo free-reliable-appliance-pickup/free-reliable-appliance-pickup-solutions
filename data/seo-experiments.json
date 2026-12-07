@@ -14721,6 +14721,22 @@
         "/central-coast-appliance-pickup/",
         "/san-diego-county-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "verified corridor form source attribution",
+      "reason": "Correct confirmed missing source_page on the existing SGV–Inland Empire customer pickup form, as flagged by corrected Turbo audit run 47791435962. Add one hidden field only; preserve all other HTML bytes, form endpoint and visible controls, routing, protected copy experiment, metadata, canonicals, robots and sitemap. No ranking or delivery claim.",
+      "pages": [
+        "/san-gabriel-inland-empire-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "verified City of Industry laundry city intake field",
+      "reason": "Laundry form lacks city field and customer-routing.js fallback cannot infer City of Industry from priority maps, city registry or exact market records. Reuse the editable required City field from the existing same-city general appliance form. Preserve all other HTML bytes, form endpoint, eligibility, phone, page copy outside the form, metadata, canonical, robots, sitemap and routing. No ranking or delivery claim.",
+      "pages": [
+        "/city-of-industry-washer-dryer-pickup/"
+      ]
     }
   ]
 }
