@@ -14601,6 +14601,18 @@
         "/pasadena-appliance-pickup/",
         "/glendora-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "verified missing form source attribution",
+      "reason": "Five existing California general or regional appliance intake forms have no source_page field. Add one hidden slug field per existing form; retain all other bytes and endpoint, routing, form controls, page copy, metadata, canonicals, indexing and sitemap. Exclude protected corridor page and noindex Oak Glen for separate review. No ranking or delivery claim.",
+      "pages": [
+        "/appliance-removal/",
+        "/la-canada-flintridge-washer-dryer-pickup/",
+        "/sf-bay-area-appliance-pickup/",
+        "/south-orange-county-appliance-pickup/",
+        "/south-orange-county-washer-dryer-pickup/"
+      ]
     }
   ]
 }
