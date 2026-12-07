@@ -13635,6 +13635,15 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-06",
+      "type": "California hero image preload MIME correction",
+      "reason": "Correct two verified RIFF/WEBP hero image preload declarations from image/jpeg to image/webp in Montclair and West Covina. This is a technical resource hint repair; preserve existing image bytes, visible copy, titles, forms, routing, canonicals, robots, sitemaps and all experiment records. No ranking impact claimed; West Covina active title experiment remains protected.",
+      "pages": [
+        "/montclair-appliance-pickup/",
+        "/west-covina-appliance-pickup/"
+      ]
+    },
+    {
       "date": "2026-12-04",
       "type": "Parker Colorado existing intake validation",
       "reason": "Live Parker form lacked native five-digit ZIP validation, required access notes and photo availability, and optional paid quote preference. Add those controls and optional photo link with truthful SMS handoff to existing Colorado number. Preserve existing options, endpoint, attribution, content outside form, indexability, sitemap, routing and all experiments. No fake submissions.",
