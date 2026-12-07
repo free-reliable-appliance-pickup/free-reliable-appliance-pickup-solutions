@@ -47,7 +47,7 @@ def ordered_inventory(urls):
 
 def result_row(url, payload):
     index = payload.get("inspectionResult", {}).get("indexStatusResult")
-    if not isinstance(index, dict) or not index.get("verdict"):
+    if not isinstance(index, dict) or index.get("verdict") not in {"PASS", "FAIL", "NEUTRAL", "PARTIAL"}:
         return {"url": url, "status": "missing_index_status",
                 "canonical_relationship": "unknown"}
     google = index.get("googleCanonical", "")
@@ -121,6 +121,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(row(SITE)["canonical_relationship"], "other")
         self.assertEqual(row("")["canonical_relationship"], "unknown")
         self.assertEqual(result_row(url, {})["status"], "missing_index_status")
+        for verdict in ("VERDICT_UNSPECIFIED", "UNRECOGNIZED", None):
+            result = result_row(url, {"inspectionResult": {"indexStatusResult": {"verdict": verdict}}})
+            self.assertEqual(result["status"], "missing_index_status")
 
     def test_priority_order_no_new_urls(self):
         urls = [SITE + "z/", SITE + "fontana-appliance-pickup/", SITE]
