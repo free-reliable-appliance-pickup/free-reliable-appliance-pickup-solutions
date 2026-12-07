@@ -1,0 +1,54 @@
+name: Sitewide Google URL inspection
+on:
+  pull_request:
+    paths:
+      - 'scripts/gsc-sitewide-url-inspection.py'
+      - '.github/workflows/gsc-sitewide-url-inspection.yml'
+  workflow_dispatch:
+    inputs:
+      property:
+        description: 'Verified property authorized for the existing service account'
+        type: choice
+        options:
+          - 'https://freereliableappliancepickup.com/'
+          - 'sc-domain:freereliableappliancepickup.com'
+        default: 'https://freereliableappliancepickup.com/'
+      offset:
+        description: 'Starting offset in priority-first sitemap inventory'
+        type: number
+        default: 0
+      limit:
+        description: 'Batch size (1–100)'
+        type: number
+        default: 40
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/gsc-sitewide-url-inspection.py --self-test
+  inspect:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install 'google-auth[requests]==2.38.0'
+      - name: Obtain Google indexing verdicts
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_PROPERTY: ${{ inputs.property }}
+          GSC_OFFSET: ${{ inputs.offset }}
+          GSC_LIMIT: ${{ inputs.limit }}
+        run: |
+          python3 scripts/gsc-sitewide-url-inspection.py \
+            --property "$GSC_PROPERTY" --offset "$GSC_OFFSET" --limit "$GSC_LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('gsc-url-inspection.csv') != ''
+        with:
+          name: gsc-url-inspection-${{ github.run_id }}
+          path: gsc-url-inspection.csv
+          retention-days: 7
