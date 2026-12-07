@@ -23,6 +23,102 @@
   },
   "experiments": [
     {
+      "id": "2026-12-06-bell-washer-dryer-pickup-redundant-section-cleanup",
+      "market": "Bell, California",
+      "hypothesis": "Removing a duplicate customer guidance section while retaining the more complete guidance may improve readability and reduce repetitive text; ranking improvement is not assumed.",
+      "pagesChanged": [
+        "/bell-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/bell-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup bell ca",
+      "baselinePeriod": {
+        "start": "2026-11-07",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "First-party Search Console via Windsor.ai, Web only; repository sitewide inventory run 47751304353",
+        "impressions": null,
+        "clicks": null,
+        "avgPosition": null,
+        "coverageNote": "No reported page row, not proof of nonindexing.",
+        "sharedLongParagraphPercent": 69
+      },
+      "change": "Remove redundant Testing & Access section; retain fuller qualification and access guidance, explicitly preserve agitation, paired machines and elevator access where needed.",
+      "successSignals": [
+        "Preserve links, forms, metadata, images and qualification rules.",
+        "Compare finalized web impressions and clicks after verified deployment; repeat content inventory."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-09",
+      "preferredReview": "2027-01-12",
+      "status": "proposed",
+      "freezeRule": "Exact-head CI, independent review and explicit owner approval before release; observation window measured from verified deployment."
+    },
+    {
+      "id": "2026-12-06-cudahy-washer-dryer-pickup-redundant-section-cleanup",
+      "market": "Cudahy, California",
+      "hypothesis": "Removing a duplicate customer guidance section while retaining the more complete guidance may improve readability and reduce repetitive text; ranking improvement is not assumed.",
+      "pagesChanged": [
+        "/cudahy-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/cudahy-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup cudahy",
+      "baselinePeriod": {
+        "start": "2026-11-07",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "First-party Search Console via Windsor.ai, Web only; repository sitewide inventory run 47751304353",
+        "impressions": null,
+        "clicks": null,
+        "avgPosition": null,
+        "coverageNote": "No reported page row, not proof of nonindexing.",
+        "sharedLongParagraphPercent": 69
+      },
+      "change": "Remove redundant Testing & Access section; retain fuller qualification and access guidance, explicitly preserve agitation, paired machines and elevator access where needed.",
+      "successSignals": [
+        "Preserve links, forms, metadata, images and qualification rules.",
+        "Compare finalized web impressions and clicks after verified deployment; repeat content inventory."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-09",
+      "preferredReview": "2027-01-12",
+      "status": "proposed",
+      "freezeRule": "Exact-head CI, independent review and explicit owner approval before release; observation window measured from verified deployment."
+    },
+    {
+      "id": "2026-12-06-lawndale-appliance-pickup-redundant-section-cleanup",
+      "market": "Lawndale, California",
+      "hypothesis": "Removing a duplicate customer guidance section while retaining the more complete guidance may improve readability and reduce repetitive text; ranking improvement is not assumed.",
+      "pagesChanged": [
+        "/lawndale-appliance-pickup/"
+      ],
+      "protectedOwner": "/lawndale-appliance-pickup/",
+      "ownerQuery": "free appliance pickup lawndale",
+      "baselinePeriod": {
+        "start": "2026-11-07",
+        "end": "2026-12-04"
+      },
+      "baseline": {
+        "source": "First-party Search Console via Windsor.ai, Web only; repository sitewide inventory run 47751304353",
+        "impressions": 3,
+        "clicks": 0,
+        "avgPosition": 4,
+        "coverageNote": "Reported page-level, not owner-query-specific.",
+        "sharedLongParagraphPercent": 67
+      },
+      "change": "Remove redundant Appliances We Review section; retain fuller eligibility guidance, local information and form.",
+      "successSignals": [
+        "Preserve links, forms, metadata, images and qualification rules.",
+        "Compare finalized web impressions and clicks after verified deployment; repeat content inventory."
+      ],
+      "lastChanged": "2026-12-06",
+      "evaluateNotBefore": "2027-01-09",
+      "preferredReview": "2027-01-12",
+      "status": "proposed",
+      "freezeRule": "Exact-head CI, independent review and explicit owner approval before release; observation window measured from verified deployment."
+    },
+    {
       "id": "2026-12-06-fullerton-general-customer-clarity",
       "market": "Fullerton, California — general appliance pickup",
       "hypothesis": "Removing redundant request instructions and search-engine-facing wording may improve readability and intent clarity without changing city eligibility or customer intake.",
