@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-10",
+  "status": "Owner-confirmed general operator reach; publication gates outstanding",
+  "coverage": {
+    "source": "Owner confirmation in conversation: existing Eugene or Springfield pickup operator can also cover the eight named surrounding communities.",
+    "cities": [
+      "Cottage Grove",
+      "Junction City",
+      "Creswell",
+      "Veneta",
+      "Coburg",
+      "Harrisburg",
+      "Pleasant Hill",
+      "Lowell"
+    ],
+    "limitations": "No specific partner identifier, accepted ZIP list, appointment capacity, or changed qualification rules supplied. Not a blanket pickup guarantee. Do not modify live routing statuses until required assignment is verified."
+  },
+  "demand": {
+    "gsc": {
+      "type": "Web",
+      "date_from": "2026-11-10",
+      "date_to": "2026-12-07",
+      "dimensions": [
+        "query",
+        "page",
+        "device"
+      ],
+      "rows": 0
+    },
+    "ubersuggest": {
+      "country": "US",
+      "language": "en",
+      "queries": [
+        {
+          "keyword": "free appliance pickup cottage grove oregon",
+          "estimated_monthly_volume": 0,
+          "seo_difficulty": 4
+        },
+        {
+          "keyword": "free appliance pickup junction city oregon",
+          "estimated_monthly_volume": 0,
+          "seo_difficulty": 4
+        },
+        {
+          "keyword": "free appliance pickup creswell oregon",
+          "estimated_monthly_volume": 0,
+          "seo_difficulty": 4
+        },
+        {
+          "keyword": "free appliance pickup veneta oregon",
+          "estimated_monthly_volume": 0,
+          "seo_difficulty": 4
+        }
+      ],
+      "interpretation": "Exact phrases have zero reported volume, not proof of no demand. No adequate evidence for eight new indexed specialty/general pages yet."
+    }
+  },
+  "next": "Maintain existing Oregon hub conditional request path, preserve Eugene/Springfield experiments, verify operator assignment and accepted ZIPs, assess actual customer requests and broader local intent before publishing a bounded general-city pilot. All 12 previews remain nondeployable; no new routes, sitemap or production changes."
+}
