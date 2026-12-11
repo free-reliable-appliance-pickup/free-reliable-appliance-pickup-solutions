@@ -104,6 +104,13 @@ extra = [
     "bermuda-dunes-washer-dryer-pickup",
     "pga-west-washer-dryer-pickup",
     "thousand-palms-washer-dryer-pickup",
+    # Existing indexable Eugene/Springfield specialty pages with visible real appliance photos.
+    "eugene-washer-dryer-pickup",
+    "eugene-refrigerator-pickup",
+    "eugene-stove-pickup",
+    "springfield-washer-dryer-pickup",
+    "springfield-refrigerator-pickup",
+    "springfield-stove-pickup",
 ]
 
 slugs = []
