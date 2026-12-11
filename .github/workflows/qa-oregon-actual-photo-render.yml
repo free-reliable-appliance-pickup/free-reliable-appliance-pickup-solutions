@@ -1,0 +1,103 @@
+name: QA only - Oregon actual photo rendering
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-oregon-actual-photo-render.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ref: 478907c5ed3a4dd4c6dce836b099c1beebabc8cc
+            cities: springfield
+          - ref: cc2b5b898d4a7f0b31064346f672f2ca87f6a320
+            cities: cottage-grove junction-city creswell veneta coburg harrisburg
+          - ref: 3c5f1aeb1a1fd4cfb1ddf53cdbbd302ab80f7cef
+            cities: pleasant-hill lowell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*-washer-dryer-pickup/index.html
+            /assets/laundry/original-user-heroes/IMG-20240423-WA0008.jpg
+            /assets/laundry/original-user-heroes/IMG-20240928-WA0019.jpg
+            /assets/laundry/original-user-heroes/IMG-20240504-WA0030.jpg
+            /assets/laundry/original-user-heroes/IMG-20240517-WA0024.jpg
+            /assets/laundry/original-user-heroes/IMG-20241125-WA0026.jpg
+            /assets/laundry/original-user-heroes/IMG-20241130-WA0008.jpg
+            /assets/laundry/original-user-heroes/IMG-20240510-WA0002.jpg
+            /assets/laundry/original-user-heroes/IMG-20241130-WA0003.jpg
+            /assets/brand/free-reliable-appliance-pickup-logo-236.webp
+            /assets/customer-routing.js
+      - name: Install isolated browser tools
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render actual pages without external requests or submissions
+        env:
+          CITIES: ${{ matrix.cities }}
+          PINNED_REF: ${{ matrix.ref }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/oregon-screens"
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/oregon-server.log" 2>&1 &
+          cat > "$RUNNER_TEMP/oregon-render.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            let failed=0;
+            try {
+              for(const city of process.env.CITIES.split(' ')){
+                for(const width of [320,360,390,430,700,768,1024,1440]){
+                  const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
+                  await page.route('**/*',r=> {
+                    const req=r.request();
+                    return ['GET','HEAD'].includes(req.method()) && new URL(req.url()).origin==='http://127.0.0.1:8765' ? r.continue() : r.abort();
+                  });
+                  try{
+                    const resp=await page.goto('http://127.0.0.1:8765/'+city+'-washer-dryer-pickup/',{waitUntil:'load'});
+                    assert.equal(resp.status(),200);
+                    const info=await page.evaluate(async()=>{
+                      const im=document.querySelector('.hero .photo'), h=document.querySelector('.hero h1'), hero=document.querySelector('.hero');
+                      await im.decode();
+                      const a=im.getBoundingClientRect(),b=h.getBoundingClientRect(),s=getComputedStyle(im);
+                      return {natural:[im.naturalWidth,im.naturalHeight],box:[a.x,a.y,a.width,a.height],headline:[b.x,b.y],scroll:document.documentElement.scrollWidth,inner:innerWidth,fit:s.objectFit,position:s.objectPosition,formDisabled:!!document.querySelector('form fieldset[disabled]'),robots:document.querySelector('meta[name=robots]').content};
+                    });
+                    console.log(JSON.stringify({city,width,ref:process.env.PINNED_REF,...info}));
+                    assert.ok(info.natural[0]>0 && info.natural[1]>0);
+                    assert.ok(info.scroll<=width+1,'horizontal overflow');
+                    if(width<=700)assert.ok(info.box[1]+info.box[3]<=info.headline[1]+1,'photo must precede heading');
+                    else assert.ok(info.box[0]>info.headline[0],'desktop photo to right');
+                    if(city==='springfield'){
+                      assert.ok(Math.abs(info.box[2]/info.box[3]-1.25)<0.02,'5:4 photo frame');
+                      assert.equal(info.fit,'cover');
+                    }else{
+                      assert.ok(info.formDisabled && info.robots.includes('noindex'),'preview safety');
+                      assert.equal(info.fit,'contain');
+                    }
+                    if([390,1024].includes(width))await page.locator('.hero').screenshot({path:process.env.RUNNER_TEMP+'/oregon-screens/'+city+'-'+width+'.png',timeout:10000});
+                  }catch(e){failed++;console.error(city,width,e.message);}
+                  finally{await page.close();}
+                }
+              }
+            } finally {await browser.close();}
+            if(failed)throw Error(failed+' failed cases');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/oregon-render.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oregon-hero-screens-${{ matrix.cities }}
+          path: ${{ runner.temp }}/oregon-screens
+          retention-days: 3
