@@ -23,6 +23,45 @@
   },
   "experiments": [
     {
+      "id": "2026-12-10-fontana-general-redundant-review-block",
+      "market": "Fontana, CA — general appliance pickup",
+      "hypothesis": "Removing one generic 112-word request-review block whose substance and CTA destinations are already present may make the local customer information more concise without changing title or URL ownership.",
+      "pagesChanged": [
+        "/fontana-appliance-pickup/"
+      ],
+      "protectedOwner": "/fontana-appliance-pickup/",
+      "ownerQuery": "free appliance pickup fontana",
+      "baselinePeriod": {
+        "start": "2026-11-10",
+        "end": "2026-12-07"
+      },
+      "baseline": {
+        "source": "Google Search Console Web via Windsor.ai",
+        "page": {
+          "clicks": 1,
+          "impressions": 7,
+          "averagePosition": 3.4286
+        },
+        "exactQuery": {
+          "cityReportedRows": 0,
+          "homepageImpressions": 1,
+          "directoryImpressions": 2,
+          "inlandEmpireImpressions": 1
+        },
+        "limitations": "Sparse privacy-limited query data; no causal claim."
+      },
+      "change": "Remove only existing section class request-intro, repeated nearly verbatim on Ontario. All three CTA destinations remain elsewhere, along with cooling, machine tests, access, eligibility and local details. Preserve all remaining HTML, title, schema, form, photos, canonical, robots, sitemap and protected directory/homepage/Ontario/Eugene experiments.",
+      "successSignals": [
+        "Compare finalized city owner Web impressions, clicks, and exact query-page exposure across matched windows.",
+        "Retain form, unique links and useful city content; do not count image results."
+      ],
+      "lastChanged": "2026-12-10",
+      "evaluateNotBefore": "2027-01-04",
+      "preferredReview": "2027-01-10",
+      "status": "running",
+      "freezeRule": "Begin observation only after verified live deployment; extend if needed for 14 observation days plus 3 finalization days. No speculative edits until evaluation."
+    },
+    {
       "id": "2026-12-10-eugene-pickup-removal-title",
       "market": "Eugene, Oregon",
       "hypothesis": "Adding the evidenced removal intent to the existing pickup title may improve organic text visibility and CTR for free appliance removal Eugene without competing with the laundry or Springfield owner.",
@@ -2380,8 +2419,33 @@
       ],
       "evaluateNotBefore": "2026-12-05",
       "preferredReview": "2026-12-08",
-      "status": "running",
-      "freezeRule": "Title-only, single-city experiment. No further speculative organic title, H1, description, body, schema or internal-link changes to the Fontana general city page before evaluation, except verified technical/contact/indexability/safety corrections; keep the existing photos and image search visibility intact."
+      "status": "completed",
+      "freezeRule": "Title-only, single-city experiment. No further speculative organic title, H1, description, body, schema or internal-link changes to the Fontana general city page before evaluation, except verified technical/contact/indexability/safety corrections; keep the existing photos and image search visibility intact.",
+      "review": {
+        "reviewedOn": "2026-12-10",
+        "verdict": "inconclusive",
+        "decision": "Retain title; no disclosed exact owner-query impressions in either matched date window. Close title review and isolate one separately measured redundant-content reduction.",
+        "source": "Google Search Console Web via Windsor.ai, equal 17-day windows around recorded change date",
+        "comparison": {
+          "before": {
+            "start": "2026-11-04",
+            "end": "2026-11-20",
+            "impressions": 3,
+            "clicks": 0,
+            "averagePosition": 5,
+            "exactQueryOwnerRows": 0
+          },
+          "after": {
+            "start": "2026-11-21",
+            "end": "2026-12-07",
+            "impressions": 4,
+            "clicks": 1,
+            "averagePosition": 2.25,
+            "exactQueryOwnerRows": 0
+          }
+        },
+        "limitations": "Sparse privacy-limited data; exact deployment time not verified; concurrent site changes, no isolated causal inference."
+      }
     },
     {
       "id": "2026-11-12-rancho-laundry-exact-city-title",
