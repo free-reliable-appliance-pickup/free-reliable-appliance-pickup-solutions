@@ -1374,6 +1374,19 @@
       "phone": null,
       "pricing_status": "collect_data",
       "monthly_price_cents": null
+    },
+    {
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "status": "request-only",
+      "territory_status": "available",
+      "partner_id": null,
+      "backup_partner_id": null,
+      "lead_priority": 2,
+      "phone": "503-868-4455",
+      "pricing_status": "collect_data",
+      "monthly_price_cents": null
     }
   ]
 }
