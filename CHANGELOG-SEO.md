@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-10 — Eugene laundry and refrigerator stair intake correction (staged)
+
+- Two existing Eugene specialty forms silently preselect No Stairs. Add an empty required selection, matching Springfield, so customers explicitly report access. No title, text outside forms, image, endpoint, routing, sitemap, or indexability change. Exact source replacement verified; independent review, CI, maintainer approval and actual form receipt remain pending. Rollback: revert scoped changes.
+
 ## 2026-12-10 — Eugene and Springfield laundry hero photo placement (staged owner-directed layout update)
 
 - Owner prefers Portland's opening hero photograph. Public mobile HTML returned 200 for all five indexable Oregon laundry pages; Eugene and Springfield existing gallery pictures appear below the opening hero (Eugene after the request form). Move exactly one existing photograph on each of /eugene-washer-dryer-pickup/ and /springfield-washer-dryer-pickup/ into the opening hero; mobile order full-width uncropped gallery photo, location context, headline, description, buttons, matching the owner's Portland mobile screenshot. Desktop retains text-left/photo-right. No changed photo source or alt, H1, metadata, form, URL, sitemap, routing, or service promises. Keep Portland and Salem already-hero images unchanged. Defer Grants Pass laundry layout during active regional-title experiment. Preserve Eugene general-title experiment and document the potential laundry control layout confound.
