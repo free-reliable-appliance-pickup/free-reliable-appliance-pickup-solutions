@@ -14768,6 +14768,17 @@
         "/central-coast-appliance-pickup/",
         "/san-diego-county-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "type": "verified Springfield structured stair intake correction",
+      "reason": "General, laundry and refrigerator native required stair selects default silently to No Stairs; stove form has free-text stairs notes but no structured stair field. Add blank required choices to the first three and the same structured field to stove; preserve existing free-text notes, endpoints, page metadata, canonical, indexability, images, links, all other fields and Eugene title observation. No fake submissions or ranking claim.",
+      "pages": [
+        "/springfield-appliance-pickup/",
+        "/springfield-washer-dryer-pickup/",
+        "/springfield-refrigerator-pickup/",
+        "/springfield-stove-pickup/"
+      ]
     }
   ]
 }
