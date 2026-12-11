@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-10",
   "policy": {
     "principle": "Every material SEO change must have a measurable hypothesis, a pre-change baseline, an owner query/page, a protected observation window, and a keep/revise/revert decision based on finalized Search Console evidence.",
     "avoid": [
@@ -22,6 +22,53 @@
     "activeExperimentRule": "Do not make speculative content rewrites to pages in a running experiment before its evaluateNotBefore date. Technical, factual, contact, indexability or safety corrections are allowed and must be logged."
   },
   "experiments": [
+    {
+      "id": "2026-12-10-eugene-pickup-removal-title",
+      "market": "Eugene, Oregon",
+      "hypothesis": "Adding the evidenced removal intent to the existing pickup title may improve organic text visibility and CTR for free appliance removal Eugene without competing with the laundry or Springfield owner.",
+      "pagesChanged": [
+        "/eugene-appliance-pickup/"
+      ],
+      "protectedOwner": "/eugene-appliance-pickup/",
+      "ownerQuery": "free appliance removal eugene",
+      "baselinePeriod": {
+        "start": "2026-11-10",
+        "end": "2026-12-07"
+      },
+      "baseline": {
+        "source": "First-party Google Search Console Web via Windsor.ai; finalized period",
+        "page": {
+          "clicks": 0,
+          "impressions": 45,
+          "averagePosition": 7.5111
+        },
+        "ownerQuery": {
+          "clicks": 0,
+          "impressions": 6,
+          "averagePosition": 10.3333
+        },
+        "laundryControl": {
+          "clicks": 0,
+          "impressions": 6,
+          "averagePosition": 4.3333
+        },
+        "springfieldControl": {
+          "clicks": 0,
+          "impressions": 7,
+          "averagePosition": 8.8571
+        }
+      },
+      "change": "Synchronize HTML title, Open Graph title and WebPage name to Free Appliance Pickup & Removal Eugene, OR | Request Pickup. Preserve body, H1, meta description, links, canonical, robots, images, form, phone, sitemap and all other pages.",
+      "successSignals": [
+        "Compare finalized Web impressions, clicks, CTR and average position for owner URL and disclosed city queries over matched periods.",
+        "Maintain pickup intent and preserve laundry and Springfield control page visibility. Do not count image impressions as web results."
+      ],
+      "lastChanged": "2026-12-10",
+      "evaluateNotBefore": "2026-12-31",
+      "preferredReview": "2027-01-10",
+      "status": "running",
+      "freezeRule": "Observation starts after verified live deployment; extend if needed for at least 14 observation days plus 3 finalization days. No speculative changes before evaluation; technical or factual fixes must be logged."
+    },
     {
       "id": "2026-12-06-bell-washer-dryer-pickup-redundant-section-cleanup",
       "market": "Bell, California",
