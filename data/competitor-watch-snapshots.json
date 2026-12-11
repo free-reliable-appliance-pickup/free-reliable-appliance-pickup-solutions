@@ -174,9 +174,9 @@
     "tma-arcadia": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/arcadia",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/arcadia",
-      "fingerprint": "2cd3e390e8d2d892dfe0ca6cfcd50ea773e4b0f524f4c784f70e21cdeebe5222",
+      "fingerprint": "0d87e29c66b9c46aa0e4188e4c6c1769664d61556e079fa3f9c5573523543575",
       "h1": "Free Appliance Pickup in Arcadia , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 40,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -205,6 +205,14 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/covina",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/pasadena",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -239,20 +247,20 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Arcadia, CA",
-      "word_count": 949
+      "word_count": 1304
     },
     "tma-azusa": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/azusa",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/azusa",
-      "fingerprint": "54a381cd1db051636b96df61dd93309397951964ac9afdd58c32c839aef45575",
+      "fingerprint": "b3fd97b86c8301727949b2573772617ddff59e78fa4f20c0a66bd5e6e2f81bfd",
       "h1": "Request Free Appliance Pickup in Azusa , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -281,6 +289,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -321,14 +335,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Azusa, CA",
-      "word_count": 863
+      "word_count": 918
     },
     "tma-chino": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/chino",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/chino",
-      "fingerprint": "443d90309e4f498bd98a0ad28e169af1592e21cb4addc4b337f8409113ca5db4",
+      "fingerprint": "f59d0eebfb225356a412126aef4b8b70457f32befba49fea0c188d7124dd40d1",
       "h1": "Free Appliance Pickup in Chino , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -357,7 +371,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rancho-cucamonga",
+        "/locations/southern-california/rialto",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -392,20 +412,20 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Chino, CA",
-      "word_count": 970
+      "word_count": 1277
     },
     "tma-chino-hills": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/chino-hills",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/chino-hills",
-      "fingerprint": "2dbcf16f3982787311330f9c7e0a8b9bffabf52e7335e28aebcb5e603e28f09b",
+      "fingerprint": "50c0801f1e39f311e336702fa819876872d214576f061ce08595d522dc424c96",
       "h1": "Free Appliance Removal in Chino Hills , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 40,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -434,7 +454,14 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/anaheim",
+        "/locations/southern-california/chino",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rancho-cucamonga",
+        "/locations/southern-california/rialto",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -469,20 +496,20 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
-        "photo_first": false,
+        "photo_first": true,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Chino Hills, CA",
-      "word_count": 1000
+      "word_count": 1337
     },
     "tma-claremont": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/claremont",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/claremont",
-      "fingerprint": "205e7fcbec70dceb5584b5a78a73e146d8f5d265cc2701ad86881b8b8aac1425",
+      "fingerprint": "466dfe3adfc287547b69cff73ca0a6e8f98b7b3b0e8728e8a5f34821c3eadee9",
       "h1": "Free Appliance Pickup in Claremont , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -511,6 +538,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -545,20 +578,20 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Claremont, CA",
-      "word_count": 874
+      "word_count": 1266
     },
     "tma-clovis": {
       "canonical": "https://www.takemyappliance.com/locations/northern-california/clovis",
       "final_url": "https://www.takemyappliance.com/locations/northern-california/clovis",
-      "fingerprint": "b1b0e0a4e031b87d7eae1444ddea82c35486a8cd97882b3df546be6ba4abdfe8",
+      "fingerprint": "298f25d2b25e233bdf420a291baad7d0648daa9a5a259e73396c6b8938abbdc3",
       "h1": "Free Appliance Pickup in Clovis , Northern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -587,7 +620,12 @@
         "/locations",
         "/locations/northern-california",
         "/locations/northern-california/county/fresno-county",
+        "/locations/northern-california/fowler",
         "/locations/northern-california/fresno",
+        "/locations/northern-california/kingsburg",
+        "/locations/northern-california/parlier",
+        "/locations/northern-california/reedley",
+        "/locations/northern-california/selma",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -628,14 +666,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Clovis, CA",
-      "word_count": 1175
+      "word_count": 1459
     },
     "tma-covina": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/covina",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/covina",
-      "fingerprint": "5bcd0b5b093b5a60959568b8616a260cd63e09416612199533f2d24b63287a4f",
+      "fingerprint": "ad51defa8ac779c29623ff9e9ee1cf307655b06bbbb40a787cc23e57971f06fb",
       "h1": "Free Appliance Removal in Covina , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -665,6 +703,12 @@
         "/locations/southern-california",
         "/locations/southern-california/anaheim",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -699,20 +743,20 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Covina, CA",
-      "word_count": 990
+      "word_count": 1332
     },
     "tma-denver": {
       "canonical": "https://www.takemyappliance.com/locations/colorado/denver",
       "final_url": "https://www.takemyappliance.com/locations/colorado/denver",
-      "fingerprint": "d4507f56845046a650691d8e7509806af05b9984f1a4919300db1990ec9f8d91",
+      "fingerprint": "041b2220227c65c88c18e9954ad7e1743eeb0f7f5de7c964eba6ff3dae0217e3",
       "h1": "Free Appliance Removal in Denver , Colorado ( CO )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 34,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -740,7 +784,9 @@
         "/commercial/reverse-logistics-appliance-pickup",
         "/locations",
         "/locations/colorado",
+        "/locations/colorado/aurora",
         "/locations/colorado/county/denver-county",
+        "/locations/colorado/lakewood",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -781,14 +827,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Denver, CO",
-      "word_count": 1358
+      "word_count": 1748
     },
     "tma-diamond-bar": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/diamond-bar",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/diamond-bar",
-      "fingerprint": "07df7d889a782dc0d620569145715a1cb3bdc7d9f5dd04e71187797138e8d2ee",
+      "fingerprint": "b2aeeba4d35ac2783879cb77d0e7bc07e66880a1cd5a5b967f1428ffb64e59ff",
       "h1": "Free Appliance Removal in Diamond Bar , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -817,7 +863,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
         "/locations/southern-california/santa-ana",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -858,14 +910,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Diamond Bar, CA",
-      "word_count": 925
+      "word_count": 968
     },
     "tma-duarte": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/duarte",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/duarte",
-      "fingerprint": "e88f9bbd60b543e62474d79517407306d1dc5913a5ef6cfbdc659dfe177dde96",
+      "fingerprint": "70187db0f25604baf1ca9fd4ff154be66ddd357e403cda1ed65b8ba436eab1a8",
       "h1": "Get Free Appliance Pickup in Duarte , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -894,6 +946,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -934,14 +992,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Duarte, CA",
-      "word_count": 880
+      "word_count": 935
     },
     "tma-el-monte": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/el-monte",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/el-monte",
-      "fingerprint": "286bfc1f96f8ae2f9e76fe81fea280ff1368d98689af894001ec2b4daf92ca15",
+      "fingerprint": "0ac601be53f229193df9eddf3fe02039f764022617f8115985653bb0ed25ef00",
       "h1": "Request Free Appliance Pickup in El Monte , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -970,6 +1028,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/covina",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1010,14 +1075,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in El Monte, CA",
-      "word_count": 1316
+      "word_count": 1597
     },
     "tma-fontana": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/fontana",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/fontana",
-      "fingerprint": "1a574cd997ce2fccec20680a093eed0c0e2b84c3b5ace4e86fa6c9c24ccbf6e5",
+      "fingerprint": "8af6e681ee34f784f10aeafe45bc63685094e4e217c78773df28f33497b53ea5",
       "h1": "Request Free Appliance Pickup in Fontana , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1046,7 +1111,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/hesperia",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rancho-cucamonga",
+        "/locations/southern-california/rialto",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1083,18 +1154,18 @@
         "faq": true,
         "local_fallback": true,
         "local_specificity": true,
-        "photo_first": false,
+        "photo_first": true,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Fontana, CA",
-      "word_count": 1419
+      "word_count": 1698
     },
     "tma-fresno": {
       "canonical": "https://www.takemyappliance.com/locations/northern-california/fresno",
       "final_url": "https://www.takemyappliance.com/locations/northern-california/fresno",
-      "fingerprint": "3d9d640bfb28dd2a74cc08b3ce03406b38e8fa271aff26936545f7c0e530a6ee",
+      "fingerprint": "ef948384e1ade5b0d0ca39249d601b4c5d7fcb4b30c3a6bdac8f672120191d42",
       "h1": "Free Appliance Pickup in Fresno , Northern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1122,7 +1193,13 @@
         "/commercial/reverse-logistics-appliance-pickup",
         "/locations",
         "/locations/northern-california",
+        "/locations/northern-california/clovis",
         "/locations/northern-california/county/fresno-county",
+        "/locations/northern-california/fowler",
+        "/locations/northern-california/kingsburg",
+        "/locations/northern-california/parlier",
+        "/locations/northern-california/reedley",
+        "/locations/northern-california/selma",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1163,14 +1240,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Fresno, CA",
-      "word_count": 1398
+      "word_count": 1832
     },
     "tma-la-puente": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/la-puente",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/la-puente",
-      "fingerprint": "fa0cfeaba3f575f8577d98382871690b59270d827ad05e750037025bb4e59a9e",
+      "fingerprint": "7627d56f99bb878c3e33b07553aaf6ccad80ccb64d7cba34cec27230f2599a96",
       "h1": "Get Free Appliance Pickup in La Puente , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1199,6 +1276,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1239,14 +1322,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in La Puente, CA",
-      "word_count": 906
+      "word_count": 963
     },
     "tma-la-verne": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/la-verne",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/la-verne",
-      "fingerprint": "33699f7f4f49fe3c6770836456ebb1ebe16188863aa2cddca04f54e6cbf279e3",
+      "fingerprint": "f6af3cea78f3abc11c7d09615a9584e48fd371acb6d05066bfb4ea665eb075ad",
       "h1": "Get Free Appliance Pickup in La Verne , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1275,6 +1358,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1315,14 +1404,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in La Verne, CA",
-      "word_count": 891
+      "word_count": 948
     },
     "tma-montclair": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/montclair",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/montclair",
-      "fingerprint": "af5fbf2f436d3151e113e253a9323156d32ee2645148f4898c6dac3b2151c960",
+      "fingerprint": "3277969cd7882b6386836f624b5ff81d29b408d8ffcc75b9348ae3f2941a814b",
       "h1": "Free Pickup for Old Appliances in Montclair , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1351,7 +1440,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rancho-cucamonga",
+        "/locations/southern-california/rialto",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1392,14 +1487,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Montclair, CA",
-      "word_count": 895
+      "word_count": 936
     },
     "tma-montebello": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/montebello",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/montebello",
-      "fingerprint": "abc46c981fa15952caa5884a2d4a5c66c3f0ec41ac0eef3baba46edb9074e358",
+      "fingerprint": "2e3a0640ecacae81c6435804408ffbbafa8471f9475b72401ae106d3716ccadc",
       "h1": "Request Free Appliance Pickup in Montebello , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1428,7 +1523,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
         "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1469,14 +1569,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Montebello, CA",
-      "word_count": 892
+      "word_count": 927
     },
     "tma-ontario": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/ontario",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/ontario",
-      "fingerprint": "6d92849057e50e7b4ba9a4f8b092088a30b5fef95b9eea61df73595e7d33c44d",
+      "fingerprint": "a322d057f122163a95e2099862a11d9a34a0b20e9660e157886e07ab6c2c7730",
       "h1": "Request Free Appliance Pickup in Ontario , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1505,7 +1605,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/hesperia",
+        "/locations/southern-california/rancho-cucamonga",
+        "/locations/southern-california/rialto",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1542,18 +1648,18 @@
         "faq": true,
         "local_fallback": true,
         "local_specificity": true,
-        "photo_first": false,
+        "photo_first": true,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Ontario, CA",
-      "word_count": 1148
+      "word_count": 1407
     },
     "tma-pasadena": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/pasadena",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/pasadena",
-      "fingerprint": "7160b44add6d9f3f5af9df926b635a03dcb3028b4b0d2055414426a449343a06",
+      "fingerprint": "4a6dfa12c755ff24c53a000aaf1b7952f634cb36565f9ed67d142ef59e31f6bc",
       "h1": "Free Appliance Removal in Pasadena , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1582,7 +1688,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
         "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1623,14 +1734,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Pasadena, CA",
-      "word_count": 1548
+      "word_count": 1797
     },
     "tma-phoenix": {
       "canonical": "https://www.takemyappliance.com/locations/arizona/phoenix",
       "final_url": "https://www.takemyappliance.com/locations/arizona/phoenix",
-      "fingerprint": "7afbfe9fa51419f4cb19a6a224093167099688c368f993683ac7bb92e87a8df5",
+      "fingerprint": "255e62917050ddaf1f2c5473945baf28a7c03787c9dbe8353d385d6e696511a4",
       "h1": "Request Free Appliance Pickup in Phoenix , Arizona ( AZ )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1658,8 +1769,13 @@
         "/commercial/reverse-logistics-appliance-pickup",
         "/locations",
         "/locations/arizona",
+        "/locations/arizona/chandler",
         "/locations/arizona/county/maricopa-county",
+        "/locations/arizona/gilbert",
         "/locations/arizona/glendale",
+        "/locations/arizona/mesa",
+        "/locations/arizona/peoria",
+        "/locations/arizona/scottsdale",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1700,14 +1816,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Phoenix, AZ",
-      "word_count": 1228
+      "word_count": 1686
     },
     "tma-pomona": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/pomona",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/pomona",
-      "fingerprint": "4cda996ac066e13f7a0e139320f1c064533d0c9790720caac9cf549cbf807857",
+      "fingerprint": "7610028564a95de51197e48f4afae5c27d9df797b6b58829763e9313f2c14d91",
       "h1": "Get Free Appliance Pickup in Pomona , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1719,6 +1835,7 @@
         "/appliances/refrigerator",
         "/appliances/washer",
         "/appliances/water-heater",
+        "/blog/appliance-removal-cost-guide",
         "/commercial",
         "/commercial/appliance-installer-pickup",
         "/commercial/commercial-refrigerator-pickup",
@@ -1736,6 +1853,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1776,14 +1899,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Pomona, CA",
-      "word_count": 1443
+      "word_count": 1827
     },
     "tma-portland": {
       "canonical": "https://www.takemyappliance.com/locations/oregon/portland",
       "final_url": "https://www.takemyappliance.com/locations/oregon/portland",
-      "fingerprint": "547d84a11097efef19916a5be4f4237e15c94b46e73e2ef0e22492e109e192af",
+      "fingerprint": "aac0568687af74cab8daff62f424788cbdf232b4bfc48c87abcec573345b5982",
       "h1": "Appliance Recycling in Portland , Oregon ( OR )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 33,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1812,6 +1935,7 @@
         "/locations",
         "/locations/oregon",
         "/locations/oregon/county/multnomah-county",
+        "/locations/oregon/gresham",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1848,18 +1972,18 @@
         "faq": true,
         "local_fallback": true,
         "local_specificity": true,
-        "photo_first": false,
+        "photo_first": true,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Portland, OR",
-      "word_count": 1501
+      "word_count": 1854
     },
     "tma-rancho-cucamonga": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/rancho-cucamonga",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/rancho-cucamonga",
-      "fingerprint": "562bd2b98b79c7b78cd41586561fb2444e8c9ce64c2f4aa3f60067b586f90d2f",
+      "fingerprint": "77eb32b84010894a93a6ec6c31ef43a41a42307d4e2c4b017a1a65766919ffc4",
       "h1": "Free Appliance Pickup in Rancho Cucamonga , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1888,7 +2012,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/hesperia",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rialto",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -1929,14 +2059,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Rancho Cucamonga, CA",
-      "word_count": 1461
+      "word_count": 1708
     },
     "tma-rialto": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/rialto",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/rialto",
-      "fingerprint": "ee8448e46380be373f5e32d6ee33e2cc847337c4d8d106d22e60baf6a2e147df",
+      "fingerprint": "2b87c29ac8f1927a0afb8de088f55bb29e3b90257406a417563bfab484e217e2",
       "h1": "Free Appliance Removal in Rialto , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -1965,7 +2095,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/hesperia",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rancho-cucamonga",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -2006,14 +2142,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Rialto, CA",
-      "word_count": 1347
+      "word_count": 1589
     },
     "tma-san-bernardino": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-bernardino",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/san-bernardino",
-      "fingerprint": "3fd5a50d5ce0b10b726a2e382ccdf00212d3cbb73436d2b4d6df8952aa1a0ca5",
+      "fingerprint": "720c5296ff2ceb402d6e48512c9d35aa471342e57cc364e1daf0a978eab98c57",
       "h1": "Free Pickup for Old Appliances in San Bernardino , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 40,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -2042,7 +2178,14 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/hesperia",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rancho-cucamonga",
+        "/locations/southern-california/redlands",
+        "/locations/southern-california/rialto",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -2083,14 +2226,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in San Bernardino, CA",
-      "word_count": 1278
+      "word_count": 1574
     },
     "tma-san-dimas": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-dimas",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/san-dimas",
-      "fingerprint": "216074181a2c9e97a8793e0b2f2cb525b7904fb8a5e4af414d70ad1d9cb83611",
+      "fingerprint": "5ef7b195677f2c145ebe3eb7f98400ee3d897b756b1db88cf5bbb5fa0cfc82bf",
       "h1": "Free Appliance Removal in San Dimas , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -2119,6 +2262,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -2159,14 +2308,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in San Dimas, CA",
-      "word_count": 898
+      "word_count": 955
     },
     "tma-san-marino": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-marino",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/san-marino",
-      "fingerprint": "5e796b725b433c1afb1ca5bc75bfa5a2dec6872439efb94f3fd6f2b95bf21972",
+      "fingerprint": "66c2bccb2798f36aaf29ac7d9e8c45b4837eb3c79e2c0c86ffa475cf5d5bbff5",
       "h1": "Free Appliance Removal in San Marino , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -2195,7 +2344,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
         "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -2236,14 +2390,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in San Marino, CA",
-      "word_count": 906
+      "word_count": 942
     },
     "tma-socal-hub": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california",
       "final_url": "https://www.takemyappliance.com/locations/southern-california",
-      "fingerprint": "39a6ae2263d33013f0a5b89b65d0f6d12113c0d9b6d625cdf8f9a1dabb0dc8a2",
+      "fingerprint": "1c50f45c1d49eb3d7da6caeaf1568ed87288637df928aae05de8108845cac343",
       "h1": "Free Appliance Pickup in Southern California",
-      "important_internal_link_count": 119,
+      "important_internal_link_count": 120,
       "important_internal_links": [
         "/appliance-removal",
         "/commercial",
@@ -2363,7 +2517,8 @@
         "/locations/southern-california/yorba-linda",
         "/locations/southern-california/yucca-valley",
         "/partners/junk-removal",
-        "/partners/recycling"
+        "/partners/recycling",
+        "/refrigerator-disposal"
       ],
       "meta_description": "Find free appliance pickup, disposal, and recycling throughout Southern California. We connect you with local partners for eco-friendly appliance removal.",
       "robots": "index, follow",
@@ -2394,20 +2549,20 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
-        "photo_first": true,
+        "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Recycling in Southern California",
-      "word_count": 991
+      "word_count": 1390
     },
     "tma-upland": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/upland",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/upland",
-      "fingerprint": "e77e235b53da2a1cd57aa6d58a9f4e7e7253db5c9a02c13fc7ab5b929b29201e",
+      "fingerprint": "5d24dbda24ce71175cacc5f2bcffa2ea5ff194b4c1b04ac848d002c052842abc",
       "h1": "Free Appliance Removal in Upland , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 39,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -2436,7 +2591,13 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/san-bernardino-county",
+        "/locations/southern-california/fontana",
+        "/locations/southern-california/ontario",
+        "/locations/southern-california/rancho-cucamonga",
+        "/locations/southern-california/rialto",
         "/locations/southern-california/riverside",
+        "/locations/southern-california/san-bernardino",
+        "/locations/southern-california/victorville",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -2471,20 +2632,20 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Upland, CA",
-      "word_count": 885
+      "word_count": 1215
     },
     "tma-west-covina": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/west-covina",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/west-covina",
-      "fingerprint": "861995639108c34c9f6218d204d7a7fcc6fe26022f786fe7c50bba5c235acc3e",
+      "fingerprint": "fdb4a4d778603b026242ff908ffbc8e19ad58605831c42dcd53ebb763af36192",
       "h1": "Free Appliance Pickup in West Covina , Southern California ( CA )",
-      "important_internal_link_count": 32,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -2513,6 +2674,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
+        "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -2553,14 +2720,14 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in West Covina, CA",
-      "word_count": 1374
+      "word_count": 1431
     },
     "tma-whittier": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/whittier",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/whittier",
-      "fingerprint": "10e63b7b35f93ac852a38e53ec170159f40a1b6768bfb00edf80a63df796b70e",
+      "fingerprint": "3fa35ed2a85f751154db887762d21897d11fe0cd7c04dd6160fc3fc4cde1bccb",
       "h1": "Free Appliance Removal in Whittier , Southern California ( CA )",
-      "important_internal_link_count": 33,
+      "important_internal_link_count": 38,
       "important_internal_links": [
         "/appliance-recycling",
         "/appliance-removal",
@@ -2589,7 +2756,12 @@
         "/locations",
         "/locations/southern-california",
         "/locations/southern-california/county/los-angeles-county",
+        "/locations/southern-california/glendale",
+        "/locations/southern-california/lancaster",
         "/locations/southern-california/long-beach",
+        "/locations/southern-california/los-angeles",
+        "/locations/southern-california/palmdale",
+        "/locations/southern-california/santa-clarita",
         "/partners/junk-removal",
         "/partners/recycling",
         "/refrigerator-disposal",
@@ -2624,13 +2796,13 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Whittier, CA",
-      "word_count": 988
+      "word_count": 1352
     }
   },
   "version": 1
