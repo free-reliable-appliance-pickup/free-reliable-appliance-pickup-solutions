@@ -14856,6 +14856,14 @@
         "/springfield-refrigerator-pickup/",
         "/springfield-stove-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Oregon regional request navigation correction",
+      "reason": "Live state hub regional card linked Eugene but omitted existing Springfield hub and both existing laundry pages. Add direct links and clarify actual-city request review for six surrounding communities; dedicated tested city paths returned 404 and are absent from web/image sitemaps. No new URLs, eligibility promises, titles, forms, images, metadata or sitemap edits. Preserve existing Eugene title experiment and earlier Oregon corridor content; this is a navigation correction, not a ranking claim.",
+      "pages": [
+        "/oregon-appliance-pickup/"
+      ]
     }
   ]
 }
