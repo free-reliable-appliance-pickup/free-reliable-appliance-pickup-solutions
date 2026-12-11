@@ -1,5 +1,11 @@
 # SEO change and decision register
 
+## 2026-12-10 — Eugene and Springfield laundry hero photo placement (staged owner-directed layout update)
+
+- Owner prefers Portland's opening hero photograph. Public mobile HTML returned 200 for all five indexable Oregon laundry pages; Eugene and Springfield existing gallery pictures appear below the opening hero (Eugene after the request form). Move exactly one existing photograph on each of /eugene-washer-dryer-pickup/ and /springfield-washer-dryer-pickup/ into the opening hero; mobile order full-width uncropped gallery photo, location context, headline, description, buttons, matching the owner's Portland mobile screenshot. Desktop retains text-left/photo-right. No changed photo source or alt, H1, metadata, form, URL, sitemap, routing, or service promises. Keep Portland and Salem already-hero images unchanged. Defer Grants Pass laundry layout during active regional-title experiment. Preserve Eugene general-title experiment and document the potential laundry control layout confound.
+- Classification: owner-directed customer layout update, not a ranking hypothesis. Source checks: exactly one existing category photo in hero, unchanged H1, metadata prefix and byte-identical forms. Rendered mobile layout, exact-head CI, independent review and form receipt remain unverified. Roll back only the scoped layout changes if visual overflow or intake regression occurs. No deployment or Google rank claim before merge and verification.
+
+
 ## 2026-12-06 UTC — California eight-experiment production reconciliation (staged documentation)
 
 - Maintainer-approved PRs #1680 and #1681 merged at `9d81e2af308a8f728beda91fb85a5685e7cabf6c` and `cc1a9137f3e8ec5f1fc9ebb3769838fe88d2fc57`. Both had successful exact-head automated reviews and 105 total successful pre-merge checks. Fresh public HTML verified both removed headings, retained self-canonicals and Formspree endpoints; public sitemap returned both corrected December 5 lastmod dates. Push workflows: 69 successful, one cancelled CodeQL workflow (pre-merge CodeQL passed); IndexNow success. See #1680 production verification comment.
