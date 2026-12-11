@@ -14843,6 +14843,19 @@
         "/springfield-refrigerator-pickup/",
         "/springfield-stove-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Eugene and Springfield image sitemap discovery correction",
+      "reason": "Six existing indexable specialty pages in web sitemap contain visible real appliance photos matching og:image but are missing from image sitemap generator. Add six page/image associations only; preserve existing entries, page HTML, assets, title tests, forms and routing. Search Console Image Nov 10–Dec 7 returned no page rows for Eugene or Springfield; absence is not proof of deindexing or guaranteed ranking benefit.",
+      "pages": [
+        "/eugene-washer-dryer-pickup/",
+        "/eugene-refrigerator-pickup/",
+        "/eugene-stove-pickup/",
+        "/springfield-washer-dryer-pickup/",
+        "/springfield-refrigerator-pickup/",
+        "/springfield-stove-pickup/"
+      ]
     }
   ]
 }
