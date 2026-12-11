@@ -3261,6 +3261,132 @@
       "state_code": "FL",
       "region": "Emerald Coast",
       "priority": 2
+    },
+    {
+      "city": "Moses Lake",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Moses Lake North",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Ephrata",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Quincy",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Othello",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Warden",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Soap Lake",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Royal City",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "George",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Wilson Creek",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Stratford",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Krupp",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Coulee City",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Odessa",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Lind",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Hatton",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Ritzville",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
+    },
+    {
+      "city": "Marlin",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Moses Lake Regional",
+      "priority": 2
     }
   ]
 }
