@@ -14864,6 +14864,17 @@
       "pages": [
         "/oregon-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Springfield primary image and breadcrumb metadata consistency correction",
+      "reason": "Existing general, laundry and refrigerator pages lacked primaryImageOfPage and OG image alt; stove OG image alt incorrectly described a group rather than its actual stove photo. Synchronize metadata with unchanged visible image and remove duplicate terminal general-page breadcrumb. Preserve body, title, canonical, robots, forms, images, sitemap, routing and Eugene title observation. Technical correction, not a claim of ranking improvement.",
+      "pages": [
+        "/springfield-appliance-pickup/",
+        "/springfield-washer-dryer-pickup/",
+        "/springfield-refrigerator-pickup/",
+        "/springfield-stove-pickup/"
+      ]
     }
   ]
 }
