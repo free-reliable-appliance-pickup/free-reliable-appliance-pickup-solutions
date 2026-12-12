@@ -20,7 +20,7 @@ jobs:
             cities: cottage-grove junction-city creswell veneta coburg harrisburg
           - ref: 97cec17437537f04e9c9c863ce2f0f0d96fbdfe1
             cities: pleasant-hill lowell
-          - ref: 7f16970ea3fdcbbc35b9572a8666e04924fd4138
+          - ref: a3be6912858d52f1f64b9c0ea695af58855c1e23
             cities: cottage-grove junction-city creswell veneta coburg harrisburg pleasant-hill lowell
     steps:
       - uses: actions/checkout@v4
@@ -88,9 +88,10 @@ jobs:
                       assert.ok(Math.abs(info.box[2]/info.box[3]-1.25)<0.02,'5:4 photo frame');
                       assert.equal(info.fit,'cover');
                     }else{
-                      if(process.env.PINNED_REF==='7f16970ea3fdcbbc35b9572a8666e04924fd4138'){
+                      if(process.env.PINNED_REF==='a3be6912858d52f1f64b9c0ea695af58855c1e23'){
                         assert.ok(!info.formDisabled && !info.robots.includes('noindex'),'active release indexing and enabled form');
-                        const form=page.locator('form').first();
+                        const form=page.locator('#request form').first();
+                        assert.equal(await page.locator('main > section').first().getAttribute('id'),'request');
                         assert.equal(await form.getAttribute('action'),'https://formspree.io/f/mvzeapzd');
                         assert.equal(await form.locator('[name=source_page]').inputValue(),city+'-washer-dryer-pickup');
                         assert.equal(await form.locator('[name=state]').inputValue(),'Oregon');
