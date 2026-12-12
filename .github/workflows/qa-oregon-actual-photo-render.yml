@@ -20,6 +20,8 @@ jobs:
             cities: cottage-grove junction-city creswell veneta coburg harrisburg
           - ref: 97cec17437537f04e9c9c863ce2f0f0d96fbdfe1
             cities: pleasant-hill lowell
+          - ref: 7f16970ea3fdcbbc35b9572a8666e04924fd4138
+            cities: cottage-grove junction-city creswell veneta coburg harrisburg pleasant-hill lowell
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +41,9 @@ jobs:
             /assets/laundry/original-user-heroes/IMG-20241130-WA0003.jpg
             /assets/brand/free-reliable-appliance-pickup-logo-236.webp
             /assets/customer-routing.js
+            /assets/paid-removal-choice.js
+            /data/market-routing.json
+            /data/cities.json
       - name: Install isolated browser tools
         run: |
           cd "$RUNNER_TEMP"
@@ -83,7 +88,19 @@ jobs:
                       assert.ok(Math.abs(info.box[2]/info.box[3]-1.25)<0.02,'5:4 photo frame');
                       assert.equal(info.fit,'cover');
                     }else{
-                      assert.ok(info.formDisabled && info.robots.includes('noindex'),'preview safety');
+                      if(process.env.PINNED_REF==='7f16970ea3fdcbbc35b9572a8666e04924fd4138'){
+                        assert.ok(!info.formDisabled && !info.robots.includes('noindex'),'active release indexing and enabled form');
+                        const form=page.locator('form').first();
+                        assert.equal(await form.getAttribute('action'),'https://formspree.io/f/mvzeapzd');
+                        assert.equal(await form.locator('[name=source_page]').inputValue(),city+'-washer-dryer-pickup');
+                        assert.equal(await form.locator('[name=state]').inputValue(),'Oregon');
+                        assert.equal(await form.locator('[name=stairs]').inputValue(),'');
+                        assert.equal(await form.locator('[name=zip]').getAttribute('pattern'),'[0-9]{5}');
+                        assert.equal(await form.locator('button[type=submit]').isEnabled(),true);
+                        assert.ok(await form.locator('[name=paid_removal_preference]').count()>=1);
+                        assert.equal(await form.evaluate(f=>f.checkValidity()),false);
+                        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://freereliableappliancepickup.com/'+city+'-washer-dryer-pickup/');
+                      }else assert.ok(info.formDisabled && info.robots.includes('noindex'),'preview safety');
                       const crops={'cottage-grove':[1.25,'50% 37%'],'junction-city':[2/3,'50% 35%'],'pleasant-hill':[1,'50% 32%']};
                       if(crops[city]){
                         assert.ok(Math.abs(info.box[2]/info.box[3]-crops[city][0])<0.02,'city-specific photo frame');
