@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-11 — Eugene specialty stair intake correction (reconciled staged update)
+
+- Reconcile #1714 onto current main without overwriting the Springfield hero change. Two existing Eugene specialty forms silently preselect No Stairs. Add an empty required selection, retaining all existing choices, metadata, photos, endpoints and routing. Exact source replacement verified; fresh exact-head CI, independent review, explicit maintainer approval and actual form receipt remain pending. Rollback: revert this scoped change.
+
 ## 2026-12-11 — Springfield laundry hero framing (staged owner-directed layout update)
 
 - Owner prefers the Eugene opening photo treatment. Original Springfield portrait shows substantial sky and pavement; visually inspected both originals. On Springfield laundry page only, use a responsive 5:4 image box and object-position center 68% to frame both machines without changing the original asset. Source 1536 × 2048; theoretical visible height 1228.8 px, top offset approximately 557 px, both appliances retained. Exact reverse replacement reproduces original HTML. Preserve existing photo-first layout, metadata, form, alt, URL, sitemap, routing and Eugene page. No ranking hypothesis. Registry has no matching Springfield laundry experiment record. Actual mobile/desktop rendering and CI, independent review and exact-head maintainer release approval remain outstanding; revert this scoped change if clipping or layout regression occurs.
