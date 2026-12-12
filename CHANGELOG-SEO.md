@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-11 — Owner-directed eight-city Oregon laundry request pilot (proposed)
+
+- Owner explicitly confirms partners want appliances in these areas and directs active lead-collection pages and organic visibility. Scoped exception to #278's new-city freeze for eight conditional request-review pages only. Do not infer named approved operators, guaranteed service or confirmed routes; retain Oregon default routing and qualification. Consolidate #1717/#1718; preserve their eight original hero photos and local access details. Activate request forms with existing endpoint, privacy disclosure and routing script; add optional paid quote preference, self-canonicals, web/regular/image sitemaps, approved service list, Oregon hub links and independent disposal guidance. No existing city ranking content or operational registry change. Fresh exact-head tests, review and controlled intake verification are pending. Rollback: revert this scoped pilot; no rank guarantee.
+
 ## 2026-12-11 — Springfield laundry hero framing (staged owner-directed layout update)
 
 - Owner prefers the Eugene opening photo treatment. Original Springfield portrait shows substantial sky and pavement; visually inspected both originals. On Springfield laundry page only, use a responsive 5:4 image box and object-position center 68% to frame both machines without changing the original asset. Source 1536 × 2048; theoretical visible height 1228.8 px, top offset approximately 557 px, both appliances retained. Exact reverse replacement reproduces original HTML. Preserve existing photo-first layout, metadata, form, alt, URL, sitemap, routing and Eugene page. No ranking hypothesis. Registry has no matching Springfield laundry experiment record. Actual mobile/desktop rendering and CI, independent review and exact-head maintainer release approval remain outstanding; revert this scoped change if clipping or layout regression occurs.

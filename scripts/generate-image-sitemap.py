@@ -111,6 +111,15 @@ extra = [
     "springfield-washer-dryer-pickup",
     "springfield-refrigerator-pickup",
     "springfield-stove-pickup",
+    # Owner-directed Oregon laundry request pilot: approved visible original images.
+    "cottage-grove-washer-dryer-pickup",
+    "junction-city-washer-dryer-pickup",
+    "creswell-washer-dryer-pickup",
+    "veneta-washer-dryer-pickup",
+    "coburg-washer-dryer-pickup",
+    "harrisburg-washer-dryer-pickup",
+    "pleasant-hill-washer-dryer-pickup",
+    "lowell-washer-dryer-pickup",
 ]
 
 slugs = []
