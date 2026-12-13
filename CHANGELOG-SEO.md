@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — Rancho Santa Margarita laundry direct contact (staged)
+
+- Verified missing static telephone link on `/rancho-santa-margarita-washer-dryer-pickup/`; `customer-routing.js` pagePhone() depends on a tel link to enable the mobile quick-contact bar and photo intake contact. Same-city general page and neighboring San Clemente laundry page use 909-375-6685. Add the matching call and text-photo actions next to existing hero request button only. Exact reverse replacement restores original HTML; no changes to form, metadata, photos, canonical, robots, sitemap, eligibility, or shared routing. Owner-directed customer contact repair, not a ranking experiment. Require exact-head CI, independent review and maintainer approval before merge; verify live mobile and desktop contacts after deployment. Revert scoped PR for contact or layout regression. No calls or leads submitted.
+
 ## 2026-12-13 — Ahrefs Stockton structured data repair (staged)
 
 - Verified technical defect: `/stockton-washer-dryer-pickup/` contains duplicate conflicting WebPage `dateModified` keys (2026-10-05 and 2026-10-04). Retain the existing 2026-10-05 value matching the primary sitemap; remove the second key. User-supplied Ahrefs report flags one structured-data validation issue; exact validator message was not visible, so recrawl confirmation is required. Base 083b242b543e96b3cc51b6568976ee11a3240497. Source validation: four JSON-LD blocks parse, one dateModified remains, exact reverse insertion restores original source. No changes to visible copy, titles, canonicals, robots, images, sitemap, phone or forms. No ranking experiment. CI, independent review and production recrawl pending. Revert scoped commit if validation regresses.
