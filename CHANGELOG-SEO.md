@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — Rancho Santa Margarita laundry direct contact (staged)
+
+- Verified missing static telephone link on `/rancho-santa-margarita-washer-dryer-pickup/`; `customer-routing.js` pagePhone() depends on a tel link to enable the mobile quick-contact bar and photo intake contact. Same-city general page and neighboring San Clemente laundry page use 909-375-6685. Add the matching call and text-photo actions next to existing hero request button only. Exact reverse replacement restores original HTML; no changes to form, metadata, photos, canonical, robots, sitemap, eligibility, or shared routing. Owner-directed customer contact repair, not a ranking experiment. Require exact-head CI, independent review and maintainer approval before merge; verify live mobile and desktop contacts after deployment. Revert scoped PR for contact or layout regression. No calls or leads submitted.
+
 ## 2026-12-11 — Springfield laundry hero framing (staged owner-directed layout update)
 
 - Owner prefers the Eugene opening photo treatment. Original Springfield portrait shows substantial sky and pavement; visually inspected both originals. On Springfield laundry page only, use a responsive 5:4 image box and object-position center 68% to frame both machines without changing the original asset. Source 1536 × 2048; theoretical visible height 1228.8 px, top offset approximately 557 px, both appliances retained. Exact reverse replacement reproduces original HTML. Preserve existing photo-first layout, metadata, form, alt, URL, sitemap, routing and Eugene page. No ranking hypothesis. Registry has no matching Springfield laundry experiment record. Actual mobile/desktop rendering and CI, independent review and exact-head maintainer release approval remain outstanding; revert this scoped change if clipping or layout regression occurs.
