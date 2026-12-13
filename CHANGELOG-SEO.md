@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — South Orange County laundry intake repair (staged)
+
+- Sitewide source inventory flagged three missing intake fields on `/south-orange-county-washer-dryer-pickup/`: appliance location, stairs/elevator and photo availability. Add these required controls with unknown/not-ready options, optional photo URL and existing 909-375-6685 SMS photo instructions. Formspree action, hidden routing, existing customer fields, phone, indexability, content and sitemap preserved. Exact reverse insertion restores original HTML. No customer lead submitted. Require exact-head CI, independent review and maintainer approval before merge; confirm live field rendering and request contract after release. Revert scoped PR if intake regresses.
+
 ## 2026-12-13 — Rancho Santa Margarita laundry direct contact (staged)
 
 - Verified missing static telephone link on `/rancho-santa-margarita-washer-dryer-pickup/`; `customer-routing.js` pagePhone() depends on a tel link to enable the mobile quick-contact bar and photo intake contact. Same-city general page and neighboring San Clemente laundry page use 909-375-6685. Add the matching call and text-photo actions next to existing hero request button only. Exact reverse replacement restores original HTML; no changes to form, metadata, photos, canonical, robots, sitemap, eligibility, or shared routing. Owner-directed customer contact repair, not a ranking experiment. Require exact-head CI, independent review and maintainer approval before merge; verify live mobile and desktop contacts after deployment. Revert scoped PR for contact or layout regression. No calls or leads submitted.
