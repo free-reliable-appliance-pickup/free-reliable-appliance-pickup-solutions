@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — Eugene specialty stairs intake (reconciled staged repair)
+
+- Supersedes conflicting #1721 and #1714. Add an empty required stairs choice to the existing Eugene refrigerator and washer/dryer request forms, preserving all other source, choices, endpoints, phone, metadata, routing, and images. Exact reverse replacement checked. Fresh exact-head CI, independent review, explicit maintainer approval and live verification required. No test lead submitted; revert scoped changes if intake regresses.
+
 ## 2026-12-13 — South Orange County laundry intake repair (staged)
 
 - Sitewide source inventory flagged three missing intake fields on `/south-orange-county-washer-dryer-pickup/`: appliance location, stairs/elevator and photo availability. Add these required controls with unknown/not-ready options, optional photo URL and existing 909-375-6685 SMS photo instructions. Formspree action, hidden routing, existing customer fields, phone, indexability, content and sitemap preserved. Exact reverse insertion restores original HTML. No customer lead submitted. Require exact-head CI, independent review and maintainer approval before merge; confirm live field rendering and request contract after release. Revert scoped PR if intake regresses.
