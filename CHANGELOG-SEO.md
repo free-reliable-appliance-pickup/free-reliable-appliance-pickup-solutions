@@ -1,5 +1,11 @@
 # SEO change and decision register
 
+## 2026-12-13 — Ahrefs Stockton structured data repair (staged)
+
+- Verified technical defect: `/stockton-washer-dryer-pickup/` contains duplicate conflicting WebPage `dateModified` keys (2026-10-05 and 2026-10-04). Retain the existing 2026-10-05 value matching the primary sitemap; remove the second key. User-supplied Ahrefs report flags one structured-data validation issue; exact validator message was not visible, so recrawl confirmation is required. Base 083b242b543e96b3cc51b6568976ee11a3240497. Source validation: four JSON-LD blocks parse, one dateModified remains, exact reverse insertion restores original source. No changes to visible copy, titles, canonicals, robots, images, sitemap, phone or forms. No ranking experiment. CI, independent review and production recrawl pending. Revert scoped commit if validation regresses.
+
+- Other reported URLs: Pinehurst NC laundry page is intentionally noindex/request review; slow-page cause not established. Huntington Beach legacy city-hero JPEG is 5,314,617 bytes; current Huntington Beach hero uses an existing 560,282-byte optimized JPEG and the current image sitemap no longer lists the flagged legacy asset for Huntington Beach. Other references and live performance need verification before changes. Do not remove or overwrite photos speculatively.
+
 ## 2026-12-11 — Springfield laundry hero framing (staged owner-directed layout update)
 
 - Owner prefers the Eugene opening photo treatment. Original Springfield portrait shows substantial sky and pavement; visually inspected both originals. On Springfield laundry page only, use a responsive 5:4 image box and object-position center 68% to frame both machines without changing the original asset. Source 1536 × 2048; theoretical visible height 1228.8 px, top offset approximately 557 px, both appliances retained. Exact reverse replacement reproduces original HTML. Preserve existing photo-first layout, metadata, form, alt, URL, sitemap, routing and Eugene page. No ranking hypothesis. Registry has no matching Springfield laundry experiment record. Actual mobile/desktop rendering and CI, independent review and exact-head maintainer release approval remain outstanding; revert this scoped change if clipping or layout regression occurs.
