@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — South Orange County four general pickup photo fields (staged)
+
+- Latest source inventory and exact main form inspection confirmed missing photo-availability controls in Laguna Niguel, Rancho Santa Margarita, San Clemente and San Juan Capistrano general pickup forms. Add required photo status with not-ready option, optional shareable URL and existing 909-375-6685 SMS instructions. Preserve all other HTML, SEO fields, routing, phone, endpoints and sitemap; exact reverse insertion checked. No test lead submitted. Require fresh exact-head checks, independent review and explicit maintainer approval before merge. Verify live fields after deployment; revert scoped changes if intake regresses.
+
 ## 2026-12-13 — South Orange County laundry intake repair (staged)
 
 - Sitewide source inventory flagged three missing intake fields on `/south-orange-county-washer-dryer-pickup/`: appliance location, stairs/elevator and photo availability. Add these required controls with unknown/not-ready options, optional photo URL and existing 909-375-6685 SMS photo instructions. Formspree action, hidden routing, existing customer fields, phone, indexability, content and sitemap preserved. Exact reverse insertion restores original HTML. No customer lead submitted. Require exact-head CI, independent review and maintainer approval before merge; confirm live field rendering and request contract after release. Revert scoped PR if intake regresses.
