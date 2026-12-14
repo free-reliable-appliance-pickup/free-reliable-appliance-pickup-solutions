@@ -69,7 +69,7 @@ jobs:
                           assert page.locator('link[rel="canonical"]').count()==1,slug
                           mode=os.environ['MODE']
                           if mode=='washington':
-                              links=page.locator('a[href="#request"]').filter(has_text='Washington regional appliance pickup')
+                              links=page.locator('a[href="#request"]').filter(has_text='Washington regional pickup request form')
                               assert links.count()>=1,slug
                               links.first.click()
                               assert urlsplit(page.url).fragment=='request',slug
