@@ -9,6 +9,9 @@ on:
       - 'data/market-routing.json'
       - 'data/cities.json'
       - 'scripts/test-customer-routing.js'
+      - 'scripts/test-customer-routing-delayed-validation.cjs'
+      - 'chicago-il-appliance-pickup/index.html'
+      - 'illinois-appliance-pickup/index.html'
       - 'scripts/test-coarse-lead-attribution.js'
       - '.github/workflows/test-customer-routing.yml'
   pull_request:
@@ -18,6 +21,9 @@ on:
       - 'data/market-routing.json'
       - 'data/cities.json'
       - 'scripts/test-customer-routing.js'
+      - 'scripts/test-customer-routing-delayed-validation.cjs'
+      - 'chicago-il-appliance-pickup/index.html'
+      - 'illinois-appliance-pickup/index.html'
       - 'scripts/test-coarse-lead-attribution.js'
       - '.github/workflows/test-customer-routing.yml'
   workflow_dispatch:
