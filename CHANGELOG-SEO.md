@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — Eugene specialty stairs intake (reconciled staged repair)
+
+- PR #1734; supersedes conflicting #1721 and #1714. Impact: `/eugene-refrigerator-pickup/` and `/eugene-washer-dryer-pickup/`. Baseline main `9cc0dcc4400804e80905c3572aed7d8f27738c2d`; verified technical intake defect, medium risk (lead forms), not a ranking experiment. Add an empty required stairs choice; preserve all other source, choices, endpoints, phone, metadata, routing and images. Exact reverse replacement passed; 51/51 workflow runs passed on prior head `a36a9197624c441c17c40f420a9b9aa89eeb884c`; fresh exact-head checks required after this documentation update. Independent review Dec 13 local time identified this record gap and pre-existing shared fallback validation issue #1738; keep release blocked pending resolution/assessment and maintainer approval. Status: staged, not merged; deployment proof pending. No live submission or observed search/lead impact. Follow-up: verify rendered required choices and controlled receipt after deployment; revert scoped changes if intake regresses.
+
 ## 2026-12-13 — San Gabriel Valley seven laundry photo fields (staged)
 
 - Exact source inspection confirmed missing photo-availability controls on La Cañada Flintridge, San Gabriel, San Marino, Sierra Madre, Irwindale, South San Jose Hills and Avocado Heights washer/dryer pickup forms. Add required photo status with not-ready option, optional URL and SMS instructions using the existing regional phone 909-375-6685. Preserve existing form fields, endpoints, source attribution, titles, metadata, images, indexability and routing. Exact reverse insertion checked. No test lead submitted. Require exact-head CI, independent review and explicit maintainer approval before release; verify live fields after deployment. Revert scoped changes for intake regression.
