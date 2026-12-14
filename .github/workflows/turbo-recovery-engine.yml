@@ -3,10 +3,14 @@ on:
   pull_request:
     paths:
       - '.github/workflows/turbo-recovery-engine.yml'
+      - 'scripts/audit-sitewide-recovery.py'
+      - 'scripts/test-audit-sitewide-recovery-scope.py'
   push:
     branches: [main]
     paths:
       - '.github/workflows/turbo-recovery-engine.yml'
+      - 'scripts/audit-sitewide-recovery.py'
+      - 'scripts/test-audit-sitewide-recovery-scope.py'
   workflow_dispatch:
   schedule:
     - cron: '43 12 * * *'
@@ -57,6 +61,7 @@ jobs:
             echo "LANE=$LANE"
             case "$LANE" in
               sitewide)
+                run_check python scripts/test-audit-sitewide-recovery-scope.py
                 run_check python scripts/audit-sitewide-recovery.py
                 if [ -s reports/sitewide-recovery-audit.json ]; then
                   cp reports/sitewide-recovery-audit.json turbo-evidence/

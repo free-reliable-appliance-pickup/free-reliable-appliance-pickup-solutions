@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 HOST = "freereliableappliancepickup.com"
 BASE = "https://" + HOST
 REPORT = ROOT / "reports/sitewide-recovery-audit.json"
-PAGES = sorted(ROOT.glob("*/index.html"))
+PAGES = sorted(p for p in ROOT.rglob("index.html")
+               if p.is_file() and ".git" not in p.relative_to(ROOT).parts)
 ALL_FILES = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts}
 PUBLISHED = set()
 try:
@@ -68,8 +69,9 @@ exact_descriptions = defaultdict(list)
 repeat_blocks = defaultdict(set)
 js_routes_without_city = []
 for p in PAGES:
-    rel = p.parent.name
-    path = "/" + rel + "/"
+    relative = p.parent.relative_to(ROOT)
+    rel = relative.as_posix() if relative.parts else ""
+    path = "/" + rel + "/" if rel else "/"
     url = BASE + path
     html = p.read_text(encoding="utf-8", errors="replace")
     head = html.split("</head>", 1)[0]
@@ -107,12 +109,13 @@ for p in PAGES:
             bad_schema += 1
     clean = strip(html)
     visible_words = len(clean.split())
-    name = slug_city(rel)
+    name = slug_city(p.parent.name) if rel else ""
     chunks = []
     for m in re.finditer(r"<(?:p|li|h2|h3)\b[^>]*>(.*?)</(?:p|li|h2|h3)>", html, re.I | re.S):
         t = strip(m.group(1)).lower()
         if len(t) >= 65:
-            t = re.sub(r"\b" + re.escape(name) + r"\b", "[city]", t, flags=re.I)
+            if name:
+                t = re.sub(r"\b" + re.escape(name) + r"\b", "[city]", t, flags=re.I)
             t = re.sub(r"\b\d{5}(?:-\d{4})?\b", "[zip]", t)
             t = re.sub(r"\s+", " ", t)
             chunks.append(t)
@@ -172,7 +175,7 @@ duplicated_titles = {s: v for s, v in exact_titles.items() if len(v) >= 2}
 duplicated_descriptions = {s: v for s, v in exact_descriptions.items() if len(v) >= 2}
 report = {
     "date": date.today().isoformat(),
-    "scope": "all root-level */index.html files in GitHub checkout; static source audit",
+    "scope": "all index.html files in GitHub checkout, including root and nested paths, excluding .git; static source audit",
     "limitation": "Does not prove live Google indexing, rankings, physical partner coverage, or form delivery",
     "totals": {
         "pagesScanned": len(results), "listedInPrimarySitemap": sum(x["sitemap"] for x in results),
