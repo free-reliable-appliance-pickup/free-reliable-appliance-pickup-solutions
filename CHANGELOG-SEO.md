@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — Eugene specialty stairs intake (reconciled staged repair)
+
+- PR #1734; supersedes conflicting #1721 and #1714. Impact: `/eugene-refrigerator-pickup/` and `/eugene-washer-dryer-pickup/`. Baseline main `9cc0dcc4400804e80905c3572aed7d8f27738c2d`; verified technical intake defect, medium risk (lead forms), not a ranking experiment. Add an empty required stairs choice; preserve all other source, choices, endpoints, phone, metadata, routing and images. Exact reverse replacement passed; 51/51 workflow runs passed on prior head `a36a9197624c441c17c40f420a9b9aa89eeb884c`; fresh exact-head checks required after this documentation update. Independent review Dec 13 local time identified this record gap and pre-existing shared fallback validation issue #1738; keep release blocked pending resolution/assessment and maintainer approval. Status: staged, not merged; deployment proof pending. No live submission or observed search/lead impact. Follow-up: verify rendered required choices and controlled receipt after deployment; revert scoped changes if intake regresses.
+
 ## 2026-12-13 — Shared delayed pickup-form validation (staged)
 
 - On `7cdaebc43ad79b9458df4f2db965b94a70527242`, all 54 returned workflows passed; the original CodeQL regex alert resolved, but a further test-only HTML end-tag pattern alert appeared. Replace HTML regex extraction with explicit source delimiters around the known consumer JS fixture, with boundary assertions. Not an HTML sanitizer. No production code changes. Five offline regression scenarios rerun; fresh exact-head checks and review required.
