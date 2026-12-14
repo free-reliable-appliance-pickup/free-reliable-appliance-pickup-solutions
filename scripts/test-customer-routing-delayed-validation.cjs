@@ -37,7 +37,7 @@ async function test(mode, validationMethod) {
 
 async function testConsumer(file) {
   const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-  const scripts = Array.from(html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi), m => m[1]);
+  const scripts = Array.from(html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script\s*>/gi), m => m[1]);
   const code = scripts.find(s => s.includes('let routingPending = false;'));
   assert.ok(code, 'Expected production consumer script: ' + file);
   let valid = true, attempts = 0, release, docCapture, router, bubble, nested;
