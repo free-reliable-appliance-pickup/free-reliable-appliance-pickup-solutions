@@ -1,0 +1,84 @@
+name: Read-only California form browser QA PRs 1735 1737
+on:
+  push:
+    branches: ['diagnostic/routing-consumers-1739-dec13']
+    paths: ['.github/workflows/diagnostic-california-forms.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - head: a66ce4c583cde94cdb4640aff65dc1fff3d1134c
+            pr: 1735
+            pages: 'laguna-niguel-appliance-pickup rancho-santa-margarita-appliance-pickup san-clemente-appliance-pickup san-juan-capistrano-appliance-pickup'
+          - head: 051a07c871d70f8a1208258f3ccf505587bfc32a
+            pr: 1737
+            pages: 'avocado-heights-washer-dryer-pickup irwindale-washer-dryer-pickup la-canada-flintridge-washer-dryer-pickup san-gabriel-washer-dryer-pickup san-marino-washer-dryer-pickup sierra-madre-washer-dryer-pickup south-san-jose-hills-washer-dryer-pickup'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.head }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Verify form fields in desktop and mobile Chromium
+        shell: python
+        env:
+          EXPECTED: ${{ matrix.head }}
+          PAGES: ${{ matrix.pages }}
+        run: |
+          import os, subprocess, threading
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==os.environ['EXPECTED']
+          class Quiet(SimpleHTTPRequestHandler):
+              def log_message(self,*args): pass
+          server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          base='http://127.0.0.1:'+str(server.server_port)
+          count=0
+          try:
+              with sync_playwright() as pw:
+                  browser=pw.chromium.launch()
+                  for slug in os.environ['PAGES'].split():
+                      for mobile in (False,True):
+                          ctx=browser.new_context(viewport={'width':390 if mobile else 1280,'height':844 if mobile else 900},service_workers='block')
+                          def intercept(route):
+                              if urlsplit(route.request.url).netloc==urlsplit(base).netloc:
+                                  route.continue_()
+                              else:
+                                  route.abort()
+                          ctx.route('**/*',intercept)
+                          page=ctx.new_page()
+                          page.goto(base+'/'+slug+'/',wait_until='domcontentloaded')
+                          form=page.locator('form[action*="formspree.io"]').first
+                          photo=form.locator('select[name="photos_available"]')
+                          assert photo.count()==1 and photo.is_visible(),slug
+                          assert photo.evaluate('(e)=>e.required && e.value==="" && !e.checkValidity()'),slug
+                          options=photo.locator('option').all_text_contents()
+                          assert any('not ready' in x.lower() or 'no' in x.lower() for x in options), (slug,options)
+                          photo.select_option(index=2)
+                          assert photo.evaluate('(e)=>e.checkValidity()'),slug
+                          link=form.locator('input[name="photo_link"]')
+                          assert link.count()==1 and link.is_visible() and link.evaluate('(e)=>!e.required && e.type==="url"'),slug
+                          assert form.locator('a[href^="sms:"]').count()>=1,slug
+                          assert page.locator('meta[name="robots"]').count()==1,slug
+                          assert page.locator('link[rel="canonical"]').count()==1,slug
+                          assert form.evaluate('(f)=>f.getBoundingClientRect().width <= window.innerWidth+1'),slug
+                          count+=1
+                          print('PASS',slug,'mobile' if mobile else 'desktop','required photo choice, no-photo option, optional URL, SMS, form width')
+                          ctx.close()
+                  browser.close()
+              print('PASS',count,'browser checks; no submission attempted; all external traffic blocked')
+          finally:
+              server.shutdown()
+              server.server_close()
+          assert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()
