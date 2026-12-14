@@ -37,8 +37,17 @@ async function test(mode, validationMethod) {
 
 async function testConsumer(file) {
   const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-  const scripts = Array.from(html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script\s*>/gi), m => m[1]);
-  const code = scripts.find(s => s.includes('let routingPending = false;'));
+  // Read the known repository fixture's JS block using its source delimiters.
+  // This is not an HTML parser or a sanitizer.
+  const startMarker = "document.addEventListener('DOMContentLoaded', function () {";
+  const latchMarker = 'let routingPending = false;';
+  const latch = html.indexOf(latchMarker);
+  assert.ok(latch >= 0, 'Expected consumer latch: ' + file);
+  const start = html.lastIndexOf(startMarker, latch);
+  const endMarker = '\n});\n';
+  const end = html.indexOf(endMarker, latch);
+  assert.ok(start >= 0 && end > latch, 'Expected fixture JS boundaries: ' + file);
+  const code = html.slice(start, end + endMarker.length);
   assert.ok(code, 'Expected production consumer script: ' + file);
   let valid = true, attempts = 0, release, docCapture, router, bubble, nested;
   const pending = new Promise(resolve => { release = resolve; });
