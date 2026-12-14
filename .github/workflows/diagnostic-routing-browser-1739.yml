@@ -1,0 +1,116 @@
+name: Read-only browser retry QA PR 1739
+on:
+  push:
+    branches: ['diagnostic/routing-consumers-1739-dec13']
+    paths: ['.github/workflows/diagnostic-routing-browser-1739.yml']
+permissions:
+  contents: read
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0180e1813bd203cd548e1094e2d8561a105d6bbe
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Exercise actual browser validation and retry with all external traffic intercepted
+        shell: python
+        run: |
+          import asyncio, subprocess, threading
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from urllib.parse import urlsplit
+          from playwright.async_api import async_playwright
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() == '0180e1813bd203cd548e1094e2d8561a105d6bbe'
+          class Quiet(SimpleHTTPRequestHandler):
+              def log_message(self, *args): pass
+          server = ThreadingHTTPServer(('127.0.0.1',0), Quiet)
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          base = 'http://127.0.0.1:' + str(server.server_port)
+          async def scenario(browser, slug, mobile, fallback=False):
+              ctx = await browser.new_context(viewport={'width':390 if mobile else 1280,'height':844 if mobile else 900},service_workers='block')
+              release = asyncio.Event()
+              posts = []
+              async def intercept(route):
+                  req=route.request
+                  url=urlsplit(req.url)
+                  if url.netloc == urlsplit(base).netloc:
+                      if url.path in ('/data/market-routing.json','/data/cities.json'):
+                          await release.wait()
+                      await route.continue_()
+                  elif url.hostname == 'formspree.io':
+                      headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST, OPTIONS'}
+                      if req.method == 'POST':
+                          posts.append(req.post_data or '')
+                      await route.fulfill(status=200,headers=headers,content_type='application/json',body='{"ok":true}')
+                  else:
+                      await route.abort()
+              await ctx.route('**/*',intercept)
+              page = await ctx.new_page()
+              try:
+                  await page.goto(base+'/'+slug+'/',wait_until='domcontentloaded')
+                  form = page.locator('form[action*="formspree.io"]').first
+                  await page.wait_for_function("document.querySelector('form[action*=\"formspree.io\"]').dataset.customerRoutingWired === '1'")
+                  result = await form.evaluate("""(f,opts)=>{
+                    const il=opts.slug.includes('illinois')||opts.slug.includes('chicago');
+                    const values={name:'Synthetic offline QA',phone:il?'3125550200':'5415550200',city:il?'Chicago':'Eugene',zip:il?'60601':'97401',address:'TEST ONLY - not a real address',access:'Offline test',message:'Offline test',condition_details:'Offline test'};
+                    for(const el of f.elements){
+                      if(!el.required||el.disabled||el.type==='hidden')continue;
+                      if(el.type==='checkbox'||el.type==='radio')el.checked=true;
+                      else if(el.tagName==='SELECT'){const o=Array.from(el.options).find(x=>x.value&&!x.disabled);if(o)el.value=o.value;}
+                      else if(el.type==='email')el.value='offline@example.invalid';
+                      else if(el.type==='url')el.value='https://example.invalid/';
+                      else el.value=values[el.name]||'Offline test';
+                    }
+                    const invalid=[...f.elements].filter(e=>!e.checkValidity()).map(e=>e.name);
+                    if(invalid.length)return {invalid};
+                    window.qaCancel=0; f.addEventListener('routingcancel',()=>window.qaCancel++);
+                    window.qaForm=f;
+                    window.qaName=f.elements.namedItem('name').value;
+                    f.requestSubmit();
+                    if(il)f.requestSubmit();
+                    const duplicate=il?document.getElementById('pickup-form-status').textContent:'';
+                    f.elements.namedItem('name').value='';
+                    if(opts.fallback)Object.defineProperty(f,'requestSubmit',{value:undefined,configurable:true});
+                    return {invalid,duplicate};
+                  }""",{'slug':slug,'fallback':fallback})
+                  assert not result['invalid'], (slug,result)
+                  if 'illinois' in slug or 'chicago' in slug:
+                      assert 'preparing your request' in result['duplicate'], (slug,result)
+                  release.set()
+                  await page.wait_for_function('window.qaCancel === 1',timeout=5000)
+                  assert not posts, (slug,'invalid request posted')
+                  assert await form.evaluate("(f)=>f.dataset.customerRoutingQualified !== '1'"),slug
+                  if 'illinois' in slug or 'chicago' in slug:
+                      assert await page.locator('#pickup-form-status').inner_text() == '',slug
+                  await page.evaluate("""()=>{
+                    const f=window.qaForm;f.elements.namedItem('name').value=window.qaName;
+                    HTMLFormElement.prototype.requestSubmit.call(f);
+                  }""")
+                  for i in range(100):
+                      if posts:break
+                      await asyncio.sleep(.05)
+                  assert len(posts)==1,(slug,'expected one intercepted retry',len(posts))
+                  print('PASS',slug,'mobile' if mobile else 'desktop','fallback' if fallback else 'requestSubmit','invalid rejected; one corrected mock POST')
+              finally:
+                  release.set()
+                  await ctx.close()
+          async def main():
+              async with async_playwright() as pw:
+                  browser=await pw.chromium.launch()
+                  for slug in ('chicago-il-appliance-pickup','illinois-appliance-pickup','eugene-refrigerator-pickup'):
+                      for mobile in (False,True):
+                          await scenario(browser,slug,mobile)
+                  await scenario(browser,'eugene-refrigerator-pickup',False,True)
+                  await browser.close()
+          try:
+              asyncio.run(main())
+              print('7 browser retry scenarios passed; all external traffic blocked or fulfilled locally; no real leads.')
+          finally:
+              server.shutdown()
+              server.server_close()
+          assert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()
