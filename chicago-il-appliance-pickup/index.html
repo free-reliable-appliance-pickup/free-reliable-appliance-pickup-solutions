@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!form || !status) return;
   let posting = false;
   let routingPending = false;
+  form.addEventListener('routingcancel', function () {
+    routingPending = false;
+    if (status.textContent === 'We are preparing your request. Please submit only once.') status.textContent = '';
+  });
   // Capture on document before the shared router's form-level capture handler.
   // This blocks duplicate first submits while asynchronous route data loads.
   document.addEventListener('submit', function (event) {

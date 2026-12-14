@@ -572,6 +572,8 @@ async function main(){
   console.log('PASS: original city laundry heroes do not rotate or gain generic galleries');
 
   console.log(`PASS: ${tests.length} customer routing regression cases, including regional-form labels`);
+  // Run the delayed-validation regression in the existing CI entry point.
+  require('./test-customer-routing-delayed-validation.cjs');
 }
 
 main().catch(err=>{
