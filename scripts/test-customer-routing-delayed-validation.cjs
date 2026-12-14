@@ -5,18 +5,20 @@ const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../assets/customer-routing.js'), 'utf8');
 const wire = source.split('\n').find(line => line.startsWith('function wireForm(form)'));
 assert.ok(wire, 'Expected production wireForm function');
-const factory = new Function('findField', 'load', 'ensureRequestAttribution', 'qualify', 'setTimeout', wire + '; return wireForm;');
+class TestEvent { constructor(type) { this.type = type; } }
+const factory = new Function('findField', 'load', 'ensureRequestAttribution', 'qualify', 'setTimeout', 'Event', wire + '; return wireForm;');
 async function test(mode, validationMethod) {
   let listener, valid = true, attempts = 0, reports = 0, release, prevented = 0;
   const pending = new Promise(resolve => { release = resolve; });
   const form = {
     dataset: {},
     addEventListener(name, fn) { assert.equal(name, 'submit'); listener = fn; },
+    dispatchEvent(event) { assert.equal(event.type, 'routingcancel'); },
     submit() { attempts++; }
   };
   if (mode === 'native') form.requestSubmit = () => { attempts++; };
   form[validationMethod] = () => { reports++; return valid; };
-  factory(() => null, () => pending, () => {}, () => {}, () => {})(form);
+  factory(() => null, () => pending, () => {}, () => {}, () => {}, TestEvent)(form);
   const event = { preventDefault() { prevented++; } };
   const first = listener(event);
   valid = false; // Required value cleared while routing is loading.
@@ -32,9 +34,71 @@ async function test(mode, validationMethod) {
   assert.equal(reports, 2);
   assert.equal(prevented, 2);
 }
+
+async function testConsumer(file) {
+  const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const scripts = Array.from(html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi), m => m[1]);
+  const code = scripts.find(s => s.includes('let routingPending = false;'));
+  assert.ok(code, 'Expected production consumer script: ' + file);
+  let valid = true, attempts = 0, release, docCapture, router, bubble, nested;
+  const pending = new Promise(resolve => { release = resolve; });
+  const status = { textContent: '' };
+  const events = {};
+  const form = {
+    dataset: {},
+    addEventListener(name, fn, capture) {
+      if (name === 'submit') {
+        if (capture) router = fn; else bubble = fn;
+      } else events[name] = fn;
+    },
+    dispatchEvent(event) { if (events[event.type]) events[event.type](event); },
+    reportValidity() { return valid; },
+    requestSubmit() { nested = fire(); }
+  };
+  const doc = {
+    querySelector() { return form; },
+    getElementById() { return status; },
+    addEventListener(name, fn) {
+      if (name === 'DOMContentLoaded') fn();
+      else if (name === 'submit') docCapture = fn;
+    }
+  };
+  new Function('document', 'window', code)(doc, {});
+  factory(() => null, () => pending, () => {}, () => {}, () => {}, TestEvent)(form);
+  async function fire() {
+    const event = {
+      target: form, defaultPrevented: false, stopped: false,
+      preventDefault() { this.defaultPrevented = true; },
+      stopImmediatePropagation() { this.stopped = true; }
+    };
+    docCapture(event);
+    if (event.stopped) return;
+    const result = router(event);
+    await bubble(event);
+    if (!event.defaultPrevented) attempts++;
+    await result;
+  }
+  const first = fire();
+  await fire(); // Duplicate submit while routing is pending.
+  assert.match(status.textContent, /preparing your request/);
+  assert.equal(attempts, 0);
+  valid = false;
+  release();
+  await first;
+  assert.equal(attempts, 0);
+  assert.equal(status.textContent, '', 'Stale pending notice cleared');
+  assert.notEqual(form.dataset.customerRoutingQualified, '1');
+  valid = true;
+  await fire();
+  await nested;
+  assert.equal(attempts, 1, 'Corrected request proceeds exactly once: ' + file);
+}
+
 (async () => {
   await test('native', 'reportValidity');
   await test('fallback', 'reportValidity');
   await test('fallback', 'checkValidity');
-  console.log('3 delayed-validation regression scenarios passed (no network or real submissions)');
+  await testConsumer('chicago-il-appliance-pickup/index.html');
+  await testConsumer('illinois-appliance-pickup/index.html');
+  console.log('5 delayed-validation regression scenarios passed (including Chicago and Illinois consumer retry; no network or real submissions)');
 })().catch(error => { console.error(error); process.exitCode = 1; });
