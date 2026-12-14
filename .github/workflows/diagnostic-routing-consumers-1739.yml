@@ -1,0 +1,67 @@
+name: Read-only routing consumer inventory PR 1739
+on:
+  push:
+    branches: ['diagnostic/routing-consumers-1739-dec13']
+    paths: ['.github/workflows/diagnostic-routing-consumers-1739.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0180e1813bd203cd548e1094e2d8561a105d6bbe
+          persist-credentials: false
+      - name: Inventory exact approved head without modifying source
+        shell: python
+        run: |
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re, subprocess, json, os
+          from urllib.parse import urlsplit
+          expected = '0180e1813bd203cd548e1094e2d8561a105d6bbe'
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == expected
+          tag = re.compile(r'<script\b[^>]*\bsrc=["\'][^"\']*assets/customer-routing\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>', re.I)
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.sources = []
+              def handle_starttag(self, name, attrs):
+                  if name == 'script':
+                      src = dict(attrs).get('src') or ''
+                      if urlsplit(src).path.endswith('/assets/customer-routing.js') or urlsplit(src).path == 'assets/customer-routing.js':
+                          self.sources.append(src)
+          files = sorted(subprocess.check_output(['git','ls-files','-z','--','*.html']).decode().strip('\0').split('\0'))
+          consumers, missing, duplicates, candidates, mismatch = [], [], [], [], []
+          for name in files:
+              raw = Path(name).read_text(encoding='utf-8')
+              low = raw.lower()
+              parser = Scripts()
+              parser.feed(raw)
+              if parser.sources:
+                  consumers.append({'path':name,'script_sources':parser.sources})
+              eligible = ('formspree.io' in low and any('name='+q+v+q in low for q in ('"', "'") for v in ('city','pickup_city')) and any('name='+q+v+q in low for q in ('"', "'") for v in ('state','pickup_state')) and any('name='+q+v+q in low for q in ('"', "'") for v in ('appliance','appliance type')))
+              count = len(tag.findall(raw))
+              if count != len(parser.sources):
+                  mismatch.append(name)
+              if eligible:
+                  candidates.append(name)
+                  if count == 0:
+                      missing.append(name)
+                  elif count > 1:
+                      duplicates.append(name)
+          assert len(files) > 0 and len(consumers) > 0 and len(candidates) > 0
+          summary = {'head':expected,'tracked_html':len(files),'script_consumer_pages':len(consumers),'workflow_candidates':len(candidates),'workflow_missing':len(missing),'workflow_duplicate':len(duplicates),'parser_regex_mismatch':len(mismatch)}
+          report = {'summary':summary,'consumers':consumers,'workflow_candidates':candidates,'workflow_missing':missing,'workflow_duplicate':duplicates,'parser_regex_mismatch':mismatch}
+          destination = Path(os.environ['RUNNER_TEMP'])/'routing-consumers-1739.json'
+          destination.write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print(json.dumps(summary,indent=2))
+          print('Missing:', missing[:30], 'Duplicates:', duplicates[:30], 'Mismatch:', mismatch[:30])
+          assert not subprocess.check_output(['git','status','--porcelain'],text=True).strip(), 'Source tree must remain unchanged'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: routing-consumers-1739-exact-head
+          path: ${{ runner.temp }}/routing-consumers-1739.json
+          retention-days: 7
