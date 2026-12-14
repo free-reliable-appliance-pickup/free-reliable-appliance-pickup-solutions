@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-13 — San Gabriel Valley seven laundry photo fields (staged)
+
+- Exact source inspection confirmed missing photo-availability controls on La Cañada Flintridge, San Gabriel, San Marino, Sierra Madre, Irwindale, South San Jose Hills and Avocado Heights washer/dryer pickup forms. Add required photo status with not-ready option, optional URL and SMS instructions using the existing regional phone 909-375-6685. Preserve existing form fields, endpoints, source attribution, titles, metadata, images, indexability and routing. Exact reverse insertion checked. No test lead submitted. Require exact-head CI, independent review and explicit maintainer approval before release; verify live fields after deployment. Revert scoped changes for intake regression.
+
 ## 2026-12-13 — South Orange County laundry intake repair (staged)
 
 - Sitewide source inventory flagged three missing intake fields on `/south-orange-county-washer-dryer-pickup/`: appliance location, stairs/elevator and photo availability. Add these required controls with unknown/not-ready options, optional photo URL and existing 909-375-6685 SMS photo instructions. Formspree action, hidden routing, existing customer fields, phone, indexability, content and sitemap preserved. Exact reverse insertion restores original HTML. No customer lead submitted. Require exact-head CI, independent review and maintainer approval before merge; confirm live field rendering and request contract after release. Revert scoped PR if intake regresses.
