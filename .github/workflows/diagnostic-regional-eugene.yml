@@ -1,0 +1,94 @@
+name: Read-only regional and Eugene browser QA
+on:
+  push:
+    branches: ['diagnostic/routing-consumers-1739-dec13']
+    paths: ['.github/workflows/diagnostic-regional-eugene.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - head: 903bd7069cc8e6433fde8ae3ca5a91092ced2e12
+            mode: washington
+            pages: 'washington-appliance-pickup'
+          - head: 5f01a9bc60a5761a1566ef9233a4e0c645553dc9
+            mode: southoc
+            pages: 'south-orange-county-appliance-pickup'
+          - head: 7cec6cb5e6f6ed89e598ccec34ff91f75014d663
+            mode: eugene
+            pages: 'eugene-refrigerator-pickup eugene-washer-dryer-pickup'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.head }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Verify targeted changes in actual Chromium
+        shell: python
+        env:
+          EXPECTED: ${{ matrix.head }}
+          PAGES: ${{ matrix.pages }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          import os, subprocess, threading
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==os.environ['EXPECTED']
+          class Quiet(SimpleHTTPRequestHandler):
+              def log_message(self,*args): pass
+          server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          base='http://127.0.0.1:'+str(server.server_port)
+          count=0
+          try:
+              with sync_playwright() as pw:
+                  browser=pw.chromium.launch()
+                  for slug in os.environ['PAGES'].split():
+                      for mobile in (False,True):
+                          ctx=browser.new_context(viewport={'width':390 if mobile else 1280,'height':844 if mobile else 900},service_workers='block')
+                          def intercept(route):
+                              if urlsplit(route.request.url).netloc==urlsplit(base).netloc:
+                                  route.continue_()
+                              else:
+                                  route.abort()
+                          ctx.route('**/*',intercept)
+                          page=ctx.new_page()
+                          page.goto(base+'/'+slug+'/',wait_until='domcontentloaded')
+                          form=page.locator('form[action*="formspree.io"]').first
+                          assert form.is_visible(),slug
+                          assert form.evaluate('(f)=>f.getBoundingClientRect().width <= window.innerWidth+1'),slug
+                          assert page.locator('link[rel="canonical"]').count()==1,slug
+                          mode=os.environ['MODE']
+                          if mode=='washington':
+                              links=page.locator('a[href="#request"]').filter(has_text='Washington regional appliance pickup')
+                              assert links.count()>=1,slug
+                              links.first.click()
+                              assert urlsplit(page.url).fragment=='request',slug
+                              assert page.locator('#request').count()==1,slug
+                          elif mode=='southoc':
+                              assert page.locator('main > section').first.get_attribute('id')=='request',slug
+                              assert 'Free Appliance Pickup & Removal' in page.title(),page.title()
+                          else:
+                              field=form.locator('select[name="stairs"]')
+                              assert field.count()==1 and field.is_visible(),slug
+                              assert field.evaluate('(e)=>e.required && e.value==="" && !e.checkValidity()'),slug
+                              field.select_option(index=1)
+                              assert field.evaluate('(e)=>e.checkValidity()'),slug
+                          count+=1
+                          print('PASS',slug,'mobile' if mobile else 'desktop',mode)
+                          ctx.close()
+                  browser.close()
+              print('PASS',count,'browser checks; no submissions; external traffic blocked')
+          finally:
+              server.shutdown()
+              server.server_close()
+          assert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()
