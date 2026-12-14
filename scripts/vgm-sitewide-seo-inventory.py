@@ -85,7 +85,8 @@ def pickup_intake_source_evidence(html):
                                'condition', 'source_page') if x not in names]
         if not any(x in names for x in ('photos_available', 'photo_method')):
             missing.append('photo_method/photos_available')
-        if not any(x in names for x in ('floor', 'location')):
+        # Existing regional forms also use access/access_level for pickup floor.
+        if not any(x in names for x in ('floor', 'location', 'access', 'access_level')):
             missing.append('floor/location')
         if 'stairs' not in names:
             missing.append('stairs')
@@ -121,6 +122,17 @@ assert pickup_intake_source_evidence(
     '<form action="https://formspree.io/f/mvzeapzd" method="post">'
     '<input name="phone"></form>'
 )['post']
+# Existing pickup-floor aliases must not be reported as missing; stairs remain separate.
+for field_name in ('floor', 'location', 'access', 'access_level'):
+    sample = ('<form action="https://formspree.io/f/mvzeapzd" method="post">'
+              '<select name="' + field_name + '"><option>Ground level</option></select></form>')
+    evidence = pickup_intake_source_evidence(sample)
+    assert 'floor/location' not in evidence['missing_fields']
+    assert 'stairs' in evidence['missing_fields']
+assert 'floor/location' in pickup_intake_source_evidence(
+    '<form action="https://formspree.io/f/mvzeapzd" method="post">'
+    '<select name="stairs"></select></form>'
+)['missing_fields']
 assert local_request_link('/city/#request')
 assert not local_request_link('//example.org/city/#request')
 assert has_native_request_target('<section id="request"></section>')
