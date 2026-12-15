@@ -201,17 +201,12 @@
     "match_runner_up_gap": 77.85
   },
   "/newport-beach-washer-dryer-pickup/": {
-    "src": "assets/laundry/original-user-heroes/Screenshot_20260814_233429_Gallery.jpg",
-    "alt": "Real washer and dryer set provided for Newport Beach pickup service",
-    "source_status": "original-full-resolution-recovered",
-    "original_width": 1080,
-    "original_height": 2400,
-    "original_size_bytes": 440307,
-    "original_sha256": "20d9d7ed3ec2ef5b997a2106b278cd118e0eec1affd304c9bb22a86cf4f60a7a",
-    "recovered_from_set": 33,
-    "recovered_phone_filename": "1000262425(2).jpg",
-    "match_phash_distance": 2,
-    "match_runner_up_gap": 123.85
+    "src": "assets/laundry/original-user-heroes/IMG-20241117-WA0018.jpg",
+    "alt": "White LG front-loading washer and dryer stacked outdoors; representative appliance photo",
+    "source_status": "original-full-resolution",
+    "original_filename": "IMG-20241117-WA0018.jpg",
+    "original_width": 1200,
+    "original_height": 1600
   },
   "/anaheim-hills-washer-dryer-pickup/": {
     "src": "assets/laundry/original-user-heroes/IMG-20230603-WA0032-2.jpg",
@@ -338,16 +333,12 @@
     "manual_assignment": true
   },
   "/laguna-beach-washer-dryer-pickup/": {
-    "src": "assets/laundry/original-user-heroes/1000260608(2).jpg",
-    "alt": "Real washer and dryer set provided for Laguna Beach pickup service",
-    "source_status": "original-full-resolution-manual-direct-upload",
-    "original_width": 691,
-    "original_height": 1536,
-    "original_size_bytes": 119994,
-    "original_sha256": "f7bc5a95d7be975211bce3e7eabae50371e0a552245821b996737b8347596e46",
-    "recovered_from_set": 34,
-    "recovered_phone_filename": "1000260608(2).jpg",
-    "manual_assignment": true
+    "src": "assets/laundry/original-user-heroes/IMG-20240504-WA0024.jpg",
+    "alt": "White Kenmore Elite front-loading washer and dryer stacked in a garage; representative appliance photo",
+    "source_status": "original-full-resolution",
+    "original_filename": "IMG-20240504-WA0024.jpg",
+    "original_width": 1200,
+    "original_height": 1600
   },
   "/dana-point-washer-dryer-pickup/": {
     "src": "assets/laundry/original-user-heroes/1000261196(3).jpg",
