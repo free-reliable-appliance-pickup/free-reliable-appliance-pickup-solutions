@@ -1,0 +1,115 @@
+name: Isolated Orange County 23-page pinned browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/isolated-oc-23-pinned-pages-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ref: 6289a75df281d405d9d6c8e81d9cd946dabf1f50
+            pages: los-alamitos-washer-dryer-pickup,seal-beach-washer-dryer-pickup
+            kind: forms
+          - ref: 2e1ce7c7bf24a662071bf56f70a45c34be11c340
+            pages: south-orange-county-washer-dryer-pickup
+            kind: community
+          - ref: c4d6df675ab4e159266727f20f9623c9f757d16c
+            pages: laguna-beach-washer-dryer-pickup
+            kind: IMG-20240504-WA0024.jpg
+          - ref: b2539ff0e3f1cfe7f43246493d8257088652917b
+            pages: newport-beach-washer-dryer-pickup
+            kind: IMG-20241117-WA0018.jpg
+          - ref: 116d8191a430d88b70c51ddf81b3e39a542bff85
+            pages: dana-point-appliance-pickup,laguna-beach-appliance-pickup,laguna-hills-appliance-pickup,south-orange-county-appliance-pickup,trabuco-canyon-appliance-pickup
+            kind: forms
+          - ref: 26f6d10b9311b091350d076c7fc11100e0be776f
+            pages: laguna-niguel-appliance-pickup,rancho-santa-margarita-appliance-pickup,san-clemente-appliance-pickup,san-juan-capistrano-appliance-pickup
+            kind: forms
+          - ref: 1872a8db22ecbe21cc7dd0169ddab94d8dc18e55
+            pages: seal-beach-appliance-pickup
+            kind: forms
+          - ref: d88bd1d37c16f1c1497be4c5ac75e9592979f5c6
+            pages: anaheim-hills-washer-dryer-pickup,brea-washer-dryer-pickup,fullerton-washer-dryer-pickup,huntington-beach-washer-dryer-pickup,placentia-washer-dryer-pickup,tustin-washer-dryer-pickup,villa-park-washer-dryer-pickup,yorba-linda-washer-dryer-pickup
+            kind: forms
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Test pinned pages locally without submissions
+        env:
+          EXPECTED_SHA: ${{ matrix.ref }}
+          TARGET_PAGES: ${{ matrix.pages }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          python - <<'PY'
+          import http.server, threading, subprocess, os, json
+          from playwright.sync_api import sync_playwright
+          sha = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert sha == os.environ['EXPECTED_SHA']
+          server = http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          origin = f'http://127.0.0.1:{server.server_port}'
+          kind = os.environ['KIND']
+          failures = []
+          count = 0
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for slug in os.environ['TARGET_PAGES'].split(','):
+                  for width in (360,390,1280):
+                      page=browser.new_page(viewport={'width':width,'height':900},is_mobile=width<500,has_touch=width<500)
+                      try:
+                          page.route('**/*',lambda route: route.continue_() if route.request.method in ('GET','HEAD') and route.request.url.startswith(origin+'/') else route.abort())
+                          page.add_init_script("document.addEventListener('submit', e => e.preventDefault(), true)")
+                          response=page.goto(origin+'/'+slug+'/',wait_until='load',timeout=30000)
+                          form=page.locator('form').first
+                          form.scroll_into_view_if_needed()
+                          details=page.evaluate("""kind => {
+                            const f=document.querySelector('form');
+                            const link=f.elements.namedItem('photo_link') || f.querySelector('input[type=url]');
+                            const fits=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1};
+                            const submit=f.querySelector('button[type=submit],input[type=submit],button:not([type])');
+                            const result={formFit:fits(f),submitFit:fits(submit),viewportFit:document.documentElement.scrollWidth<=innerWidth+1,endpointHTTPS:f.action.startsWith('https://'),viewport:innerWidth};
+                            if(kind==='forms'||kind==='community'){
+                              result.photoInstructions=/before submitting/i.test(f.innerText)&&/after submitting/i.test(f.innerText);
+                              result.photoLinkOptional=!!link&&!link.required&&fits(link);
+                              if(link){link.value='not-a-url';result.invalidLinkRejected=!link.checkValidity();link.value='https://example.com/photo';result.validLinkAccepted=link.checkValidity();link.value='';}
+                            }
+                            if(kind==='community'){
+                              const c=f.elements.namedItem('community');
+                              result.otherCommunity=!!c&&[...c.options].some(o=>/other/i.test(o.text));
+                              result.addressRequired=!!f.elements.namedItem('address')?.required;
+                              result.zipRequired=!!f.elements.namedItem('zip')?.required;
+                            }
+                            if(kind.endsWith('.jpg')){
+                              const img=[...document.images].find(i=>(i.currentSrc||i.src).includes(kind));
+                              result.expectedImage=!!img;
+                              result.imageLoaded=!!img&&img.complete&&img.naturalWidth>0&&img.naturalHeight>0;
+                              result.imageFits=!!img&&fits(img);
+                            }
+                            return result;
+                          }""",kind)
+                          count+=1
+                          print(json.dumps({'sha':sha,'page':slug,'width':width,'http':response.status,**details}),flush=True)
+                          if response.status!=200 or details['viewport']!=width or not all(v for k,v in details.items() if k!='viewport'):
+                              failures.append((slug,width,details))
+                      except Exception as exc:
+                          failures.append((slug,width,str(exc)))
+                          print(json.dumps({'page':slug,'width':width,'error':str(exc)}),flush=True)
+                      finally:
+                          page.close()
+              browser.close()
+          server.shutdown()
+          assert count==3*len(os.environ['TARGET_PAGES'].split(',')), f'Inspected {count} cases'
+          assert not failures, f'Failed cases: {failures}'
+          PY
