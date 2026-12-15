@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-14 — North/coastal Orange County laundry photo instructions (staged)
+
+- Huntington Beach, Anaheim Hills and Brea existing laundry intake forms: clarify that the optional photo link must be entered before submission, or photos texted to the existing pickup contact afterward. Verified technical wording correction, medium-risk intake scope, not a ranking experiment. Exact reverse replacement verified on each HTML file; all existing fields, endpoints, phone, imagery, metadata, routing, coverage and sitemap preserved. No live lead sent. Require exact-head checks, independent review, rendered QA and owner approval; verify public wording after release. Rollback: revert the three sentences and this log entry. Status: staged, not merged.
+
 ## 2026-12-14 — Four remaining South Orange County city photo intake repairs (staged)
 
 - Baseline `b9a9a41d97ddb576afe046632d33552aa6969402`: Dana Point, Laguna Hills, Laguna Beach and Trabuco Canyon existing general pickup forms lack a structured photo availability control. Medium-risk verified technical intake correction, not a ranking experiment. Reuse the merged #1735 photo status, optional link and existing 909-375-6685 SMS handoff; no new service promises, no endpoint, SEO, link, sitemap, image or other existing form field changes. Exact reverse insertion verified on four files; no live lead submitted. Before release: exact-head CI, independent review, rendered mobile/desktop inspection and explicit owner approval; verify public fields after deployment and controlled receipt with owner when feasible. Rollback: revert only the four insertions and corresponding log entry if intake regresses. South Orange County regional form overlaps #1729 and is deferred to separate reconciliation. Status: staged, not merged.
