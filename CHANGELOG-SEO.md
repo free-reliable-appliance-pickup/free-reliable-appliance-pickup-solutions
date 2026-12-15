@@ -712,3 +712,8 @@ Next action / no-revisit-before:
 ## 2026-12-15 — Westminster California laundry cross-state customer navigation (staged)
 
 - Baseline `4146c07b580cc06c1e3db1c3a624c80c0529310a`; `/westminster-ca-washer-dryer-pickup/` has a generic all-appliance CTA linking to the Colorado city page rather than its California counterpart. Correct that one href to `/westminster-ca-appliance-pickup/` (existing indexable self-canonical California page); keep the explicitly labeled Colorado alternate link. Exact reverse replacement verified. No title, copy, form, endpoint, image, indexability, canonical, sitemap, coverage or routing logic changes. Bounded technical customer-navigation correction, not a new ranking experiment. Require exact-head relevant checks, independent review and explicit owner approval; scoped revert if regression. No production claim.
+
+
+## 2026-12-15 — Anaheim Hills and Tustin laundry location intake (staged)
+
+- Baseline `68cbd3dbeb59e50b0eb065742fb0f56ef8ae2818`. Native ZIP pattern/length absent on Anaheim Hills laundry; hidden fixed city on Tustin laundry prevents confirming actual pickup city. Add five-digit native constraint to Anaheim Hills and one editable required prefilled city after Tustin pickup address (remove hidden duplicate). Exact reverse validation passed; preserve endpoint, source, routing script, metadata, page copy, images, canonical, coverage and all other fields. Bounded technical intake correction; no state expansion or new ranking experiment. Require exact-head checks, independent Codex, isolated mobile browser QA without real submissions, owner approval and live verification. Controlled receipt remains separate.
