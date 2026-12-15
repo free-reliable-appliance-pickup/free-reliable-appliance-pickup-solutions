@@ -717,3 +717,8 @@ Next action / no-revisit-before:
 ## 2026-12-15 — Anaheim Hills and Tustin laundry location intake (staged)
 
 - Baseline `68cbd3dbeb59e50b0eb065742fb0f56ef8ae2818`. Native ZIP pattern/length absent on Anaheim Hills laundry; hidden fixed city on Tustin laundry prevents confirming actual pickup city. Add five-digit native constraint to Anaheim Hills and one editable required prefilled city after Tustin pickup address (remove hidden duplicate). Exact reverse validation passed; preserve endpoint, source, routing script, metadata, page copy, images, canonical, coverage and all other fields. Bounded technical intake correction; no state expansion or new ranking experiment. Require exact-head checks, independent Codex, isolated mobile browser QA without real submissions, owner approval and live verification. Controlled receipt remains separate.
+
+
+## 2026-12-15 — Eight Orange County location intake corrections (staged)
+
+- Baseline `1d08333449efdbd5a27270342fbb043e3cdd5673`; five existing laundry forms (Placentia, Cypress, La Habra, Buena Park, Stanton) have fixed hidden cities; replace each with one editable required prefilled city after pickup address. South Orange County general/laundry and La Palma laundry lack native ZIP validation; apply existing five-digit contract. Preserve regional community selector, all other fields, endpoint, routing, titles, content, images, canonical, sitemap and eligibility. Exact reverse replacement on all eight pages. Technical intake correction only; separate La Palma full intake audit remains open. Require exact-head CI, independent review, rendered browser QA and owner approval; revert scoped commit if needed. No real submission or ranking claim.
