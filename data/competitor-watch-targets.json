@@ -288,6 +288,46 @@
       "url": "https://www.takemyappliance.com/locations/southern-california/san-marino",
       "our_path": "san-marino-appliance-pickup/index.html",
       "priority": "critical"
+    },
+    {
+      "id": "tma-orange-county",
+      "competitor": "TakeMyAppliance",
+      "market": "Orange County, CA",
+      "url": "https://www.takemyappliance.com/locations/southern-california/county/orange-county",
+      "our_path": "orange-county-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "tma-mission-viejo",
+      "competitor": "TakeMyAppliance",
+      "market": "Mission Viejo, CA",
+      "url": "https://www.takemyappliance.com/locations/southern-california/mission-viejo",
+      "our_path": "mission-viejo-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "tma-irvine",
+      "competitor": "TakeMyAppliance",
+      "market": "Irvine, CA",
+      "url": "https://www.takemyappliance.com/locations/southern-california/irvine",
+      "our_path": "irvine-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "tma-costa-mesa",
+      "competitor": "TakeMyAppliance",
+      "market": "Costa Mesa, CA",
+      "url": "https://www.takemyappliance.com/locations/southern-california/costa-mesa",
+      "our_path": "costa-mesa-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "ffar-south-orange-county",
+      "competitor": "FastFreeApplianceRemoval",
+      "market": "South Orange County, CA",
+      "url": "https://www.fastfreeapplianceremoval.com/southern-orange-county-california.html",
+      "our_path": "south-orange-county-appliance-pickup/index.html",
+      "priority": "critical"
     }
   ]
 }
