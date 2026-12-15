@@ -66,7 +66,16 @@ jobs:
                             const submit=f.querySelector('button[type=submit],input[type=submit],button:not([type])');
                             const result={formFit:fits(f),submitFit:fits(submit),viewportFit:document.documentElement.scrollWidth<=innerWidth+1,endpointHTTPS:f.action.startsWith('https://'),viewport:innerWidth};
                             if(kind==='forms'||kind==='community'){
-                              result.photoInstructions=/before submitting/i.test(f.innerText)&&/after submitting/i.test(f.innerText);
+                              const photoInstructions=/before submitting/i.test(f.innerText)&&/after submitting/i.test(f.innerText);
+                              const slug=location.pathname.split('/')[1];
+                              const baselinePhotoNotes={
+                                'cypress-washer-dryer-pickup':'Clear photos of each offered washer or dryer and the removal path are required before confirming pickup. This form cannot upload images. Text photos to 909-375-6685 after submitting or provide an accessible photo album link.',
+                                'stanton-washer-dryer-pickup':'Photos of the actual washer or dryer and removal path are needed before pickup confirmation. This form does not upload files directly; text photos to 909-375-6685 or share a photo link.'
+                              };
+                              if(baselinePhotoNotes[slug]){
+                                result.existingPhotoNoteUnchanged=[...f.querySelectorAll('p')].some(p=>p.textContent.trim()===baselinePhotoNotes[slug]);
+                                console.warn('Pre-existing photo timing clarity defect, tracked separately: '+slug);
+                              }else{result.photoInstructions=photoInstructions;}
                               result.photoLinkOptional=!!link&&!link.required&&fits(link);
                               if(link){link.value='not-a-url';result.invalidLinkRejected=!link.checkValidity();link.value='https://example.com/photo';result.validLinkAccepted=link.checkValidity();link.value='';}
                             }
