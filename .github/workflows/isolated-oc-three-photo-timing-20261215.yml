@@ -87,8 +87,11 @@ jobs:
                             result.uniqueCity=f.querySelectorAll('[name=city]').length===1;
                             const isLaHabra=location.pathname.includes('/la-habra-');
                             result.cityField=!!city&&city.value===expectedCity&&(isLaHabra?city.type==='hidden':city.required&&!city.readOnly&&city.type!=='hidden'&&fits(city));
-                            const sms=f.querySelector('a[href="sms:+19093756685"]');
-                            result.photoSms=!!sms&&sms.textContent.trim()==='909-375-6685';
+                            const smsLinks=[...f.querySelectorAll('a[href^="sms:"]')];
+                            const guidance=smsLinks.filter(a=>a.closest('p')&&/before submitting/i.test(a.closest('p').innerText)&&/after submitting/i.test(a.closest('p').innerText));
+                            result.photoSms=guidance.length===1&&guidance[0].getAttribute('href')==='sms:+19093756685'&&guidance[0].textContent.trim()==='909-375-6685';
+                            result.allFormSmsDestinations=smsLinks.length>=2&&smsLinks.every(a=>a.getAttribute('href')==='sms:+19093756685');
+                            result.dynamicPhotoSms=smsLinks.some(a=>a.classList.contains('site-photo-text-button')&&/909-375-6685/.test(a.textContent));
                             if(isLaHabra){
                               const paid=f.elements.namedItem('paid_removal_preference');
                               result.paidOptional=!!paid&&!paid.required&&paid.value===''&&[...paid.options].some(o=>o.value==='free_only')&&[...paid.options].some(o=>o.value==='quote_ok');
