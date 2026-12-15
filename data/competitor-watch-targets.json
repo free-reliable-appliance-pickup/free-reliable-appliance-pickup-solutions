@@ -328,6 +328,46 @@
       "url": "https://www.fastfreeapplianceremoval.com/southern-orange-county-california.html",
       "our_path": "south-orange-county-appliance-pickup/index.html",
       "priority": "critical"
+    },
+    {
+      "id": "tma-huntington-beach",
+      "competitor": "TakeMyAppliance",
+      "market": "Huntington Beach, CA",
+      "url": "https://www.takemyappliance.com/locations/southern-california/huntington-beach",
+      "our_path": "huntington-beach-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "tma-yorba-linda",
+      "competitor": "TakeMyAppliance",
+      "market": "Yorba Linda, CA",
+      "url": "https://www.takemyappliance.com/locations/southern-california/yorba-linda",
+      "our_path": "yorba-linda-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "tma-newport-beach",
+      "competitor": "TakeMyAppliance",
+      "market": "Newport Beach, CA",
+      "url": "https://www.takemyappliance.com/locations/southern-california/newport-beach",
+      "our_path": "newport-beach-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "ffar-north-orange-county",
+      "competitor": "FastFreeApplianceRemoval",
+      "market": "North Orange County, CA",
+      "url": "https://www.fastfreeapplianceremoval.com/orange-county-california.html",
+      "our_path": "anaheim-appliance-pickup/index.html",
+      "priority": "critical"
+    },
+    {
+      "id": "ffar-long-beach",
+      "competitor": "FastFreeApplianceRemoval",
+      "market": "Long Beach, CA",
+      "url": "https://www.fastfreeapplianceremoval.com/long-beach-california.html",
+      "our_path": "long-beach-appliance-pickup/index.html",
+      "priority": "critical"
     }
   ]
 }
