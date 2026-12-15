@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-14 — Four additional South Orange County photo instructions (staged)
+
+- Exact main-source inspection at dbf80c870d7639f1f789f7d876900403477be878 found the same photo-sharing instruction defect as #1750 on Laguna Niguel, San Clemente, San Juan Capistrano and Rancho Santa Margarita general pickup forms. Change one sentence per form: optional link before submission or SMS afterward. Exact reverse replacement verified on four pages. No changes to fields, endpoint, phone, image, title, canonical, links, eligibility or content outside forms; no SEO experiment or live submission. Require exact-head checks, independent review, rendered QA and explicit maintainer approval. Rollback by reverting scoped changes. Not merged; no search or lead impact measured.
+
 ## 2026-12-14 — Four remaining South Orange County city photo intake repairs (staged)
 
 - Baseline `b9a9a41d97ddb576afe046632d33552aa6969402`: Dana Point, Laguna Hills, Laguna Beach and Trabuco Canyon existing general pickup forms lack a structured photo availability control. Medium-risk verified technical intake correction, not a ranking experiment. Reuse the merged #1735 photo status, optional link and existing 909-375-6685 SMS handoff; no new service promises, no endpoint, SEO, link, sitemap, image or other existing form field changes. Exact reverse insertion verified on four files; no live lead submitted. Before release: exact-head CI, independent review, rendered mobile/desktop inspection and explicit owner approval; verify public fields after deployment and controlled receipt with owner when feasible. Rollback: revert only the four insertions and corresponding log entry if intake regresses. South Orange County regional form overlaps #1729 and is deferred to separate reconciliation. Status: staged, not merged.
