@@ -722,3 +722,8 @@ Next action / no-revisit-before:
 ## 2026-12-15 — Six Orange County location intake corrections (staged)
 
 - Baseline `1d08333449efdbd5a27270342fbb043e3cdd5673`; three existing laundry forms (Placentia, Cypress, Stanton) have fixed hidden cities; replace each with one editable required prefilled city after pickup address. South Orange County general/laundry and La Palma laundry lack native ZIP validation; apply existing five-digit contract. La Habra and Buena Park excluded after static paid-quote attribution check failed; preserve original forms and investigate separately without weakening checks. Preserve regional community selector, all other fields, endpoint, routing, titles, content, images, canonical, sitemap and eligibility. Exact reverse replacements verified on remaining six pages. Technical intake correction only; separate La Palma full intake audit remains open. Require exact-head CI, independent review, rendered browser QA and owner approval; revert scoped commit if needed. No real submission or ranking claim.
+
+
+## 2026-12-15 — Three Orange County photo timing notes (staged)
+
+- Follow-up #1777; baseline `cfbaeb8bf7e2617ab0af77c124df871712033149`. Cypress, Stanton and La Habra laundry forms retain their existing photo-plan options and optional URL field. Clarify album link before submission or text photos after submission; existing 909-375-6685, photo requirement before confirmation, no direct upload. Preserve all other content, fields, consent, static city tags, endpoint, routing, titles, images, canonical and sitemaps. Exact reverse replacements pass. Narrow operational guidance, not a ranking experiment. Require CI, independent review, rendered QA and exact-head owner approval. Rollback by scoped revert; no live receipt tested.
