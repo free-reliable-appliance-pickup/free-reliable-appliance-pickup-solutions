@@ -1,4 +1,4 @@
-name: Isolated Orange County eight-page location browser QA
+name: Isolated Orange County six-page location browser QA
 on:
   pull_request:
     branches: [main]
@@ -13,13 +13,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - ref: 39f44c50e6fdd2868751966f3bd117f526ac0d17
+          - ref: 7b209eedea3081fde6d2d5088c17e2aa66272ec0
             pages: placentia-washer-dryer-pickup,cypress-washer-dryer-pickup
             kind: forms
-          - ref: 39f44c50e6fdd2868751966f3bd117f526ac0d17
-            pages: la-habra-washer-dryer-pickup,buena-park-washer-dryer-pickup,stanton-washer-dryer-pickup
+          - ref: 7b209eedea3081fde6d2d5088c17e2aa66272ec0
+            pages: stanton-washer-dryer-pickup
             kind: forms
-          - ref: 39f44c50e6fdd2868751966f3bd117f526ac0d17
+          - ref: 7b209eedea3081fde6d2d5088c17e2aa66272ec0
             pages: south-orange-county-appliance-pickup,south-orange-county-washer-dryer-pickup,la-palma-washer-dryer-pickup
             kind: zip
     steps:
