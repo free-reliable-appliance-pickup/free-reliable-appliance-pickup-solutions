@@ -707,3 +707,8 @@ Next action / no-revisit-before:
 ## 2026-12-15 — Coastal general appliance representative social-image descriptions (staged)
 
 - Baseline `7b5e6da03f5dc995eba2e263fd5923a284c26dca`. Newport Beach and Laguna Beach general appliance pages only: align `og:image:alt` with existing descriptive representative-photo hero alt. Prior Laguna Beach social metadata claimed local pickup provenance not established by the representative image; Newport Beach social metadata described a different selection of appliances. No visible content, titles, H1, image URLs, forms, phone, canonicals, robots, schema, sitemaps, routing or service-area changes. Both exact reverse replacements verified. Factual metadata correction, not a discretionary ranking experiment. Require applicable exact-head CI, independent review and explicit owner approval before merging. Rollback by scoped revert. No production deployment, indexing or ranking claim.
+
+
+## 2026-12-15 — Westminster California laundry cross-state customer navigation (staged)
+
+- Baseline `4146c07b580cc06c1e3db1c3a624c80c0529310a`; `/westminster-ca-washer-dryer-pickup/` has a generic all-appliance CTA linking to the Colorado city page rather than its California counterpart. Correct that one href to `/westminster-ca-appliance-pickup/` (existing indexable self-canonical California page); keep the explicitly labeled Colorado alternate link. Exact reverse replacement verified. No title, copy, form, endpoint, image, indexability, canonical, sitemap, coverage or routing logic changes. Bounded technical customer-navigation correction, not a new ranking experiment. Require exact-head relevant checks, independent review and explicit owner approval; scoped revert if regression. No production claim.
