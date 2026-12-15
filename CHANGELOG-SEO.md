@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-15 — South Orange County representative image metadata accuracy (draft)
+
+- Correct only `og:image:alt` on `/south-orange-county-appliance-pickup/` to match the existing visible representative-photo alternative text, rather than claiming the reused Fontana-named image documents South Orange County work. No change to image URLs, imagery, titles, visible body, forms, canonical, robots, sitemap or routing. Exact reverse replacement verified; Mission Viejo and Lake Forest pages unchanged. Factual metadata correction, not a ranking experiment. Require independent review, applicable exact-head checks and owner release approval; scoped revert restores prior text. No ranking impact claim.
+
 ## 2026-12-15 — Coastal laundry hero reconciliation (draft; owner approval pending)
 
 - Baseline `1aff9fab5bd084034480dab01f3a957bd286797c`; issue #1744, supersedes image proposals #1748 and #1749 if approved. Latest main HTML blobs match their original base and proposed form blocks are byte-identical. Propose existing owner-collection 1200 × 1600 representative photographs: Laguna Beach Kenmore Elite `IMG-20240504-WA0024.jpg`; Newport Beach LG `IMG-20241117-WA0018.jpg`. Preserve existing image files and all non-image SEO content, routing, forms and URLs. Reconcile only the two corresponding proposed manual hero assignments and image sitemap records; previous manifest provenance belongs to the replaced photos and must not be transferred. This draft does not establish owner approval. Before release: explicit approval of both exact photo assignments and head, independent review, fresh CI including manual hero verification where applicable, fresh rendered mobile/desktop QA, public verification. Scoped revert restores prior manifest, sitemap and pages. No ranking or lead claims.
