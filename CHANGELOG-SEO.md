@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-14 — Five North Orange County laundry photo instructions (staged)
+
+- Yorba Linda, Villa Park, Tustin, Placentia and Fullerton existing laundry request forms: clarify that an optional accessible photo album link belongs in the form before submission, or customers may text photos to the existing 909-375-6685 afterward. Verified technical intake wording correction, not a ranking experiment. Exact reverse replacement passed on all five HTML files, preserving SMS link, all existing fields, endpoint, SEO metadata, canonical, images, coverage and sitemap. No live test lead sent. Require exact-head CI, independent review, rendered QA and explicit owner approval before release. Rollback: revert the five sentences and log entry; verify public wording after deployment. Status: staged, not merged.
+
 ## 2026-12-14 — Four remaining South Orange County city photo intake repairs (staged)
 
 - Baseline `b9a9a41d97ddb576afe046632d33552aa6969402`: Dana Point, Laguna Hills, Laguna Beach and Trabuco Canyon existing general pickup forms lack a structured photo availability control. Medium-risk verified technical intake correction, not a ranking experiment. Reuse the merged #1735 photo status, optional link and existing 909-375-6685 SMS handoff; no new service promises, no endpoint, SEO, link, sitemap, image or other existing form field changes. Exact reverse insertion verified on four files; no live lead submitted. Before release: exact-head CI, independent review, rendered mobile/desktop inspection and explicit owner approval; verify public fields after deployment and controlled receipt with owner when feasible. Rollback: revert only the four insertions and corresponding log entry if intake regresses. South Orange County regional form overlaps #1729 and is deferred to separate reconciliation. Status: staged, not merged.
