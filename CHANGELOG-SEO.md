@@ -727,3 +727,8 @@ Next action / no-revisit-before:
 ## 2026-12-15 — Three Orange County photo timing notes (staged)
 
 - Follow-up #1777; baseline `cfbaeb8bf7e2617ab0af77c124df871712033149`. Cypress, Stanton and La Habra laundry forms retain their existing photo-plan options and optional URL field. Clarify album link before submission or text photos after submission; existing 909-375-6685, photo requirement before confirmation, no direct upload. Preserve all other content, fields, consent, static city tags, endpoint, routing, titles, images, canonical and sitemaps. Exact reverse replacements pass. Narrow operational guidance, not a ranking experiment. Require CI, independent review, rendered QA and exact-head owner approval. Rollback by scoped revert; no live receipt tested.
+
+
+## 2026-12-15 — La Palma laundry intake completion (staged)
+
+- Follow-up #1777; baseline `a9958c2fadf9839c827e62128dbcaab929b76f82`. Existing La Palma laundry form has no static city/service, structured location/stairs or photo plan/link; existing native ZIP correction remains. Insert the released Cypress field contract, with editable required city prefilled La Palma, service attribution, location and stairs required, photo plan with not-ready option, optional album URL and same 909-375-6685 SMS timing disclosure. All original controls, endpoint, routing, metadata, body outside form, images, canonical, sitemap and conditional pickup language preserved; exact reverse removal reproduces source. Technical intake exception; no route promise or experiment change. Require exact-head CI, independent review, isolated browser QA and explicit owner approval; scoped revert. No actual receipt or rank claim.
