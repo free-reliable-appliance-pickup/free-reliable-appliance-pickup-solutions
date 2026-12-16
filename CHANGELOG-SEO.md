@@ -788,3 +788,8 @@ Next action / no-revisit-before:
 ## 2026-12-16 — Orange County historical experiment evidence review (staged)
 
 - Record two completed reviews in the existing registry only: county-hub parity (improved observed ownership, sparse noncausal sample), Garden Grove laundry context link (inconclusive; retain link). Exact baseline reconfirmed in GSC via Windsor.ai. No public HTML, title, image, link, indexability, form, or coverage changes. Do not close the California-wide anti-template experiment on this county-only evidence or shorten the county laundry directory pilot's Dec 31 gate. No ranking guarantee or new indexable route approved. Rollback via scoped revert; require registry guard, exact-head CI and independent review. Existing registry edits in other PRs must be reconciled before release.
+
+
+## 2026-12-16 — Newport Beach municipal bulky-item allowance clarification (staged)
+
+- Two official city pages disagree on the annual residential bulky-item pickup allowance: Additional Waste Services says up to five; Trash & Recycling overview says four. Sources checked Dec 16: https://www.newportbeachca.gov/government/departments/public-works/municipal-operations/trash-recycling/additional-waste-services and https://www.newportbeachca.gov/government/departments/municipal-operations/trash-recycling. Clarify the discrepancy on existing Newport Beach general and laundry pages; advise customers to confirm their current allowance with CR&R. Preserve links, titles, forms, photos, canonicals, FAQ schema and our own qualification policy. Factual accuracy correction, not a ranking experiment. Exact reverse text verification passed; require scope checks, CI, independent review and approval. No production changes yet.
