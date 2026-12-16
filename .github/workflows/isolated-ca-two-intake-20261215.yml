@@ -1,0 +1,88 @@
+name: Isolated California two intake forms browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/isolated-ca-two-intake-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pages:
+          - city-of-industry-washer-dryer-pickup
+          - san-gabriel-inland-empire-appliance-pickup
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fa0795785b0e76b1991cdc54f74388dc98c346be
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Test exact pinned pages without any submission
+        env:
+          TARGET_PAGES: ${{ matrix.pages }}
+          EXPECTED_SHA: fa0795785b0e76b1991cdc54f74388dc98c346be
+        run: |
+          python - <<'PY'
+          import http.server, threading, subprocess, os, json
+          from playwright.sync_api import sync_playwright
+          sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert sha==os.environ['EXPECTED_SHA']
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}'
+          pages=os.environ['TARGET_PAGES'].split(',')
+          failures=[]
+          count=0
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for slug in pages:
+                  for width in (360,390,1280):
+                      page=browser.new_page(viewport={'width':width,'height':900},is_mobile=width<500,has_touch=width<500)
+                      try:
+                          page.route('**/*',lambda r:r.continue_() if r.request.method in ('GET','HEAD') and r.request.url.startswith(origin+'/') else r.abort())
+                          page.add_init_script("document.addEventListener('submit', e=>e.preventDefault(), true)")
+                          response=page.goto(origin+'/'+slug+'/',wait_until='load',timeout=30000)
+                          page.locator('form').first.scroll_into_view_if_needed()
+                          result=page.evaluate("""slug=>{
+                            const f=document.querySelector('form'),get=n=>f.elements.namedItem(n);
+                            const fits=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1};
+                            const photo=get('photos_available'),link=get('photo_link'),paid=get('paid_removal_preference');
+                            const cityPage=slug==='city-of-industry-washer-dryer-pickup',zip=get('zip'),city=get('city');
+                            const guidance=[...f.querySelectorAll('p')].filter(p=>/before submitting/i.test(p.innerText)&&/after submitting/i.test(p.innerText)),sms=[...f.querySelectorAll('a[href^="sms:"]')];
+                            const r={formFit:fits(f),submitFit:fits(f.querySelector('button[type=submit],input[type=submit]')),viewportFit:document.documentElement.scrollWidth<=innerWidth+1,
+                              endpoint:f.getAttribute('action')==='https://formspree.io/f/mvzeapzd'&&f.method==='post',
+                              source:get('source_page')?.value===slug&&get('source_page')?.type==='hidden',
+                              city:!!city&&city.required&&fits(city)&&(!cityPage||city.value==='City of Industry'),
+                              service:!cityPage||get('service')?.value==='Washer and dryer pickup',
+                              zip:!!zip&&zip.required&&fits(zip)&&zip.pattern==='[0-9]{5}',
+                              existingFields:['name','phone','address','city','zip','appliance','condition','location','stairs','message'].every(n=>!!get(n)),
+                              access:['location','stairs'].every(n=>get(n)?.required&&fits(get(n))),
+                              photoRequired:!!photo&&f.querySelectorAll('[name=photos_available]').length===1&&photo.required&&fits(photo)&&photo.value===''&&!photo.checkValidity(),
+                              photoOptions:cityPage?['text_after','already_sent','share_link','not_ready'].every(v=>[...photo.options].some(o=>o.value===v)):[...photo.options].some(o=>/can share photos/i.test(o.text)),
+                              notReady:[...photo.options].some(o=>cityPage?o.value==='not_ready'&&/before pickup confirmation/i.test(o.text):/not ready/i.test(o.text)),
+                              linkOptional:!!link&&f.querySelectorAll('[name=photo_link]').length===1&&!link.required&&link.type==='url'&&fits(link),
+                              instructions:guidance.length===1&&/before submitting/i.test(guidance[0].innerText)&&/after submitting/i.test(guidance[0].innerText)&&/cannot upload images|does not upload photos/i.test(guidance[0].innerText),
+                              sms:sms.length>=1&&sms.every(a=>a.getAttribute('href')==='sms:+19093756685')&&guidance[0]?.querySelector('a')?.getAttribute('href')==='sms:+19093756685',
+                              paidOptional:!!paid&&!paid.required&&paid.value===''&&[...paid.options].some(o=>o.value==='free_only')&&[...paid.options].some(o=>o.value==='quote_ok')};
+                            zip.value='1234';r.shortZipRejected=!zip.checkValidity();zip.value='abcde';r.alphaZipRejected=!zip.checkValidity();zip.value='91746';r.validZipAccepted=zip.checkValidity();zip.value='';
+                            link.value='not-a-url';r.invalidLinkRejected=!link.checkValidity();link.value='https://example.com/photo';r.validLinkAccepted=link.checkValidity();link.value='';
+                            return r;
+                          }""",slug)
+                          count+=1
+                          print(json.dumps({'sha':sha,'page':slug,'width':width,'http':response.status,**result}),flush=True)
+                          if response.status!=200 or not all(result.values()):failures.append((slug,width,result))
+                      except Exception as exc:
+                          failures.append((slug,width,str(exc)))
+                      finally:
+                          page.close()
+              browser.close()
+          server.shutdown()
+          assert count==3*len(pages),f'Inspected {count} cases'
+          assert not failures,failures
+          PY
