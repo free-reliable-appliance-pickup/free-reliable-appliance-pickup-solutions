@@ -754,3 +754,8 @@ Next action / no-revisit-before:
 ## 2026-12-15 — Three Orange County optional photo link controls
 
 - Current general pickup forms for Orange County, Newport Beach and Costa Mesa lack a dedicated photo album URL despite requesting appliance photos. Add a single photo-sharing choice and optional URL field with truthful no-direct-upload guidance and existing 909-375-6685 SMS contact. Preserve existing choices/values, endpoint, routing, consent, eligibility, all markup outside the photo controls, metadata and indexability. Exact reverse transformation verified. Huntington Beach excluded because its customer-guidance experiment remains protected through December 19. No ranking experiment or new service area. Require exact-head CI, independent Codex review, rendered browser QA and explicit owner approval. No actual submission; scoped revert.
+
+
+## 2026-12-15 — Three west Orange County general intake repairs
+
+- Verified Seal Beach, Los Alamitos and La Palma general forms lack native five-digit ZIP constraints; Los Alamitos and La Palma also lack a dedicated optional photo link. Add ZIP attributes to existing inputs and reuse released photo-link guidance/choice on the two missing forms. Preserve hidden city attribution, all prior choices/values, routing, consent, endpoint, outside-form HTML, images, titles and indexing. Exact reverse transformations pass. Santa Ana and Huntington Beach remain untouched during active experiments. No new coverage or ranking experiment; require exact-head CI, independent Codex, isolated browser QA and owner approval. No live submission; scoped revert.
