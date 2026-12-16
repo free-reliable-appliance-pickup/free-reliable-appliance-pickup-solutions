@@ -14936,6 +14936,19 @@
         "/springfield-refrigerator-pickup/",
         "/springfield-stove-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Phoenix Valley ZIP validation parity",
+      "reason": "Six existing Glendale, Queen Creek and Buckeye appliance and laundry forms lack native five-digit ZIP constraints. Add pattern, minlength, maxlength, title, and numeric input/autocomplete where absent. Preserve all other source bytes, metadata, form actions, phone routing, eligibility, images, canonicals, sitemap and experiment records. Technical form-quality correction only; no new coverage or ranking claim.",
+      "pages": [
+        "/glendale-az-appliance-pickup/",
+        "/glendale-az-washer-dryer-pickup/",
+        "/queen-creek-appliance-pickup/",
+        "/queen-creek-washer-dryer-pickup/",
+        "/buckeye-appliance-pickup/",
+        "/buckeye-washer-dryer-pickup/"
+      ]
     }
   ]
 }
