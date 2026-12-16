@@ -737,3 +737,10 @@ Next action / no-revisit-before:
 ## 2026-12-15 — San Gabriel Valley seven laundry photo controls (reconciled candidate)
 
 - Supersedes stale conflicting PR #1737; baseline `eb0b61db7ef7fd9d00c79921855ccaf908dd20a7`. Verified seven existing forms (Avocado Heights, Irwindale, La Cañada Flintridge, San Gabriel, San Marino, Sierra Madre, South San Jose Hills) lack static photo plan and URL. Insert the released La Palma photo-sharing contract, including not-ready choice, before/after-submit wording and 909-375-6685 SMS; retain all original fields, endpoint, routing, consent, metadata, images and body outside this insertion. Exact reverse insertion passes for all seven. No discretionary ranking experiment or new coverage; require exact-head CI, independent Codex, isolated rendered QA and explicit owner approval. Scoped revert; no actual receipt or rank claim.
+
+
+## 2026-12-15 — Two California intake form corrections (reconciled candidate)
+
+- Reconcile stale #1703 against `96977aab8264608e52e09e6a8f4d19a9fc28a5ae`; current City of Industry laundry form lacks static city/service, native ZIP validation, dedicated access/photo inputs; current San Gabriel–Inland Empire regional general form lacks static source attribution, native ZIP validation and dedicated access/photo inputs. Reuse released La Palma and South Orange County form contracts respectively. Exact reverse replacement passes on both; preserve original endpoint, existing fields, routing, eligibility, image, metadata, indexability and URLs. No ranking experiment or new service area. Require exact-head CI, independent review, isolated browser QA and explicit owner approval. Scoped revert; no actual lead submission.
+
+- Technical exception for experiment `2026-11-29-sgv-ie-corridor-customer-consolidation`: freeze through January 3, 2027 remains unchanged. Only verified form/lead-intake defects corrected; no search-facing heading, copy, links, metadata, image or experiment-variable changes. Ranking baseline not required for this operational correction. Commit prefix required by existing guard; no guard or registry modification.
