@@ -15054,6 +15054,18 @@
         "/gold-canyon-washer-dryer-pickup/",
         "/glendale-az-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Tucson factual geography and laundry intake scope",
+      "reason": "Pima County official geography https://www.pima.gov/about-pima-county and https://www.pima.gov/living-in-pima-county identify Tucson as a Pima County municipality. Correct the hero county label on five existing Tucson guides. Limit the dedicated laundry form to washers, dryers, sets and multiple laundry appliances; other categories remain available on the existing general Tucson page. Preserve all remaining page bytes, request-only status, noindex, form endpoint, routing, canonical, metadata, privacy, photos and Arizona hub observation window. No service activation or rank claim.",
+      "pages": [
+        "/tucson-az-appliance-pickup/",
+        "/tucson-az-washer-dryer-pickup/",
+        "/tucson-az-refrigerator-pickup/",
+        "/tucson-az-freezer-pickup/",
+        "/tucson-az-stove-oven-pickup/"
+      ]
     }
   ]
 }
