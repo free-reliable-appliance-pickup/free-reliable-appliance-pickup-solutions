@@ -665,7 +665,11 @@
     "globe-az-washer-dryer-pickup/index.html",
     "globe-az-refrigerator-pickup/index.html",
     "globe-az-stove-oven-pickup/index.html",
-    "globe-az-freezer-pickup/index.html"
+    "globe-az-freezer-pickup/index.html",
+    "maricopa-county-az-appliance-pickup/index.html",
+    "maricopa-county-az-washer-dryer-pickup/index.html",
+    "pinal-county-az-appliance-pickup/index.html",
+    "pinal-county-az-washer-dryer-pickup/index.html"
   ],
   "preserved_existing_category_paths": [
     "phoenix-appliance-pickup/index.html",
@@ -710,5 +714,11 @@
     "guadalupe-az-washer-dryer-pickup/index.html"
   ],
   "category_matrix_size": 350,
-  "note": "Genuine existing Arizona indexed URLs preserved; new category routes use -az- to avoid another state, and remain noindex/follow excluded from sitemap pending verified operator, form receipt and owner release approval."
+  "note": "Genuine existing Arizona indexed URLs preserved; new category routes use -az- to avoid another state, and remain noindex/follow excluded from sitemap pending verified operator, form receipt and owner release approval.",
+  "county_request_paths": [
+    "maricopa-county-az-appliance-pickup/index.html",
+    "maricopa-county-az-washer-dryer-pickup/index.html",
+    "pinal-county-az-appliance-pickup/index.html",
+    "pinal-county-az-washer-dryer-pickup/index.html"
+  ]
 }
