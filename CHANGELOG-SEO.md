@@ -793,3 +793,8 @@ Next action / no-revisit-before:
 ## 2026-12-16 — Newport Beach municipal bulky-item allowance clarification (staged)
 
 - Two official city pages disagree on the annual residential bulky-item pickup allowance: Additional Waste Services says up to five; Trash & Recycling overview says four. Sources checked Dec 16: https://www.newportbeachca.gov/government/departments/public-works/municipal-operations/trash-recycling/additional-waste-services and https://www.newportbeachca.gov/government/departments/municipal-operations/trash-recycling. Clarify the discrepancy on existing Newport Beach general and laundry pages; advise customers to confirm their current allowance with CR&R. Preserve links, titles, forms, photos, canonicals, FAQ schema and our own qualification policy. Factual accuracy correction, not a ranking experiment. Exact reverse text verification passed; require scope checks, CI, independent review and approval. No production changes yet.
+
+
+## 2026-12-16 — South Orange County regional FAQ schema accuracy (staged)
+
+- Align FAQPage mainEntity with the visible four general appliance FAQs and three laundry FAQs on the two existing South Orange County regional pages. Phone answer uses exact visible text without HTML anchor. Preserve every other source byte, including titles, other schema, images, links, canonicals, forms and eligibility language. No countywide hub edits or changes to the protected county laundry experiment. Technical data accuracy only; no ranking or rich-result claim. Exact reverse checks passed. Require fresh CI, independent Codex, overlap reconciliation, explicit owner approval and live verification. Rollback scoped revert.
