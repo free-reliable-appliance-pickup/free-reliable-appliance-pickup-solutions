@@ -23,6 +23,54 @@
   },
   "experiments": [
     {
+      "id": "2026-12-16-phoenix-laundry-city-metro-navigation",
+      "market": "Phoenix AZ — washer and dryer pickup",
+      "hypothesis": "A direct city-to-regional laundry navigation link helps customers outside Phoenix choose the correct existing pickup request page and clarifies city versus metro intent without rewriting winning general pages.",
+      "pagesChanged": [
+        "/phoenix-washer-dryer-pickup/"
+      ],
+      "protectedOwners": [
+        "/phoenix-washer-dryer-pickup/",
+        "/phoenix-metro-washer-dryer-pickup/",
+        "/phoenix-appliance-pickup/"
+      ],
+      "lastChanged": "2026-12-16",
+      "baselinePeriod": {
+        "start": "2026-12-11",
+        "end": "2026-12-13"
+      },
+      "baseline": {
+        "source": "Finalized SMEPost Search Console free three-day Web data; no comparable longer period available.",
+        "cityLaundry": {
+          "impressions": 12,
+          "clicks": 1,
+          "position": 23
+        },
+        "query": {
+          "query": "free washer dryer pick up",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 56
+        },
+        "metroLaundry": "No reported page row; not evidence of deindexing.",
+        "cityGeneral": {
+          "impressions": 51,
+          "clicks": 2,
+          "position": 13
+        },
+        "architecture": "City laundry page linked to six neighboring cities but had no direct link to metro laundry hub; regional hub already links to city laundry. Older city/metro experiment observation gate elapsed but longer comparable baseline unavailable; do not assert causal verdict."
+      },
+      "change": "Replace one regional-navigation paragraph with explicit city versus Valley guidance, one direct link to existing metro laundry hub, and conditional availability wording. Keep all other source bytes, titles, metadata, form, images, canonical, phone, sitemap, routing and eligibility rules intact. No new pages.",
+      "successSignals": [
+        "Live reciprocal city/metro navigation resolves to the intended existing pages.",
+        "Evaluate finalized Web query/page ownership, clicks, impressions and CTR; preserve general Phoenix page performance. No guaranteed ranking gains."
+      ],
+      "evaluateNotBefore": "2026-12-30",
+      "preferredReview": "2027-01-02",
+      "status": "running",
+      "freezeRule": "No speculative follow-up edits during observation; reset dates if deployment is later than proposed."
+    },
+    {
       "id": "2026-12-10-fontana-general-redundant-review-block",
       "market": "Fontana, CA — general appliance pickup",
       "hypothesis": "Removing one generic 112-word request-review block whose substance and CTA destinations are already present may make the local customer information more concise without changing title or URL ownership.",
