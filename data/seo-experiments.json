@@ -2090,8 +2090,37 @@
       ],
       "evaluateNotBefore": "2026-12-09",
       "preferredReview": "2026-12-12",
-      "status": "running",
-      "freezeRule": "After approved release, hold further speculative link, title, H1, main copy and metadata edits to the Orange County general hub or Garden Grove laundry guide until at least 14 finalized observation days, except verified safety/form/contact/indexability fixes."
+      "status": "completed",
+      "freezeRule": "After approved release, hold further speculative link, title, H1, main copy and metadata edits to the Orange County general hub or Garden Grove laundry guide until at least 14 finalized observation days, except verified safety/form/contact/indexability fixes.",
+      "review": {
+        "reviewedOn": "2026-12-16",
+        "verdict": "inconclusive",
+        "decision": "Retain the existing useful contextual link; close historical measurement review. Do not infer deindexing or remove the link based on missing rows.",
+        "source": "GSC Web and Image via Windsor.ai; current main county HTML link confirmed.",
+        "comparison": {
+          "before": {
+            "start": "2026-10-22",
+            "end": "2026-11-18",
+            "generalWebImpressions": 7,
+            "generalWebClicks": 1,
+            "generalWebPosition": 8.4286,
+            "laundryWebRows": 0,
+            "laundryImageRows": 0
+          },
+          "after": {
+            "start": "2026-11-22",
+            "end": "2026-12-13",
+            "generalWebImpressions": 5,
+            "generalWebClicks": 0,
+            "generalWebPosition": 6.6,
+            "laundryWebRows": 0,
+            "laundryImageRows": 0,
+            "countyImageImpressions": 1,
+            "countyImagePosition": 55
+          }
+        },
+        "limitations": "Unequal windows, sparse rows, no verified organic lead attribution, missing rows are not proof of zero impressions or indexing failure. No supported claim of image nonregression."
+      }
     },
     {
       "id": "2026-11-21-rancho-organic-description-ctr-test",
@@ -2749,14 +2778,46 @@
       ],
       "evaluateNotBefore": "2026-10-13",
       "preferredReview": "2026-10-20",
-      "status": "running",
+      "status": "completed",
       "freezeRule": "No speculative title, body, internal-link, schema, canonical or intent-ownership edits to the Orange County county hub before evaluateNotBefore. Only verified technical/factual/contact/indexability/safety fixes may interrupt the freeze and must be logged.",
       "technicalFixes": [
         {
           "date": "2026-10-03",
           "reason": "Post-merge California SEO Gold Standard audit requires the local-ranking-depth class marker. The city directory and local depth content were already present; this fix restored the audit marker only and did not change the experiment hypothesis, title/meta, copy, links, or intent ownership."
         }
-      ]
+      ],
+      "review": {
+        "reviewedOn": "2026-12-16",
+        "verdict": "improved",
+        "decision": "Retain current county hub architecture and owner separation; close historical ownership review, not proof of isolated causal lift. No new title or page experiment authorized by this review.",
+        "source": "First-party GSC via Windsor.ai, Web query × page × device; original baseline reconfirmed.",
+        "comparison": {
+          "before": {
+            "start": "2026-09-03",
+            "end": "2026-09-30",
+            "desktopRemovalImpressions": 6,
+            "desktopRemovalWeightedPosition": 63.6667,
+            "desktopFreePickupImpressions": 4,
+            "desktopFreePickupWeightedPosition": 33.5,
+            "coreCountyOwnerRows": 0
+          },
+          "after": {
+            "start": "2026-11-16",
+            "end": "2026-12-13",
+            "desktopRemovalImpressions": 6,
+            "desktopRemovalWeightedPosition": 26.8333,
+            "desktopFreePickupImpressions": 1,
+            "desktopFreePickupWeightedPosition": 19,
+            "allCountyQueryRows": 5,
+            "countyOwnerRows": 5,
+            "countyQueryImpressions": 10,
+            "countyQueryClicks": 0,
+            "countyPageImpressions": 53,
+            "countyPageClicks": 3
+          }
+        },
+        "limitations": "Sparse privacy-limited data, intervening title/body edits, no causal attribution or live localized SERP claim. No sufficient matched city cohort to establish retention for all city queries; selected canonical not verified."
+      }
     },
     {
       "id": "2026-10-03-ie-primary-owner-stabilization",
