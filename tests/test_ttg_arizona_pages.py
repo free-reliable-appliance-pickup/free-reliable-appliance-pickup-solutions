@@ -8,7 +8,9 @@ class ArizonaGold(unittest.TestCase):
  def test_matrix_and_preservation(self):
   self.assertEqual(check_manifest(self.manifest),[])
   self.assertEqual(len(self.m["communities"]),70)
-  self.assertEqual(len(self.pages)+len(self.m["preserved_existing_category_paths"]),350)
+  self.assertEqual(len(self.pages)+len(self.m["preserved_existing_category_paths"]),350+len(self.m.get("county_request_paths",[])))
+  self.assertEqual(set(self.m.get("county_request_paths",[])),{f"{county}-county-az-{intent}-pickup/index.html" for county in ("maricopa","pinal") for intent in ("appliance","washer-dryer")})
+  self.assertTrue(set(self.m["county_request_paths"])<=set(self.pages))
   self.assertFalse(set(self.pages)&set(self.m["preserved_existing_category_paths"]))
   for path in self.m["preserved_existing_category_paths"]:self.assertTrue((ROOT/path).is_file(),path)
   self.assertIn("phoenix-appliance-pickup/index.html",self.m["preserved_existing_category_paths"])
@@ -26,10 +28,11 @@ class ArizonaGold(unittest.TestCase):
    self.assertNotIn("pickup eligibility",html.lower(),path)
    self.assertNotIn("New Mexico",html,path)
    if path.endswith("-washer-dryer-pickup/index.html"):
-    photo=re.search(r'<figure><img src="([^"]+)"',html);self.assertIsNotNone(photo,path);seen.add(photo.group(1))
+    photo=re.search(r'<figure><img src="([^"]+)"',html);self.assertIsNotNone(photo,path);
+    if path not in self.m.get("county_request_paths",[]):seen.add(photo.group(1))
    if path.endswith("-stove-oven-pickup/index.html"):
     self.assertIn('name="fuel_type"',html,path);self.assertIn('name="connection_status"',html,path)
-  self.assertEqual(len(seen),len([p for p in self.pages if p.endswith("-washer-dryer-pickup/index.html")]))
+  self.assertEqual(len(seen),len([p for p in self.pages if p.endswith("-washer-dryer-pickup/index.html") and p not in self.m.get("county_request_paths",[])]))
  def test_indexing_release_guard(self):
   self.assertIn("Arizona Free Appliance Pickup",(ROOT/"arizona-appliance-pickup/index.html").read_text())
   sitemap=(ROOT/"sitemap.xml").read_text()
