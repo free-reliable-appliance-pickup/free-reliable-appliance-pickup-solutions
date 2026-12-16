@@ -783,3 +783,8 @@ Next action / no-revisit-before:
 ## 2026-12-16 — Align three Orange County FAQ schema records with visible customer questions (staged)
 
 - Newport Beach and Costa Mesa general pickup and Lake Forest laundry pages contained FAQ structured data with non-visible questions. Synchronize only each FAQPage mainEntity with the exact visible questions and answer text (5, 6 and 4 respectively). Preserve all visible HTML, titles, primary schema, canonicals, links, images, forms, routing, coverage and existing SEO experiment variables. Exact byte-reverse replacement checked. Technical structured-data accuracy repair, not a ranking experiment or promised FAQ rich-result eligibility. Require exact-head CI, independent review, scope reconciliation, explicit approval and public verification. Rollback scoped revert. No ranking claim or production change.
+
+
+## 2026-12-16 — Orange County historical experiment evidence review (staged)
+
+- Record two completed reviews in the existing registry only: county-hub parity (improved observed ownership, sparse noncausal sample), Garden Grove laundry context link (inconclusive; retain link). Exact baseline reconfirmed in GSC via Windsor.ai. No public HTML, title, image, link, indexability, form, or coverage changes. Do not close the California-wide anti-template experiment on this county-only evidence or shorten the county laundry directory pilot's Dec 31 gate. No ranking guarantee or new indexable route approved. Rollback via scoped revert; require registry guard, exact-head CI and independent review. Existing registry edits in other PRs must be reconciled before release.
