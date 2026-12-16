@@ -759,3 +759,8 @@ Next action / no-revisit-before:
 ## 2026-12-15 — Three west Orange County general intake repairs
 
 - Verified Seal Beach, Los Alamitos and La Palma general forms lack native five-digit ZIP constraints; Los Alamitos and La Palma also lack a dedicated optional photo link. Add ZIP attributes to existing inputs and reuse released photo-link guidance/choice on the two missing forms. Preserve hidden city attribution, all prior choices/values, routing, consent, endpoint, outside-form HTML, images, titles and indexing. Exact reverse transformations pass. Santa Ana and Huntington Beach remain untouched during active experiments. No new coverage or ranking experiment; require exact-head CI, independent Codex, isolated browser QA and owner approval. No live submission; scoped revert.
+
+
+## 2026-12-15 — Three South Orange County general intake repairs
+
+- Baseline `b7b218ce73ffb0b68661c7b7e735eb955b4ca91f`. Laguna Woods, Ladera Ranch and Trabuco Canyon general forms lack five-digit ZIP validation; Laguna Woods and Ladera Ranch also lack photo-status and optional photo URL controls. Reuse existing Trabuco Canyon photo block verbatim and existing ZIP validation convention. Exact reverse and outside-form comparisons pass for all three. Preserve current fields, endpoint, routing, metadata, images, canonical, robots, coverage and existing choices. Exclude Santa Ana, Huntington Beach and Villa Park protected experiment pages. Medium-risk operational intake repair, not a ranking experiment. Require exact-head CI, independent Codex review, isolated rendered QA and explicit owner approval. No real submission; scoped revert.
