@@ -14997,6 +14997,15 @@
         "/buckeye-appliance-pickup/",
         "/buckeye-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Phoenix Metro laundry contact consistency",
+      "reason": "Gilbert and Tempe laundry hero CTAs use 602-726-7552, but each secondary contact section uses 602-742-5935. Canonical data/market-routing.json Arizona Phoenix Metro record specifies 602-726-7552. Synchronize only the secondary displayed phone and tel/sms destinations with existing hero and routing; preserve all other bytes, metadata, forms, qualification, images, sitemap, canonicals and existing experiment records. Phoenix Metro routing remains partner-recruiting; no service activation or coverage claim.",
+      "pages": [
+        "/gilbert-washer-dryer-pickup/",
+        "/tempe-washer-dryer-pickup/"
+      ]
     }
   ]
 }
