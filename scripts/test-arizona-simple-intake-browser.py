@@ -12,7 +12,7 @@ QUESTION = "If free pickup is unavailable, would you consider paying a pickup fe
 ENDPOINT = "https://formspree.io/f/mvzeapzd"
 
 def assert_single_problem_question(form):
-    form.locator("xpath=.[@data-appliance-intake-simplified='1']").wait_for(state="attached", timeout=15000)
+    form.locator("xpath=self::*[@data-appliance-intake-simplified='1']").wait_for(state="attached", timeout=15000)
     problem = form.locator("[name='condition_details']")
     assert problem.count() == 1, "duplicate or missing problem description"
     assert problem.evaluate("el => el.labels[0].textContent.trim()") == "Please explain if there's any problem with the appliance."
