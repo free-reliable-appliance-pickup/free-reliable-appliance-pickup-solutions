@@ -32,6 +32,10 @@ on:
       - 'columbus-refrigerator-pickup/index.html'
       - 'columbus-freezer-pickup/index.html'
       - 'assets/customer-routing.js'
+      - 'assets/paid-removal-choice.js'
+      - 'scripts/test-arizona-simple-intake-browser.py'
+      - 'phoenix-*-pickup/index.html'
+      - '*-county-az-*-pickup/index.html'
   workflow_dispatch:
 
 permissions:
@@ -58,3 +62,6 @@ jobs:
           python -m playwright install chromium
       - name: Test priority pages and forms on desktop and mobile
         run: python scripts/vgm_browser_smoke.py
+
+      - name: Check Tucson and Phoenix simplified intake in Chromium (read only)
+        run: python scripts/test-arizona-simple-intake-browser.py

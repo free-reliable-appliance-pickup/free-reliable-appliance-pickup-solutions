@@ -489,7 +489,7 @@ async function main(){
     ['/oro-valley-az-appliance-pickup/','/',true],
     ['/marana-az-washer-dryer-pickup/','/',true],
     ['/repo/tanque-verde-az-freezer-pickup/','/repo/',true],
-    ['/phoenix-appliance-pickup/','/',false],
+    ['/flagstaff-az-appliance-pickup/','/',false],
     ['/rancho-cucamonga-appliance-pickup/','/',false]
   ]){
     let removed=false;
@@ -509,6 +509,25 @@ async function main(){
     assertEqual(paid.value,'quote_only',pathname+' existing choice retained');
   }
   console.log('PASS: Southern Arizona form simplification and out-of-region isolation');
+
+  for(const [pathname,yes,expected] of [
+    ['/mesa-appliance-pickup/','quote_ok',true],
+    ['/casa-grande-az-appliance-pickup/','quote_only',true],
+    ['/rancho-cucamonga-appliance-pickup/','quote_ok',false]
+  ]){
+    const label={firstChild:{nodeType:3,textContent:'old'}};
+    const paid={value:yes,options:[{value:''},{value:yes},{value:'free_only'}],closest:()=>label,
+      set textContent(v){this.options=[];},appendChild(o){this.options.push(o);}};
+    const form={querySelector(selector){
+      if(selector==='select[name="paid_option"],select[name="paid_removal_preference"]'||selector==='[name="paid_removal_preference"]')return paid;
+      return null;
+    }};
+    vm.runInNewContext(quoteEnhancement,{location:{pathname},window:{FreeReliableCustomerRouting:{siteBase:()=>"/",isCustomerPickupForm:()=>true}},document:{querySelectorAll:()=>[form],createElement:()=>({})}});
+    assertEqual(label.firstChild.textContent,expected?'If free pickup is unavailable, would you consider paying a pickup fee? (Optional)':'old',pathname+' metro question');
+    assertEqual(paid.value,yes,pathname+' original opt-in value retained');
+    if(expected)assertEqual(paid.options.map(o=>o.value+':'+o.textContent).join('|'),':Select (optional)|'+yes+':Yes|free_only:No',pathname+' metro options');
+  }
+  console.log('PASS: Phoenix metro choices and non-Arizona isolation');
 
 
   global.location.pathname='/denver-refrigerator-pickup/';
