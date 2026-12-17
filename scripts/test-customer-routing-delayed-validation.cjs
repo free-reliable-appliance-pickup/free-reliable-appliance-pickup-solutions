@@ -18,9 +18,10 @@ async function test(mode, validationMethod) {
   };
   if (mode === 'native') form.requestSubmit = () => { attempts++; };
   form[validationMethod] = () => { reports++; return valid; };
-  factory(() => null, () => pending, () => {}, () => {}, () => {}, TestEvent)(form);
+  factory(() => null, () => pending, () => {}, () => {}, (callback, delay) => { if (delay === 0) setTimeout(callback, 0); }, TestEvent)(form);
   const event = { preventDefault() { prevented++; } };
   const first = listener(event);
+  await listener(event); // Duplicate while routing is pending must not schedule a second submit.
   valid = false; // Required value cleared while routing is loading.
   release();
   await first;
@@ -30,9 +31,9 @@ async function test(mode, validationMethod) {
   valid = true;
   await listener(event);
   assert.equal(attempts, 1, 'Valid retry must submit once');
-  assert.equal(form.dataset.customerRoutingQualified, '1');
+  assert.notEqual(form.dataset.customerRoutingQualified, '1', 'Qualified flag must be cleared after native submission');
   assert.equal(reports, 2);
-  assert.equal(prevented, 2);
+  assert.equal(prevented, 3);
 }
 
 async function testConsumer(file) {
@@ -73,7 +74,7 @@ async function testConsumer(file) {
     }
   };
   new Function('document', 'window', code)(doc, {});
-  factory(() => null, () => pending, () => {}, () => {}, () => {}, TestEvent)(form);
+  factory(() => null, () => pending, () => {}, () => {}, (callback, delay) => { if (delay === 0) setTimeout(callback, 0); }, TestEvent)(form);
   async function fire() {
     const event = {
       target: form, defaultPrevented: false, stopped: false,
@@ -103,11 +104,14 @@ async function testConsumer(file) {
   assert.equal(attempts, 1, 'Corrected request proceeds exactly once: ' + file);
 }
 
+let completed = false;
+process.on('beforeExit', () => { if (!completed) { console.error('Delayed-validation suite did not complete'); process.exitCode = 1; } });
 (async () => {
   await test('native', 'reportValidity');
   await test('fallback', 'reportValidity');
   await test('fallback', 'checkValidity');
   await testConsumer('chicago-il-appliance-pickup/index.html');
   await testConsumer('illinois-appliance-pickup/index.html');
+  completed = true;
   console.log('5 delayed-validation regression scenarios passed (including Chicago and Illinois consumer retry; no network or real submissions)');
 })().catch(error => { console.error(error); process.exitCode = 1; });
