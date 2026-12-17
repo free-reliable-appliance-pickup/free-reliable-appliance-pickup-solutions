@@ -669,7 +669,9 @@
     "maricopa-county-az-appliance-pickup/index.html",
     "maricopa-county-az-washer-dryer-pickup/index.html",
     "pinal-county-az-appliance-pickup/index.html",
-    "pinal-county-az-washer-dryer-pickup/index.html"
+    "pinal-county-az-washer-dryer-pickup/index.html",
+    "pima-county-az-appliance-pickup/index.html",
+    "pima-county-az-washer-dryer-pickup/index.html"
   ],
   "preserved_existing_category_paths": [
     "phoenix-appliance-pickup/index.html",
@@ -719,6 +721,8 @@
     "maricopa-county-az-appliance-pickup/index.html",
     "maricopa-county-az-washer-dryer-pickup/index.html",
     "pinal-county-az-appliance-pickup/index.html",
-    "pinal-county-az-washer-dryer-pickup/index.html"
+    "pinal-county-az-washer-dryer-pickup/index.html",
+    "pima-county-az-appliance-pickup/index.html",
+    "pima-county-az-washer-dryer-pickup/index.html"
   ]
 }
