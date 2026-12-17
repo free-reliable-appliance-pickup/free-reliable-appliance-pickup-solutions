@@ -103,6 +103,10 @@ def check_page(path, root, code):
         "tucson-az-freezer-pickup",
         "pima-county-az-appliance-pickup",
         "pima-county-az-washer-dryer-pickup",
+        "maricopa-county-az-appliance-pickup",
+        "maricopa-county-az-washer-dryer-pickup",
+        "pinal-county-az-appliance-pickup",
+        "pinal-county-az-washer-dryer-pickup",
     }
     if simplified_access and parsed.fields.get("access"):
         failures.append("redundant loading access field must be absent")
