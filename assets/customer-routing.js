@@ -267,6 +267,23 @@ update();
 });
 }
 
+function simplifySouthernArizonaIntake(){
+if(!/^\/(?:tucson|oro-valley|marana|sahuarita|green-valley|vail|catalina|south-tucson|flowing-wells|casas-adobes|tanque-verde|nogales|rio-rico|pima-county)-az-(?:appliance|washer-dryer|refrigerator|freezer|stove-oven)-pickup\/$/.test(pagePath()))return;
+document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
+if(!isCustomerPickupForm(form))return;
+const access=form.querySelector('input[name="access"]');
+const accessLabel=access&&access.closest('label');
+if(accessLabel&&accessLabel.textContent.trim()==='Loading access, stairs, parking and carry distance'&&form.querySelector('[name="floor"][required]')&&form.querySelector('[name="stairs"][required]'))accessLabel.remove();
+const paid=form.querySelector('select[name="paid_option"]');
+const label=paid&&paid.closest('label');
+if(!label||!label.textContent.trim().startsWith('Optional paid removal quote only if free pickup is unavailable'))return;
+const current=paid.value;
+label.firstChild.textContent='If free pickup is unavailable, would you consider paying a pickup fee? (Optional)';
+paid.textContent='';
+[['','Select (optional)'],['quote_only','Yes'],['free_only','No']].forEach(([value,title])=>{const option=document.createElement('option');option.value=value;option.textContent=title;paid.appendChild(option);});
+paid.value=['quote_only','free_only'].includes(current)?current:'';
+});
+}
 function loadPaidRemovalChoice(){if(document.querySelector('script[data-paid-removal-choice]'))return;const t=document.createElement('script');t.src=siteUrl('assets/paid-removal-choice.js');t.defer=true;t.dataset.paidRemovalChoice='1';document.head.appendChild(t);}
 function recordPaidRemovalPreference(form){
 const c=findField(form,['paid_option','paid_removal_preference']),v=c&&c.value;
@@ -384,7 +401,7 @@ if(typeof document!=='undefined'&&typeof document.createElement==='function'&&do
 initLeadAnalytics();
 load();
 if(typeof window!=='undefined'&&window.location){if(window.location.pathname.includes('-nv-'))import('/assets/nv-subject.js');if(window.location.pathname.includes('-fl-'))import('/assets/florida-zip4.js');}
-document.addEventListener('DOMContentLoaded',()=>{ensurePriorityMobileCta();enhancePhotoFirstIntake();enhanceApplianceConditionIntake();loadPaidRemovalChoice();enhanceRequestNextSteps();replaceCompressedLaundryPhotos();document.querySelectorAll('form[action*="formspree.io"]').forEach(ensureRegionalState);preferLocalRequestForm();enhanceWasherDryerPhotos();document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{recordObservedTrafficSource(form);if(isCustomerPickupForm(form))wireForm(form);});});
+document.addEventListener('DOMContentLoaded',()=>{ensurePriorityMobileCta();enhancePhotoFirstIntake();enhanceApplianceConditionIntake();simplifySouthernArizonaIntake();loadPaidRemovalChoice();enhanceRequestNextSteps();replaceCompressedLaundryPhotos();document.querySelectorAll('form[action*="formspree.io"]').forEach(ensureRegionalState);preferLocalRequestForm();enhanceWasherDryerPhotos();document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{recordObservedTrafficSource(form);if(isCustomerPickupForm(form))wireForm(form);});});
 if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){window.addEventListener('load',()=>{enhanceWasherDryerPhotos();});}
 
 if(typeof document!=='undefined'&&!document.querySelector('script[data-premium-sharp-hero]')){const sharp=document.createElement('script');sharp.src=siteUrl('assets/premium-sharp-hero-fix.js')+'?v=20261016-pair-only';sharp.async=true;sharp.dataset.premiumSharpHero='1';document.head.appendChild(sharp);}
