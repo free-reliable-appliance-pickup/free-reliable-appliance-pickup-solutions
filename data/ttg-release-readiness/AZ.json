@@ -56,7 +56,7 @@
       "85757"
     ],
     "scope": "Owner confirmed partner accepts requests in these ZIP codes, subject to individual address within 45 miles and appliance qualification. Request acceptance only; no pickup guarantee or statewide coverage.",
-    "release_status": "evidence-only; controlled Tucson general endpoint receipt confirmed; browser submission, verified city-specific release scope and explicit owner indexing approval pending; no routing or indexing activation"
+    "release_status": "evidence-only; controlled Tucson browser-to-inbox delivery confirmed; verified city-specific release scope and explicit owner indexing approval pending; no routing or indexing activation"
   },
   "observed_delivery_evidence": {
     "observed_on": "2026-12-16",
@@ -81,6 +81,20 @@
       "qa_head": "fdb7c74ed5ec2395c2be803266b03ce1217b0698",
       "result": "25 of 25 live rendered forms passed; 19 southern Arizona paths and 6 representative other paths.",
       "scope": "Read-only Chromium mobile viewport verification of simplified problem prompt, conditional required field, removal of redundant fields and optional paid choice. External requests and submissions blocked. Separate from direct endpoint receipt; not browser-to-inbox proof, operator verification, indexing approval or statewide release readiness."
+    },
+    "browser_to_inbox_qa": {
+      "observed_on": "2026-12-17",
+      "received_utc": "2026-12-17T23:12:26Z",
+      "source_page": "tucson-az-appliance-pickup",
+      "qa_pr": 1835,
+      "qa_head": "6d575871d86eec93f6e8043f76814ff04e74eda4",
+      "workflow_run_id": 50180571814,
+      "job_id": 154752053293,
+      "fix_pr": 1834,
+      "fix_merge_commit": "b73a613515403df5ca1ee5805201f3c2a586e959",
+      "test_label": "FRAP BROWSER DELIVERY TEST TUCSON 20261217 B2 - NO PICKUP / NO DISPATCH",
+      "result": "One authorized live browser POST, HTTP 302, zero blocked POSTs; independently matched business inbox Formspree receipt. Request-only national intake, blank partner IDs, no paid quote authorization, no pickup or dispatch.",
+      "scope": "Controlled Tucson general intake only. No personal data retained. QA PR closed unmerged; do not rerun. Not statewide certification or owner indexing approval."
     }
   }
 }
