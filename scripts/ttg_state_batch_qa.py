@@ -94,7 +94,16 @@ def check_page(path, root, code):
         failures.append("expected one POST to the established Formspree endpoint")
     if "/assets/customer-routing.js" not in parsed.scripts:
         failures.append("missing customer routing script")
+    # The Tucson/Pima main request forms already ask for floor and stairs.
+    simplified_access = code == "AZ" and slug in {
+        "tucson-az-appliance-pickup", "tucson-az-washer-dryer-pickup",
+        "pima-county-az-appliance-pickup", "pima-county-az-washer-dryer-pickup",
+    }
+    if simplified_access and parsed.fields.get("access"):
+        failures.append("redundant loading access field must be absent")
     for name in REQUIRED:
+        if simplified_access and name == "access":
+            continue
         fields = parsed.fields.get(name, [])
         if len(fields) != 1 or "required" not in fields[0]:
             failures.append("missing, duplicate or optional required input: " + name)
