@@ -269,24 +269,41 @@ holder.insertAdjacentElement('afterend',label);
 replaceLabel(fieldLabel(details),question);
 details.placeholder=example;
 }
-// Keep legacy submission field names, but ask about a fault only in condition_details.
-// Retain non-condition information (quantity, model and access) without requiring a second explanation.
-const extra=form.querySelector('textarea[name="appliance_details"]');
+// Ask about appliance problems only in condition_details. Remove redundant
+// quantity/brand/model questions, while preserving necessary pickup access notes.
+function removePrompt(field,label){
+if(label.contains(field)){label.remove();return;}
+const wrapper=field.parentElement;
+if(wrapper&&wrapper===label.parentElement&&wrapper.classList.contains('field')&&wrapper.children.length===2){wrapper.remove();return;}
+field.remove();
+label.remove();
+}
 for(const name of ['appliance_details','message']){
 const field=form.querySelector('textarea[name="'+name+'"]');
 if(!field)continue;
 const label=fieldLabel(field);
 if(!label)continue;
 const prompt=label.textContent+' '+field.placeholder;
-if(!/appliance details|appliance condition|working condition|what works|whether it works|repair|problems?|damage|\bcondition\b|\bissues?\b/i.test(prompt))continue;
+if(!/appliance details|appliance condition|working condition|what works|whether it works|repair|problems?|damage|\bcondition\b|\bissues?\b|\bquantity\b|\bbrand\b|\bmodel\b/i.test(prompt))continue;
 const access=/access|stairs|parking|elevator|gates?|doors?|removal details|carry distance/i.test(prompt);
+const specificAccess=/access|parking|gates?|doors?|carry distance/i.test(prompt);
 const separateAccess=Boolean(form.querySelector('[name="floor"],[name="location"]')&&form.querySelector('[name="stairs"]'));
+const hasAccessNotes=Boolean(form.querySelector('input[name="access"],textarea[name="access"],[name="access_notes"],[name="access_details"]'));
+if(!access||(separateAccess&&(hasAccessNotes||!specificAccess))){
+removePrompt(field,label);
+continue;
+}
 const needsAccess=access&&field.required&&!separateAccess;
-const accessOnly=name==='message'&&extra&&extra!==field;
-replaceLabel(label,needsAccess?'Pickup access details (required)':accessOnly?'Additional pickup details (optional)':'Additional appliance details (optional)');
-field.placeholder=needsAccess?'Describe the pickup path, stairs, gates, doors and parking.':accessOnly?'Any extra pickup access or scheduling notes.':access?'Quantity, brand/model if known, or extra pickup access notes.':'Quantity or brand/model, if known.';
+replaceLabel(label,needsAccess?'Pickup access details (required)':'Pickup access notes (optional)');
+field.placeholder='Describe any gates, narrow doors, parking or other pickup access restrictions.';
 field.required=needsAccess;
 field.setAttribute('aria-required',String(needsAccess));
+}
+for(const name of ['brand_model','brand','model','quantity','appliance_quantity']){
+const field=form.querySelector('input[name="'+name+'"],select[name="'+name+'"],textarea[name="'+name+'"]');
+if(!field)continue;
+const label=fieldLabel(field);
+if(label)removePrompt(field,label);
 }
 const update=()=>{
 const hasProblem=/issues|problems|repair|non[\s-]*working|not[\s-]*working|mixed|multi-appliance load|appliance group|broken|damaged|faulty/i.test(select.value);
