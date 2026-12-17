@@ -73,7 +73,60 @@ def has_affirmative_pickup_guarantee(html):
     return False
 
 
-def check_page(path, root, code):
+TUCSON_INDEX_PATHS = frozenset({
+    "tucson-az-appliance-pickup/index.html",
+    "tucson-az-washer-dryer-pickup/index.html",
+})
+
+
+def approved_index_paths(root, code):
+    """Fail closed except the separately owner-authorized two-page Tucson release."""
+    if code != "AZ":
+        return set()
+    ledger_path = root / "data/ttg-release-readiness/AZ.json"
+    if not ledger_path.is_file():
+        return set()
+    record = json.loads(ledger_path.read_text(encoding="utf-8"))
+    if "scoped_index_activation" not in record:
+        return set()
+    scope = record["scoped_index_activation"]
+    approval = scope["owner_approval"]
+    operator = scope["operator_confirmation"]
+    receipt = scope["form_receipt"]
+    coverage = record["owner_coverage_confirmation"]
+    evidence = record["observed_delivery_evidence"]["browser_to_inbox_qa"]
+    paths = scope["paths"]
+    zips = operator["zip_codes"]
+    if not (
+        record["state_code"] == scope["state_code"] == "AZ"
+        and scope["city_slug"] == "tucson"
+        and isinstance(paths, list) and len(paths) == 2
+        and set(paths) == TUCSON_INDEX_PATHS
+        and approval["approved"] is True
+        and approval["approved_on"] == "2026-12-17"
+        and isinstance(approval["reference"], str) and approval["reference"].strip()
+        and operator["basis"] == "owner-attested existing Tucson partner"
+        and operator["confirmed_on"] == "2026-12-17"
+        and isinstance(zips, list) and len(zips) == len(set(zips)) == 36
+        and all(isinstance(z, str) and re.fullmatch(r"\d{5}", z) for z in zips)
+        and zips == coverage["accepted_request_zips"]
+        and operator["radius_miles"] == coverage["radius_miles"] == 45
+        and operator["manual_coordination"] is True
+        and operator["automatic_dispatch"] is False
+        and isinstance(operator["pickup_terms"], str) and operator["pickup_terms"].strip()
+        and receipt["verified"] is True
+        and receipt["verified_on"] == evidence["observed_on"] == "2026-12-17"
+        and receipt["qa_pr"] == evidence["qa_pr"] == 1835
+        and receipt["receipt_utc"] == evidence["received_utc"] == "2026-12-17T23:12:26Z"
+        and record["form_receipt"]["verified"] is False
+        and record["owner_release_approval"]["approved"] is False
+        and record["verified_cities"] == []
+    ):
+        raise ValueError("Invalid scoped Tucson indexing authorization")
+    return set(paths)
+
+
+def check_page(path, root, code, index_approved=False):
     failures = []
     parsed = Page()
     html = path.read_text(encoding="utf-8")
@@ -86,7 +139,10 @@ def check_page(path, root, code):
     directives = set()
     if len(parsed.robots) == 1:
         directives = {v.strip().lower() for v in parsed.robots[0].split(",")}
-    if not {"noindex", "follow"} <= directives or {"index", "nofollow"} & directives:
+    if index_approved:
+        if directives != {"index", "follow", "max-image-preview:large", "max-snippet:-1", "max-video-preview:-1"}:
+            failures.append("approved Tucson page must have the exact index/follow directives")
+    elif not {"noindex", "follow"} <= directives or {"index", "nofollow"} & directives:
         failures.append("unverified pickup page must be noindex, follow")
     if len(parsed.forms) != 1 or parsed.forms[0].get("action") != FORM or (
         parsed.forms[0].get("method") or ""
@@ -177,6 +233,21 @@ def check_manifest(path, root=ROOT):
         problems.append(f"unable to check market routing: {exc}")
     if not isinstance(pages, list) or not pages:
         return [f"{path}: pages must be a nonempty list", *problems]
+    try:
+        index_paths = approved_index_paths(root, code)
+        if index_paths:
+            if not index_paths <= set(pages):
+                problems.append("approved Tucson index paths missing from manifest")
+            sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+            for raw in pages:
+                if not isinstance(raw, str):
+                    continue
+                loc = "<loc>" + SITE + raw.removesuffix("index.html") + "</loc>"
+                if sitemap.count(loc) != (1 if raw in index_paths else 0):
+                    problems.append("unexpected sitemap membership: " + raw)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        index_paths = set()
+        problems.append("scoped activation rejected: " + str(exc))
     seen = set()
     for raw in pages:
         if not isinstance(raw, str) or raw in seen:
@@ -201,7 +272,7 @@ def check_manifest(path, root=ROOT):
             problems.append("page missing from checkout: " + raw)
             continue
         try:
-            problems.extend(f"{raw}: {e}" for e in check_page(page, root, code))
+            problems.extend(f"{raw}: {e}" for e in check_page(page, root, code, index_approved=raw in index_paths))
         except (OSError, UnicodeError, ValueError) as exc:
             problems.append(f"{raw}: unable to inspect HTML: {exc}")
     return [f"{path}: {p}" for p in problems]

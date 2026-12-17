@@ -56,7 +56,7 @@
       "85757"
     ],
     "scope": "Owner confirmed partner accepts requests in these ZIP codes, subject to individual address within 45 miles and appliance qualification. Request acceptance only; no pickup guarantee or statewide coverage.",
-    "release_status": "evidence-only; controlled Tucson browser-to-inbox delivery confirmed; verified city-specific release scope and explicit owner indexing approval pending; no routing or indexing activation"
+    "release_status": "Tucson-only index activation candidate; owner reconfirmed qualified request coverage and authorized the two specified Tucson pages on 2026-12-17; statewide approval and automatic dispatch remain disabled."
   },
   "observed_delivery_evidence": {
     "observed_on": "2026-12-16",
@@ -95,6 +95,72 @@
       "test_label": "FRAP BROWSER DELIVERY TEST TUCSON 20261217 B2 - NO PICKUP / NO DISPATCH",
       "result": "One authorized live browser POST, HTTP 302, zero blocked POSTs; independently matched business inbox Formspree receipt. Request-only national intake, blank partner IDs, no paid quote authorization, no pickup or dispatch.",
       "scope": "Controlled Tucson general intake only. No personal data retained. QA PR closed unmerged; do not rerun. Not statewide certification or owner indexing approval."
+    }
+  },
+  "scoped_index_activation": {
+    "state_code": "AZ",
+    "city_slug": "tucson",
+    "paths": [
+      "tucson-az-appliance-pickup/index.html",
+      "tucson-az-washer-dryer-pickup/index.html"
+    ],
+    "owner_approval": {
+      "approved": true,
+      "approved_on": "2026-12-17",
+      "reference": "Owner explicitly authorized the Tucson appliance and washer/dryer indexing activation on 2026-12-17, subject to final release-policy verification."
+    },
+    "operator_confirmation": {
+      "basis": "owner-attested existing Tucson partner",
+      "confirmed_on": "2026-12-17",
+      "zip_codes": [
+        "85614",
+        "85622",
+        "85629",
+        "85641",
+        "85653",
+        "85658",
+        "85701",
+        "85704",
+        "85705",
+        "85706",
+        "85710",
+        "85711",
+        "85712",
+        "85713",
+        "85714",
+        "85715",
+        "85716",
+        "85718",
+        "85719",
+        "85730",
+        "85735",
+        "85736",
+        "85737",
+        "85739",
+        "85741",
+        "85742",
+        "85743",
+        "85745",
+        "85746",
+        "85747",
+        "85748",
+        "85749",
+        "85750",
+        "85755",
+        "85756",
+        "85757"
+      ],
+      "radius_miles": 45,
+      "pickup_terms": "Qualified requests only; actual address, appliance condition, access and availability checked individually; no guaranteed free pickup; separate approval for paid quote.",
+      "manual_coordination": true,
+      "automatic_dispatch": false
+    },
+    "form_receipt": {
+      "verified": true,
+      "verified_on": "2026-12-17",
+      "qa_pr": 1835,
+      "receipt_utc": "2026-12-17T23:12:26Z",
+      "scope": "Tucson general browser-to-inbox test; both approved pages use the same established Formspree endpoint and routing script. Laundry was read-only browser tested, not independently submitted."
     }
   }
 }
