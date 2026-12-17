@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Read-only real Chromium checks; no lead submission or customer data."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = ["/tucson-az-appliance-pickup/","/oro-valley-az-appliance-pickup/","/marana-az-appliance-pickup/","/sahuarita-az-appliance-pickup/","/green-valley-az-appliance-pickup/","/vail-az-appliance-pickup/","/catalina-az-appliance-pickup/","/south-tucson-az-appliance-pickup/","/flowing-wells-az-appliance-pickup/","/casas-adobes-az-appliance-pickup/","/tanque-verde-az-appliance-pickup/","/nogales-az-appliance-pickup/","/rio-rico-az-appliance-pickup/","/tucson-az-washer-dryer-pickup/","/tucson-az-refrigerator-pickup/","/tucson-az-stove-oven-pickup/","/tucson-az-freezer-pickup/","/pima-county-az-appliance-pickup/","/pima-county-az-washer-dryer-pickup/","/maricopa-county-az-appliance-pickup/","/maricopa-county-az-washer-dryer-pickup/","/pinal-county-az-appliance-pickup/","/pinal-county-az-washer-dryer-pickup/","/phoenix-appliance-pickup/","/phoenix-washer-dryer-pickup/","/phoenix-refrigerator-pickup/","/phoenix-stove-oven-pickup/","/phoenix-freezer-pickup/","/mesa-appliance-pickup/","/chandler-washer-dryer-pickup/","/casa-grande-az-appliance-pickup/","/glendale-az-appliance-pickup/"]
+QUESTION = "If free pickup is unavailable, would you consider paying a pickup fee? (Optional)"
+ENDPOINT = "https://formspree.io/f/mvzeapzd"
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    failures = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(viewport={"width":390,"height":844})
+            # Reject every external request and all POSTs. Verify selections only.
+            context.route("**/*", lambda route: route.continue_() if route.request.method == "GET" and route.request.url.startswith(base + "/") else route.abort())
+            for path in PAGES:
+                page = context.new_page()
+                try:
+                    response = page.goto(base + path, wait_until="domcontentloaded", timeout=30000)
+                    assert response and response.status == 200, "page unavailable"
+                    form = page.locator("form[action='" + ENDPOINT + "']")
+                    assert form.count() == 1, "approved form missing or duplicate"
+                    paid = form.locator("select[name='paid_option'],select[name='paid_removal_preference']")
+                    page.wait_for_function("""q => Array.from(document.querySelectorAll('form select[name="paid_option"],form select[name="paid_removal_preference"]')).some(s => s.closest('label') && s.closest('label').textContent.startsWith(q))""", arg=QUESTION, timeout=15000)
+                    assert paid.count() == 1, "duplicate fee question"
+                    assert paid.get_attribute("required") is None, "fee opt-in must be optional"
+                    assert paid.locator("option").all_text_contents() == ["Select (optional)","Yes","No"], "unexpected fee choices"
+                    assert paid.input_value() == "", "fee consent must not default to Yes"
+                    yes = paid.locator("option").nth(1).get_attribute("value")
+                    assert yes in ("quote_ok","quote_only"), "quote submission value changed"
+                    paid.select_option(yes)
+                    assert paid.input_value() == yes
+                    paid.select_option("free_only")
+                    assert paid.input_value() == "free_only"
+                    paid.select_option("")
+                    if form.locator("[name='floor'][required]").count() and form.locator("[name='stairs'][required]").count():
+                        assert form.locator("label").filter(has_text="Loading access, stairs, parking and carry distance").count() == 0, "redundant access label remains"
+                    print("PASS", path, flush=True)
+                except Exception as exc:
+                    failures.append(f"{path}: {exc}")
+                    print("FAIL", failures[-1], flush=True)
+                finally:
+                    page.close()
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+    if failures:
+        raise SystemExit("\n".join(failures))
+    print(f"PASS: {len(PAGES)} Arizona form pages, actual browser, no submission")
+
+if __name__ == "__main__":
+    main()
