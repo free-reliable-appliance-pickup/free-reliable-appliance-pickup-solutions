@@ -226,10 +226,19 @@ if(submit&&submit.parentNode)submit.parentNode.insertBefore(wrap,submit);else fo
 
 
 function enhanceApplianceConditionIntake(){
+const question="Please explain if there's any problem with the appliance.";
+const example='Example: washing machine works but makes a loud noise.';
 const additions=[
 ['Working With Issues','Working, but has a problem (explain below)'],
 ['Mixed Load - Majority Working','Mixed load (about 80% of major appliances working)']
 ];
+function fieldLabel(field){return (field.labels&&field.labels[0])||(field.closest&&field.closest('label'));}
+function replaceLabel(label,value){
+if(!label)return;
+const textNode=Array.from(label.childNodes||[]).find(node=>node.nodeType===3&&node.textContent.trim());
+if(textNode)textNode.textContent=value;
+else if(!label.querySelector('input,textarea,select'))label.textContent=value;
+}
 document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
 const select=form.querySelector('select[name="condition"]');
 if(!select)return;
@@ -247,18 +256,40 @@ if(!details){
 const label=document.createElement('label');
 label.className='site-condition-details';
 label.style.cssText='display:block;margin:12px 0;font-weight:600';
-label.textContent='Please explain any problem with the appliance';
+label.textContent=question;
 details=document.createElement('textarea');
 details.name='condition_details';
 details.rows=3;
-details.placeholder='Example: washing machine works but makes a loud noise.';
+details.placeholder=example;
 details.style.cssText='display:block;width:100%;box-sizing:border-box;margin-top:6px;font-weight:400';
 label.appendChild(details);
 const holder=select.closest('label')||select.closest('.field')||select;
 holder.insertAdjacentElement('afterend',label);
+}else{
+replaceLabel(fieldLabel(details),question);
+details.placeholder=example;
+}
+// Keep legacy submission field names, but ask about a fault only in condition_details.
+// Retain non-condition information (quantity, model and access) without requiring a second explanation.
+const extra=form.querySelector('textarea[name="appliance_details"]');
+for(const name of ['appliance_details','message']){
+const field=form.querySelector('textarea[name="'+name+'"]');
+if(!field)continue;
+const label=fieldLabel(field);
+if(!label)continue;
+const prompt=label.textContent+' '+field.placeholder;
+if(!/appliance details|appliance condition|working condition|what works|whether it works|repair|problems?|damage|\bcondition\b|\bissues?\b/i.test(prompt))continue;
+const access=/access|stairs|parking|elevator|gates?|doors?|removal details|carry distance/i.test(prompt);
+const separateAccess=Boolean(form.querySelector('[name="floor"],[name="location"]')&&form.querySelector('[name="stairs"]'));
+const needsAccess=access&&field.required&&!separateAccess;
+const accessOnly=name==='message'&&extra&&extra!==field;
+replaceLabel(label,needsAccess?'Pickup access details (required)':accessOnly?'Additional pickup details (optional)':'Additional appliance details (optional)');
+field.placeholder=needsAccess?'Describe the pickup path, stairs, gates, doors and parking.':accessOnly?'Any extra pickup access or scheduling notes.':access?'Quantity, brand/model if known, or extra pickup access notes.':'Quantity or brand/model, if known.';
+field.required=needsAccess;
+field.setAttribute('aria-required',String(needsAccess));
 }
 const update=()=>{
-const hasProblem=/issues|problems|repair|non[\s-]*working|not[\s-]*working|mixed|multi-appliance load|broken|damaged|faulty/i.test(select.value);
+const hasProblem=/issues|problems|repair|non[\s-]*working|not[\s-]*working|mixed|multi-appliance load|appliance group|broken|damaged|faulty/i.test(select.value);
 details.required=hasProblem;
 details.setAttribute('aria-required',String(hasProblem));
 };
@@ -266,6 +297,7 @@ select.addEventListener('change',update);
 update();
 });
 }
+
 
 function loadPaidRemovalChoice(){if(document.querySelector('script[data-paid-removal-choice]'))return;const t=document.createElement('script');t.src=siteUrl('assets/paid-removal-choice.js');t.defer=true;t.dataset.paidRemovalChoice='1';document.head.appendChild(t);}
 function recordPaidRemovalPreference(form){
