@@ -12,6 +12,7 @@ QUESTION = "If free pickup is unavailable, would you consider paying a pickup fe
 ENDPOINT = "https://formspree.io/f/mvzeapzd"
 
 def assert_single_problem_question(form):
+    form.locator("xpath=.[@data-appliance-intake-simplified='1']").wait_for(state="attached", timeout=15000)
     problem = form.locator("[name='condition_details']")
     assert problem.count() == 1, "duplicate or missing problem description"
     assert problem.evaluate("el => el.labels[0].textContent.trim()") == "Please explain if there's any problem with the appliance."
@@ -60,7 +61,11 @@ def main():
                         assert form.locator("[name=access]").count() == 0, "redundant Phoenix access input remains"
                         assert form.locator("[name=floor][required]").count() == 1
                         assert form.locator("[name=stairs][required]").count() == 1
-                        assert form.locator("[name=message]").count() == 0, "redundant appliance details remain"
+                        if path == "/phoenix-appliance-pickup/":
+                            assert form.locator("[name=message]").count() == 0, "redundant appliance details remain"
+                        else:
+                            assert form.locator("[name=message][required]").count() == 0, "access-only notes must be optional"
+                            assert form.locator("[name=message]").evaluate("el => el.labels[0].textContent.trim()") == "Pickup access notes (optional)"
                     assert paid.get_attribute("required") is None, "fee opt-in must be optional"
                     assert paid.locator("option").all_text_contents() == ["Select (optional)","Yes","No"], "unexpected fee choices"
                     assert paid.input_value() == "", "fee consent must not default to Yes"
