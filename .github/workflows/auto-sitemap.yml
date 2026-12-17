@@ -43,8 +43,22 @@ jobs:
           if len(approved_raw) != len(approved_locations):
               print('ERROR: duplicate entries in data/approved-indexable-locations.txt')
               sys.exit(1)
-          if len(approved_locations) > MAX_APPROVED_LOCATION_PAGES:
-              print(f'ERROR: approved indexable location count {len(approved_locations)} exceeds the {MAX_APPROVED_LOCATION_PAGES}-page quality ceiling')
+          # One named Tucson location exception; the general ceiling is unchanged.
+          # The separate recovery-freeze workflow requires this policy on the PR base
+          # before the two Tucson pages can be activated together.
+          import json
+          policy_path=Path('data/seo-policy/tucson-indexing-exception-20261217.json')
+          expected_policy={"policy_id":"tucson-two-url-20261217","activation_pr":1837,"location_slug":"tucson-az-appliance-pickup","service_slug":"tucson-az-washer-dryer-pickup","location_ceiling":564,"scope":"two Tucson URLs only; separate owner-approved policy merge before activation; manual coordination; no automatic dispatch; no other inventory expansion","source_evidence_pr":1836}
+          policy=json.loads(policy_path.read_text(encoding='utf-8')) if policy_path.is_file() else None
+          def ceiling_count(locations, record):
+              return len(locations - ({'tucson-az-appliance-pickup'} if record == expected_policy else set()))
+          assert ceiling_count({'a','tucson-az-appliance-pickup'}, expected_policy) == 1
+          assert ceiling_count({'a','tucson-az-appliance-pickup'}, None) == 2
+          assert ceiling_count({'a','other-location'}, expected_policy) == 2
+          assert ceiling_count({'a','tucson-az-appliance-pickup','other-location'}, expected_policy) == 2
+          counted_locations=ceiling_count(approved_locations, policy)
+          if counted_locations > MAX_APPROVED_LOCATION_PAGES:
+              print(f'ERROR: approved indexable location count {counted_locations} exceeds the {MAX_APPROVED_LOCATION_PAGES}-page quality ceiling (excluding only the separately approved Tucson exception)')
               print('Consolidate or retire an existing location URL before approving another indexable location page.')
               sys.exit(1)
           approved_nonlocation={'','about','appliance-pickup-checklist','commercial-appliance-pickup','contact','free-pickup-qualification','freezer-pickup','how-appliance-pickup-works','landlord-property-manager-appliance-pickup','old-appliance-disposal-options','partners','refrigerator-pickup','service-areas','stove-oven-pickup','washer-dryer-pickup','california-washer-dryer-pickup','fresno-washer-dryer-pickup','los-angeles-county-washer-dryer-pickup','orange-county-washer-dryer-pickup','riverside-county-washer-dryer-pickup','san-bernardino-county-washer-dryer-pickup','san-gabriel-inland-empire-washer-dryer-pickup','southern-california-washer-dryer-pickup','southern-california-stove-oven-pickup','southern-california-freezer-pickup','southern-california-refrigerator-pickup'}

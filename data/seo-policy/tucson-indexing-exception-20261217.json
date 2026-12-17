@@ -1,0 +1,9 @@
+{
+  "policy_id": "tucson-two-url-20261217",
+  "activation_pr": 1837,
+  "location_slug": "tucson-az-appliance-pickup",
+  "service_slug": "tucson-az-washer-dryer-pickup",
+  "location_ceiling": 564,
+  "scope": "two Tucson URLs only; separate owner-approved policy merge before activation; manual coordination; no automatic dispatch; no other inventory expansion",
+  "source_evidence_pr": 1836
+}
