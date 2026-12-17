@@ -9,7 +9,7 @@ class ArizonaGold(unittest.TestCase):
   self.assertEqual(check_manifest(self.manifest),[])
   self.assertEqual(len(self.m["communities"]),70)
   self.assertEqual(len(self.pages)+len(self.m["preserved_existing_category_paths"]),350+len(self.m.get("county_request_paths",[])))
-  self.assertEqual(set(self.m.get("county_request_paths",[])),{f"{county}-county-az-{intent}-pickup/index.html" for county in ("maricopa","pinal") for intent in ("appliance","washer-dryer")})
+  self.assertEqual(set(self.m.get("county_request_paths",[])),{f"{county}-county-az-{intent}-pickup/index.html" for county in ("maricopa","pinal","pima") for intent in ("appliance","washer-dryer")})
   self.assertTrue(set(self.m["county_request_paths"])<=set(self.pages))
   self.assertFalse(set(self.pages)&set(self.m["preserved_existing_category_paths"]))
   for path in self.m["preserved_existing_category_paths"]:self.assertTrue((ROOT/path).is_file(),path)
