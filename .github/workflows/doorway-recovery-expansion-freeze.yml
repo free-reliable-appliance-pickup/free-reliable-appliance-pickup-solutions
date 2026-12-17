@@ -147,7 +147,29 @@ jobs:
           print('New exposure violations:',len(problems))
           for p in problems:
               print(p)
+          # A separately merged policy record is mandatory; a candidate cannot
+          # authorize itself. Exact additions only; all other expansion stays frozen.
+          policy_path = 'data/seo-policy/tucson-indexing-exception-20261217.json'
+          expected_policy = {"policy_id":"tucson-two-url-20261217","activation_pr":1837,"location_slug":"tucson-az-appliance-pickup","service_slug":"tucson-az-washer-dryer-pickup","location_ceiling":564,"scope":"two Tucson URLs only; separate owner-approved policy merge before activation; manual coordination; no automatic dispatch; no other inventory expansion","source_evidence_pr":1836}
+          tucson_exposure = frozenset(["NEW SITEMAP URL https://freereliableappliancepickup.com/tucson-az-appliance-pickup/","NEW SITEMAP URL https://freereliableappliancepickup.com/tucson-az-washer-dryer-pickup/","NEW APPROVAL data/approved-indexable-locations.txt tucson-az-appliance-pickup","NEW APPROVAL data/approved-indexable-service-pages.txt tucson-az-washer-dryer-pickup","NEWLY INDEXABLE HTML tucson-az-appliance-pickup/index.html","NEWLY INDEXABLE HTML tucson-az-washer-dryer-pickup/index.html"])
+          def exact_tucson_exception(problems, old_policy, new_policy):
+              return (old_policy == new_policy == expected_policy
+                      and len(problems) == len(tucson_exposure)
+                      and set(problems) == tucson_exposure)
+          assert exact_tucson_exception(list(tucson_exposure), expected_policy, expected_policy)
+          assert not exact_tucson_exception(list(tucson_exposure), None, expected_policy)
+          assert not exact_tucson_exception(list(tucson_exposure) + ['NEWLY INDEXABLE HTML other/index.html'], expected_policy, expected_policy)
+          assert not exact_tucson_exception(list(tucson_exposure)[:-1], expected_policy, expected_policy)
+          assert not exact_tucson_exception(list(tucson_exposure), expected_policy, {})
           if problems:
-              raise SystemExit('Doorway recovery freeze: additions require a separately reviewed policy change.')
-          print('PASS: no newly exposed URLs detected by the freeze.')
+              import json
+              old_policy = json.loads(prior(policy_path)) if policy_path in old_paths else None
+              new_policy = json.loads(Path(policy_path).read_text()) if policy_path in new_paths else None
+              # Require the prior, independently merged policy, and the full exact six
+              # additions. No partial publication, extra slug, or new self-approval.
+              if not exact_tucson_exception(problems, old_policy, new_policy):
+                  raise SystemExit('Doorway recovery freeze: additions require a separately reviewed policy change.')
+              print('PASS: exact separately approved two-URL Tucson policy exception; all other expansion remains frozen.')
+          else:
+              print('PASS: no newly exposed URLs detected by the freeze.')
           PY
