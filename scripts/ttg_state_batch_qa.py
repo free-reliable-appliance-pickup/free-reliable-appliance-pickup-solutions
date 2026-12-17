@@ -110,6 +110,7 @@ def approved_index_paths(root, code):
         and isinstance(zips, list) and len(zips) == len(set(zips)) == 36
         and all(isinstance(z, str) and re.fullmatch(r"\d{5}", z) for z in zips)
         and zips == coverage["accepted_request_zips"]
+        and set(zips) == set("85614 85622 85629 85641 85653 85658 85701 85704 85705 85706 85710 85711 85712 85713 85714 85715 85716 85718 85719 85730 85735 85736 85737 85739 85741 85742 85743 85745 85746 85747 85748 85749 85750 85755 85756 85757".split())
         and operator["radius_miles"] == coverage["radius_miles"] == 45
         and operator["manual_coordination"] is True
         and operator["automatic_dispatch"] is False

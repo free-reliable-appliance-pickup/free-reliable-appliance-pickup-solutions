@@ -54,6 +54,11 @@ class ArizonaGold(unittest.TestCase):
     modified=copy.deepcopy(ledger);modified["scoped_index_activation"][key]=value
     target.write_text(json.dumps(modified))
     with self.assertRaises((ValueError,KeyError,TypeError)):approved_index_paths(root,"AZ")
+   modified=copy.deepcopy(ledger)
+   modified["scoped_index_activation"]["operator_confirmation"]["zip_codes"][0]="10001"
+   modified["owner_coverage_confirmation"]["accepted_request_zips"][0]="10001"
+   target.write_text(json.dumps(modified))
+   with self.assertRaises(ValueError):approved_index_paths(root,"AZ")
    target.write_text(json.dumps(ledger));self.assertEqual(approved_index_paths(root,"AZ"),TUCSON_INDEX_PATHS)
    self.assertEqual(approved_index_paths(root,"OR"),set())
    del ledger["scoped_index_activation"];target.write_text(json.dumps(ledger));self.assertEqual(approved_index_paths(root,"AZ"),set())
