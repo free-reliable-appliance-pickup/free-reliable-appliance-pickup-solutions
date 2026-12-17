@@ -15066,6 +15066,27 @@
         "/tucson-az-freezer-pickup/",
         "/tucson-az-stove-oven-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Tucson surrounding communities factual geography and laundry intake scope",
+      "reason": "Pima County official community list https://www.pima.gov/living-in-pima-county identifies Oro Valley, Sahuarita, Green Valley, Vail, Catalina and South Tucson. Replace the inaccurate Pima and Santa Cruz county label on fourteen existing request-only guides; use Tucson area for Marana to avoid an unsupported single-county boundary assertion. Seven dedicated laundry forms retain washer, dryer, set and multiple laundry appliances only; other appliance categories remain available on existing general pages. Preserve all other HTML bytes, metadata, images, canonical, noindex, endpoint, ZIP, privacy, routing and existing experiment entries. No new URL or service activation.",
+      "pages": [
+        "/oro-valley-az-appliance-pickup/",
+        "/oro-valley-az-washer-dryer-pickup/",
+        "/marana-az-appliance-pickup/",
+        "/marana-az-washer-dryer-pickup/",
+        "/sahuarita-az-appliance-pickup/",
+        "/sahuarita-az-washer-dryer-pickup/",
+        "/green-valley-az-appliance-pickup/",
+        "/green-valley-az-washer-dryer-pickup/",
+        "/vail-az-appliance-pickup/",
+        "/vail-az-washer-dryer-pickup/",
+        "/catalina-az-appliance-pickup/",
+        "/catalina-az-washer-dryer-pickup/",
+        "/south-tucson-az-appliance-pickup/",
+        "/south-tucson-az-washer-dryer-pickup/"
+      ]
     }
   ]
 }
