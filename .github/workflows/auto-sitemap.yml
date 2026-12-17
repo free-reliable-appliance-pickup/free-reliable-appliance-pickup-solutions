@@ -10,6 +10,7 @@ on:
       - 'data/approved-indexable-locations.txt'
       - 'data/approved-indexable-service-pages.txt'
       - '.github/workflows/auto-sitemap.yml'
+      - 'data/seo-policy/tucson-indexing-exception-20261217.json'
   pull_request:
     paths:
       - 'sitemap.xml'
@@ -18,6 +19,7 @@ on:
       - 'data/approved-indexable-locations.txt'
       - 'data/approved-indexable-service-pages.txt'
       - '.github/workflows/auto-sitemap.yml'
+      - 'data/seo-policy/tucson-indexing-exception-20261217.json'
   workflow_dispatch:
 permissions:
   contents: read
