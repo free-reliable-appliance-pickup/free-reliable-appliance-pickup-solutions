@@ -72,6 +72,15 @@
       "method": "direct Formspree endpoint submission; not a browser UI submission",
       "result": "Verified Formspree notification in business inbox, matching source page, manual review, request-only routing and explicit no-dispatch instructions.",
       "scope": "Tucson general endpoint delivery only. No actual pickup, partner assignment, statewide form certification, browser validation or indexing authorization. No personal data retained."
+    },
+    "browser_read_only_qa": {
+      "observed_on": "2026-12-17",
+      "workflow_run_id": 50005684583,
+      "job_id": 154142509843,
+      "qa_pr": 1823,
+      "qa_head": "fdb7c74ed5ec2395c2be803266b03ce1217b0698",
+      "result": "25 of 25 live rendered forms passed; 19 southern Arizona paths and 6 representative other paths.",
+      "scope": "Read-only Chromium mobile viewport verification of simplified problem prompt, conditional required field, removal of redundant fields and optional paid choice. External requests and submissions blocked. Separate from direct endpoint receipt; not browser-to-inbox proof, operator verification, indexing approval or statewide release readiness."
     }
   }
 }
