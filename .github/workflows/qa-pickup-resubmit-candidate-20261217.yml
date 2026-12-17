@@ -1,0 +1,118 @@
+name: QA ONLY - candidate pickup submit regression (DO NOT MERGE)
+on:
+  pull_request:
+    types: [opened]
+    paths: ['.github/workflows/qa-pickup-resubmit-candidate-20261217.yml']
+permissions:
+  contents: read
+jobs:
+  single-controlled-test:
+    if: github.run_attempt == 1 && github.head_ref == 'qa/pickup-resubmit-candidate-20261217' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: e2684750339dad9c652faa2f4dcfe348be7edf56
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Trace submit events and intercept every outgoing POST
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlparse, parse_qs
+          from pathlib import Path
+          candidate = Path('assets/customer-routing.js').read_text(encoding='utf-8')
+          site = "https://freereliableappliancepickup.com"
+          slug = "tucson-az-appliance-pickup"
+          target = site + "/" + slug + "/"
+          endpoint = "https://formspree.io/f/mvzeapzd"
+          marker = "FRAP MOCK QA - NO NETWORK SUBMISSION"
+          details = marker + "; synthetic test only; no appliance or customer exists; discard; do not contact or assign any partner."
+          name = "FRAP CONTROLLED TEST - NOT A CUSTOMER"
+          address = "CONTROLLED TEST ONLY - NO REAL PICKUP ADDRESS"
+          sent = 0
+          rejected = []
+          responses = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              ctx = browser.new_context(viewport={"width":390,"height":844}, service_workers="block")
+              def gate(route):
+                  global sent
+                  req = route.request
+                  u = urlparse(req.url)
+                  if req.method == "GET" and u.scheme == "https" and u.netloc == urlparse(site).netloc and u.path == "/assets/customer-routing.js":
+                      print("SERVING EXACT CANDIDATE JS", flush=True)
+                      return route.fulfill(status=200, content_type="application/javascript", body=candidate)
+                  if req.method in ("GET", "HEAD") and u.scheme == "https" and u.netloc == urlparse(site).netloc:
+                      return route.continue_()
+                  if req.method == "POST":
+                      if req.url == endpoint:
+                          sent += 1
+                          d = parse_qs(req.post_data or "", keep_blank_values=True)
+                          print("MOCK POST", sent, "keys", sorted(d.keys()), "routing", d.get("Routing Market Status"), d.get("Routing Decision"), "partner blank", not any(d.get("Routing Partner ID",[])), flush=True)
+                          assert d.get("Routing Market Status") == ["request-only"] and d.get("Routing Decision") == ["NATIONAL_INTAKE"] and not any(d.get("Routing Partner ID",[])) and not any(d.get("Routing Backup Partner ID",[])) and d.get("SEO Page Creation") == ["Disabled"], "mock routing safety mismatch"
+                          return route.fulfill(status=200, content_type="text/html", body="<html><body>LOCAL MOCK ONLY</body></html>")
+                      rejected.append("non-Formspree POST blocked")
+                  return route.abort()
+              ctx.route("**/*", gate)
+              ctx.add_init_script("""(() => {
+                const log = (...x) => console.log('QA_TRACE', ...x);
+                const orig = HTMLFormElement.prototype.requestSubmit;
+                HTMLFormElement.prototype.requestSubmit = function(...args) {
+                  log('requestSubmit', args[0]?.tagName || 'none', this.dataset.customerRoutingQualified, this.checkValidity());
+                  try { return orig.apply(this,args); } catch(e) { log('requestSubmit error',String(e)); throw e; }
+                };
+                document.addEventListener('submit', e => {log('submit capture',e.target.dataset.customerRoutingQualified,e.defaultPrevented); queueMicrotask(()=>log('submit microtask',e.defaultPrevented));},true);
+                document.addEventListener('invalid',e=>log('invalid',e.target.name),true);
+                document.addEventListener('routingcancel',()=>log('routingcancel'),true);
+                window.addEventListener('unhandledrejection',e=>log('unhandledrejection',String(e.reason)));
+              })()""")
+              page = ctx.new_page()
+              page.on("console", lambda m: print(m.text, flush=True) if m.text.startswith("QA_TRACE") else None)
+              page.on("pageerror", lambda e: print("PAGE_ERROR", str(e), flush=True))
+              page.on("response", lambda r: responses.append(r.status) if r.url == endpoint and r.request.method == "POST" else None)
+              response = page.goto(target, wait_until="domcontentloaded", timeout=25000)
+              assert response and response.ok and page.url == target, "live page unavailable or redirected"
+              form = page.locator("form[action='https://formspree.io/f/mvzeapzd']").filter(has=page.locator("select[name='condition']"))
+              assert form.count() == 1
+              form.locator("xpath=self::*[@data-appliance-intake-simplified='1'][@data-customer-routing-wired='1']").wait_for(state="attached", timeout=15000)
+              def field(n): return form.locator("[name='"+n+"']")
+              def choose(n, words):
+                  opts = field(n).locator("option").evaluate_all("opts => opts.map(o => ({value:o.value, text:o.textContent}))")
+                  matches = [o["value"] for o in opts if o["value"] and all(w.lower() in o["text"].lower() for w in words)]
+                  assert len(matches) == 1, "ambiguous option: " + n
+                  field(n).select_option(matches[0])
+              for n,v in {"name":name,"phone":"6027267552","address":address,"city":"Tucson","zip":"85701"}.items():
+                  field(n).fill(v)
+              field("state").select_option("AZ")
+              choose("appliance", ["washer","dryer","set"])
+              choose("condition", ["working","issues"])
+              field("condition_details").fill(details)
+              choose("floor", ["garage"])
+              choose("stairs", ["no stairs"])
+              choose("photos_available", ["no photos yet"])
+              for n in ("message","appliance_details"):
+                  f = field(n)
+                  if f.count() == 1 and f.is_visible() and f.get_attribute("required") is not None:
+                      f.fill(details)
+              assert field("paid_option").input_value() == ""
+              field("privacy_acknowledgment").check()
+              assert form.evaluate("f => f.checkValidity()"), "native form validation failed"
+              print("Clicking visible submit against local mock only", flush=True)
+              try:
+                  form.locator("button[type=submit]").click(timeout=15000)
+                  page.wait_for_timeout(15000)
+              finally:
+                  print("POST_COUNT", sent, "POST_HTTP_STATUS", responses, "BLOCKED", rejected, flush=True)
+                  browser.close()
+              assert sent == 1 and len(responses) == 1, "mock submission not confirmed; inspect trace"
+              assert 200 <= responses[0] < 400, "endpoint did not accept browser POST"
+              print("Local mock POST observed; no external submission or inbox claim.", flush=True)
+          PY
