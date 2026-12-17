@@ -15087,6 +15087,17 @@
         "/south-tucson-az-appliance-pickup/",
         "/south-tucson-az-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Pima County remaining linked community geography and laundry intake",
+      "reason": "Official Pima County neighborhood information https://www.pima.gov/2e-neighborhoods-and-communities-element identifies Casas Adobes and Tanque Verde. Correct four existing request-only guides linked by the new county pages; limit two dedicated laundry forms to laundry appliances. Reverse-byte verification preserves other HTML, metadata, photos, canonical, noindex, endpoints, privacy, ZIP, routing and prior SEO records. No new URL, indexing or service activation.",
+      "pages": [
+        "/casas-adobes-az-appliance-pickup/",
+        "/casas-adobes-az-washer-dryer-pickup/",
+        "/tanque-verde-az-appliance-pickup/",
+        "/tanque-verde-az-washer-dryer-pickup/"
+      ]
     }
   ]
 }
