@@ -11,6 +11,26 @@ PAGES = ["/tucson-az-appliance-pickup/","/oro-valley-az-appliance-pickup/","/mar
 QUESTION = "If free pickup is unavailable, would you consider paying a pickup fee? (Optional)"
 ENDPOINT = "https://formspree.io/f/mvzeapzd"
 
+def assert_single_problem_question(form):
+    problem = form.locator("[name='condition_details']")
+    assert problem.count() == 1, "duplicate or missing problem description"
+    assert problem.evaluate("el => el.labels[0].textContent.trim()") == "Please explain if there's any problem with the appliance."
+    condition = form.locator("select[name='condition']")
+    current = condition.input_value()
+    options = condition.locator("option").evaluate_all("opts => opts.map(o => o.value)")
+    fully = next((v for v in options if v.lower() == "fully working"), None)
+    if fully:
+        condition.select_option(fully)
+        assert problem.get_attribute("required") is None
+    fault = next((v for v in options if "issues" in v.lower() or "repair" in v.lower()), None)
+    if fault:
+        condition.select_option(fault)
+        assert problem.get_attribute("required") is not None
+    condition.select_option(current)
+    for extra in form.locator("textarea[name='message'],textarea[name='appliance_details']").all():
+        prompt = extra.evaluate("el => el.labels[0].textContent + ' ' + el.placeholder")
+        assert not any(term in prompt.lower() for term in ("condition", "damage", "problem", "repair", "whether it works", "what works")), prompt
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -29,6 +49,7 @@ def main():
                     assert response and response.status == 200, "page unavailable"
                     form = page.locator("form[action='" + ENDPOINT + "']")
                     assert form.count() == 1, "approved form missing or duplicate"
+                    assert_single_problem_question(form)
                     paid = form.locator("select[name='paid_option'],select[name='paid_removal_preference']")
                     page.wait_for_function("""q => Array.from(document.querySelectorAll('form select[name="paid_option"],form select[name="paid_removal_preference"]')).some(s => s.closest('label') && s.closest('label').textContent.startsWith(q))""", arg=QUESTION, timeout=15000)
                     assert paid.count() == 1, "duplicate fee question"
@@ -36,7 +57,8 @@ def main():
                         assert form.locator("[name=access]").count() == 0, "redundant Phoenix access input remains"
                         assert form.locator("[name=floor][required]").count() == 1
                         assert form.locator("[name=stairs][required]").count() == 1
-                        assert form.locator("[name=message][required]").count() == 1
+                        assert form.locator("[name=message]").count() == 1
+                        assert form.locator("[name=message][required]").count() == 0
                     assert paid.get_attribute("required") is None, "fee opt-in must be optional"
                     assert paid.locator("option").all_text_contents() == ["Select (optional)","Yes","No"], "unexpected fee choices"
                     assert paid.input_value() == "", "fee consent must not default to Yes"
@@ -53,6 +75,19 @@ def main():
                 except Exception as exc:
                     failures.append(f"{path}: {exc}")
                     print("FAIL", failures[-1], flush=True)
+                finally:
+                    page.close()
+            for path in ["/", "/rancho-cucamonga-appliance-pickup/", "/eugene-appliance-pickup/", "/orange-county-appliance-pickup/"]:
+                page = context.new_page()
+                try:
+                    response = page.goto(base + path, wait_until="domcontentloaded", timeout=30000)
+                    assert response and response.status == 200
+                    form = page.locator("form[action='" + ENDPOINT + "']").filter(has=page.locator("select[name='condition']"))
+                    assert form.count() == 1
+                    assert_single_problem_question(form)
+                    print("PASS shared form", path, flush=True)
+                except Exception as exc:
+                    failures.append(f"{path}: {exc}")
                 finally:
                     page.close()
             browser.close()
