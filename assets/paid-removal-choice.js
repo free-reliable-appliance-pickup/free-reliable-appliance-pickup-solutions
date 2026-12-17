@@ -4,6 +4,25 @@
   'use strict';
   const api=window.FreeReliableCustomerRouting;
   if(!api)return;
+function simplifySouthernArizonaIntake(){
+const path=(location.pathname||'/').slice(api.siteBase().length-1).replace(/\/?$/,'/');
+if(!/^\/(?:tucson|oro-valley|marana|sahuarita|green-valley|vail|catalina|south-tucson|flowing-wells|casas-adobes|tanque-verde|nogales|rio-rico|pima-county)-az-(?:appliance|washer-dryer|refrigerator|freezer|stove-oven)-pickup\/$/.test(path))return;
+document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
+if(!api.isCustomerPickupForm(form))return;
+const access=form.querySelector('input[name="access"]');
+const accessLabel=access&&access.closest('label');
+if(accessLabel&&accessLabel.textContent.trim()==='Loading access, stairs, parking and carry distance'&&form.querySelector('[name="floor"][required]')&&form.querySelector('[name="stairs"][required]'))accessLabel.remove();
+const paid=form.querySelector('select[name="paid_option"]');
+const label=paid&&paid.closest('label');
+if(!label||!label.textContent.trim().startsWith('Optional paid removal quote only if free pickup is unavailable'))return;
+const current=paid.value;
+label.firstChild.textContent='If free pickup is unavailable, would you consider paying a pickup fee? (Optional)';
+paid.textContent='';
+[['','Select (optional)'],['quote_only','Yes'],['free_only','No']].forEach(([value,title])=>{const option=document.createElement('option');option.value=value;option.textContent=title;paid.appendChild(option);});
+paid.value=['quote_only','free_only'].includes(current)?current:'';
+});
+}
+  simplifySouthernArizonaIntake();
   document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
     if(!api.isCustomerPickupForm(form)||(form.querySelector('[name="paid_removal_preference"]')||form.querySelector('[name="paid_option"]')))return;
     const submit=form.querySelector('button[type="submit"],input[type="submit"]');

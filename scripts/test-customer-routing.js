@@ -483,6 +483,33 @@ async function main(){
     'Optional quote enhancer must not duplicate existing city choice');
   console.log('PASS: six static priority-city opt-in forms and duplicate avoidance');
 
+  // Exercise the actual optional form enhancer in isolated DOM stubs.
+  const vm=require('node:vm');
+  for(const [pathname,base,expected] of [
+    ['/oro-valley-az-appliance-pickup/','/',true],
+    ['/marana-az-washer-dryer-pickup/','/',true],
+    ['/repo/tanque-verde-az-freezer-pickup/','/repo/',true],
+    ['/phoenix-appliance-pickup/','/',false],
+    ['/rancho-cucamonga-appliance-pickup/','/',false]
+  ]){
+    let removed=false;
+    const accessLabel={textContent:'Loading access, stairs, parking and carry distance',remove(){removed=true;}};
+    const paidLabel={textContent:'Optional paid removal quote only if free pickup is unavailable',firstChild:{textContent:'old'}};
+    const paid={value:'quote_only',options:[],closest:()=>paidLabel,appendChild(o){this.options.push(o);}};
+    const form={querySelector(selector){
+      if(selector==='input[name="access"]')return {closest:()=>accessLabel};
+      if(selector==='select[name="paid_option"]'||selector==='[name="paid_option"]')return paid;
+      if(selector==='[name="floor"][required]'||selector==='[name="stairs"][required]')return {};
+      return null;
+    }};
+    vm.runInNewContext(quoteEnhancement,{location:{pathname},window:{FreeReliableCustomerRouting:{siteBase:()=>base,isCustomerPickupForm:()=>true}},document:{querySelectorAll:()=>[form],createElement:()=>({})}});
+    assertEqual(removed,expected,pathname+' redundant access removal');
+    assertEqual(paidLabel.firstChild.textContent,expected?'If free pickup is unavailable, would you consider paying a pickup fee? (Optional)':'old',pathname+' question');
+    assertEqual(paid.options.map(o=>o.value+':'+o.textContent).join('|'),expected?':Select (optional)|quote_only:Yes|free_only:No':'',pathname+' submission values retained');
+    assertEqual(paid.value,'quote_only',pathname+' existing choice retained');
+  }
+  console.log('PASS: Southern Arizona form simplification and out-of-region isolation');
+
 
   global.location.pathname='/denver-refrigerator-pickup/';
   const denver=mockForm({state:'Colorado',appliance:'Refrigerator'});
