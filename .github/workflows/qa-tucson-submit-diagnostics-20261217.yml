@@ -1,7 +1,7 @@
 name: QA ONLY - Tucson submit diagnostics, mock network only (DO NOT MERGE)
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     paths: ['.github/workflows/qa-tucson-submit-diagnostics-20261217.yml']
 permissions:
   contents: read
@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9443e9570d6c5c2bf10a7a36120b94f0de043bb5
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -23,6 +27,10 @@ jobs:
           python - <<'PY'
           from playwright.sync_api import sync_playwright
           from urllib.parse import urlparse, parse_qs
+          from pathlib import Path
+          candidate = Path('assets/customer-routing.js').read_text()
+          assert 'Yield to a new task' in candidate
+          served_candidate = []
           site = "https://freereliableappliancepickup.com"
           slug = "tucson-az-appliance-pickup"
           target = site + "/" + slug + "/"
@@ -41,6 +49,9 @@ jobs:
                   global sent
                   req = route.request
                   u = urlparse(req.url)
+                  if req.method == "GET" and u.scheme == "https" and u.netloc == urlparse(site).netloc and u.path == "/assets/customer-routing.js":
+                      served_candidate.append(True)
+                      return route.fulfill(status=200, content_type="application/javascript", body=candidate)
                   if req.method in ("GET", "HEAD") and u.scheme == "https" and u.netloc == urlparse(site).netloc:
                       return route.continue_()
                   if req.method == "POST":
@@ -48,6 +59,7 @@ jobs:
                           sent += 1
                           d = parse_qs(req.post_data or "", keep_blank_values=True)
                           print("MOCK POST", sent, "keys", sorted(d.keys()), "routing", d.get("Routing Market Status"), d.get("Routing Decision"), "partner blank", not any(d.get("Routing Partner ID",[])), flush=True)
+                          assert d.get("Routing Market Status") == ["request-only"] and d.get("Routing Decision") == ["NATIONAL_INTAKE"] and not any(d.get("Routing Partner ID", [])) and d.get("condition_details") == [details], "mock payload safety mismatch"
                           return route.fulfill(status=200, content_type="text/html", body="<html><body>LOCAL MOCK ONLY</body></html>")
                       rejected.append("non-Formspree POST blocked")
                   return route.abort()
@@ -102,6 +114,7 @@ jobs:
               finally:
                   print("POST_COUNT", sent, "POST_HTTP_STATUS", responses, "BLOCKED", rejected, flush=True)
                   browser.close()
+              assert served_candidate, "candidate script was not served"
               assert sent == 1 and len(responses) == 1, "mock submission not confirmed; inspect trace"
               assert 200 <= responses[0] < 400, "endpoint did not accept browser POST"
               print("Local mock POST observed; no external submission or inbox claim.", flush=True)
