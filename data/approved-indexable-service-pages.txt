@@ -395,3 +395,4 @@ grants-pass-washer-dryer-pickup
 springfield-stove-pickup
 springfield-refrigerator-pickup
 springfield-washer-dryer-pickup
+tucson-az-washer-dryer-pickup

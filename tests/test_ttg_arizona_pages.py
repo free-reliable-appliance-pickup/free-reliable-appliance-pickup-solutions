@@ -1,6 +1,7 @@
 """Arizona TTG Gold: only missing local pages; preserve known organic routes."""
-import json,re,unittest
-from scripts.ttg_state_batch_qa import ROOT,Page,check_manifest
+import json,re,unittest,tempfile,copy
+from pathlib import Path
+from scripts.ttg_state_batch_qa import ROOT,Page,check_manifest,approved_index_paths,TUCSON_INDEX_PATHS
 class ArizonaGold(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -23,7 +24,9 @@ class ArizonaGold(unittest.TestCase):
    html=(ROOT/path).read_text();p=Page();p.feed(html)
    self.assertEqual(p.h1,1,path);self.assertEqual(len(p.forms),1,path)
    self.assertEqual(len(p.images),2,path);self.assertEqual(p.state_options,["","AZ"],path)
-   for q in ("Free Reliable Appliance Pickup","noindex, follow",'name="source_page"','name="phone"','name="photos_available"','name="paid_option"','name="privacy_acknowledgment"','name="_subject" value="AZ ','https://formspree.io/f/mvzeapzd'):
+   expected_robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" if path in approved_index_paths(ROOT,"AZ") else "noindex, follow"
+   self.assertEqual(p.robots,[expected_robots],path)
+   for q in ("Free Reliable Appliance Pickup",'name="source_page"','name="phone"','name="photos_available"','name="paid_option"','name="privacy_acknowledgment"','name="_subject" value="AZ ','https://formspree.io/f/mvzeapzd'):
     self.assertIn(q,html,path)
    self.assertNotIn("pickup eligibility",html.lower(),path)
    self.assertNotIn("New Mexico",html,path)
@@ -36,9 +39,29 @@ class ArizonaGold(unittest.TestCase):
  def test_indexing_release_guard(self):
   self.assertIn("Arizona Free Appliance Pickup",(ROOT/"arizona-appliance-pickup/index.html").read_text())
   sitemap=(ROOT/"sitemap.xml").read_text()
-  for path in self.pages:self.assertNotIn("https://freereliableappliancepickup.com/"+path.replace("index.html",""),sitemap)
+  approved=approved_index_paths(ROOT,"AZ")
+  self.assertEqual(approved,TUCSON_INDEX_PATHS)
+  for path in self.pages:
+   loc="<loc>https://freereliableappliancepickup.com/"+path.removesuffix("index.html")+"</loc>"
+   self.assertEqual(sitemap.count(loc),int(path in approved),path)
   l=json.loads((ROOT/"data/ttg-release-readiness/AZ.json").read_text());self.assertEqual(l["verified_cities"],[])
   self.assertFalse(l["form_receipt"]["verified"]);self.assertFalse(l["owner_release_approval"]["approved"])
+ def test_scoped_activation_fails_closed(self):
+  ledger=json.loads((ROOT/"data/ttg-release-readiness/AZ.json").read_text())
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);target=root/"data/ttg-release-readiness/AZ.json";target.parent.mkdir(parents=True)
+   for key,value in (("paths",["pima-county-az-appliance-pickup/index.html"]),("owner_approval",{"approved":False}),("operator_confirmation",{"automatic_dispatch":True}),("form_receipt",{"verified":False})):
+    modified=copy.deepcopy(ledger);modified["scoped_index_activation"][key]=value
+    target.write_text(json.dumps(modified))
+    with self.assertRaises((ValueError,KeyError,TypeError)):approved_index_paths(root,"AZ")
+   modified=copy.deepcopy(ledger)
+   modified["scoped_index_activation"]["operator_confirmation"]["zip_codes"][0]="10001"
+   modified["owner_coverage_confirmation"]["accepted_request_zips"][0]="10001"
+   target.write_text(json.dumps(modified))
+   with self.assertRaises(ValueError):approved_index_paths(root,"AZ")
+   target.write_text(json.dumps(ledger));self.assertEqual(approved_index_paths(root,"AZ"),TUCSON_INDEX_PATHS)
+   self.assertEqual(approved_index_paths(root,"OR"),set())
+   del ledger["scoped_index_activation"];target.write_text(json.dumps(ledger));self.assertEqual(approved_index_paths(root,"AZ"),set())
  def test_state_hub_customer_intake_first(self):
   h=(ROOT/"arizona-appliance-pickup/index.html").read_text()
   self.assertIn("Arizona Free Appliance Pickup",h)

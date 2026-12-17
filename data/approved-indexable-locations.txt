@@ -563,3 +563,4 @@ selma-washer-dryer-pickup
 san-joaquin-county-appliance-pickup
 grants-pass-appliance-pickup
 springfield-appliance-pickup
+tucson-az-appliance-pickup
