@@ -56,6 +56,13 @@
       "85757"
     ],
     "scope": "Owner confirmed partner accepts requests in these ZIP codes, subject to individual address within 45 miles and appliance qualification. Request acceptance only; no pickup guarantee or statewide coverage.",
-    "release_status": "evidence-only; form receipt and owner indexing release approval pending; no routing or indexing activation"
+    "release_status": "evidence-only; historical receipt observed; controlled current-form receipt, verified city-specific release scope and explicit owner indexing approval pending; no routing or indexing activation"
+  },
+  "observed_delivery_evidence": {
+    "observed_on": "2026-12-16",
+    "source_page": "tucson-az-appliance-pickup",
+    "evidence": "Formspree notification received in the business inbox; source_page matched the Tucson general intake. Submitted 2026-12-17 03:30 UTC (December 16 local).",
+    "scope": "Historical production receipt predates the simplified intake release; confirms delivery for that earlier form only. Not a controlled current-version end-to-end test, not proof of customer authenticity or partner acceptance of an individual request. No personal data retained.",
+    "current_form_receipt_verified": false
   }
 }
