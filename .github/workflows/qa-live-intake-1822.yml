@@ -1,0 +1,67 @@
+name: QA only - deployed pickup forms after 1822
+on:
+  pull_request:
+    paths: ['.github/workflows/qa-live-intake-1822.yml']
+permissions:
+  contents: read
+jobs:
+  live-read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Verify live rendered forms without submissions
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlparse
+          host = "https://freereliableappliancepickup.com"
+          pages = ["/tucson-az-appliance-pickup/", "/tucson-az-washer-dryer-pickup/", "/tucson-az-refrigerator-pickup/", "/tucson-az-freezer-pickup/", "/tucson-az-stove-oven-pickup/", "/pima-county-az-appliance-pickup/", "/pima-county-az-washer-dryer-pickup/", "/oro-valley-az-appliance-pickup/", "/marana-az-appliance-pickup/", "/sahuarita-az-appliance-pickup/", "/phoenix-appliance-pickup/", "/phoenix-washer-dryer-pickup/", "/", "/rancho-cucamonga-appliance-pickup/", "/orange-county-appliance-pickup/", "/eugene-appliance-pickup/"]
+          failures = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              ctx = browser.new_context(viewport={"width":390,"height":844}, service_workers="block")
+              ctx.route("**/*", lambda r: r.continue_() if r.request.method in ("GET","HEAD") and urlparse(r.request.url).netloc == urlparse(host).netloc else r.abort())
+              for path in pages:
+                  page = ctx.new_page()
+                  try:
+                      response = page.goto(host + path, wait_until="domcontentloaded", timeout=20000)
+                      assert response and response.ok, "HTTP error"
+                      form = page.locator("form[action='https://formspree.io/f/mvzeapzd']").filter(has=page.locator("select[name='condition']"))
+                      form.locator("xpath=self::*[@data-appliance-intake-simplified='1']").wait_for(state="attached", timeout=12000)
+                      problem = form.locator("[name='condition_details']")
+                      assert problem.count() == 1
+                      assert problem.evaluate("el => el.labels[0].textContent.trim()") == "Please explain if there's any problem with the appliance."
+                      assert form.locator("input[name=brand_model],input[name=brand],input[name=model],input[name=quantity],select[name=quantity],input[name=appliance_quantity]").count() == 0
+                      for field in form.locator("textarea[name=message],textarea[name=appliance_details]").all():
+                          prompt = field.evaluate("el => (el.labels[0].textContent + ' ' + el.placeholder).toLowerCase()")
+                          assert not any(w in prompt for w in ("brand","model","quantity","condition","damage","problem","repair","appliance details")), prompt
+                      condition = form.locator("select[name=condition]")
+                      vals = condition.locator("option").evaluate_all("opts => opts.map(o => o.value)")
+                      fully = next((v for v in vals if v.lower() == "fully working"), None)
+                      fault = next((v for v in vals if "issues" in v.lower() or "repair" in v.lower()), None)
+                      if fully:
+                          condition.select_option(fully)
+                          assert problem.get_attribute("required") is None
+                      if fault:
+                          condition.select_option(fault)
+                          assert problem.get_attribute("required") is not None
+                      assert form.locator("select[name=paid_option],select[name=paid_removal_preference]").count() == 1
+                      assert form.locator("select[name=paid_option],select[name=paid_removal_preference]").input_value() == ""
+                      print("PASS LIVE", path, flush=True)
+                  except Exception as e:
+                      failures.append(path)
+                      print("FAIL LIVE", path, str(e), flush=True)
+                  finally:
+                      page.close()
+              browser.close()
+          if failures:
+              raise SystemExit("Failed: " + ", ".join(failures))
+          print("PASS all", len(pages), "live rendered forms; no submissions")
+          PY
