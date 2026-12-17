@@ -53,6 +53,7 @@ jobs:
                           condition.select_option(fault)
                           assert problem.get_attribute("required") is not None
                       assert form.locator("select[name=paid_option],select[name=paid_removal_preference]").count() == 1
+                      assert form.locator("select[name=paid_option],select[name=paid_removal_preference]").get_attribute("required") is None
                       assert form.locator("select[name=paid_option],select[name=paid_removal_preference]").input_value() == ""
                       print("PASS LIVE", path, flush=True)
                   except Exception as e:
@@ -103,7 +104,9 @@ jobs:
               for form in scan.forms:
                   if 'formspree.io' not in form['action']: continue
                   names={name for tag,name,kind in form['fields'] if kind!='hidden'}
-                  if not names.intersection({'appliance','appliance_type','appliance_types','condition','condition_details','appliance_details'}): continue
+                  if not names.intersection({'appliance','appliances','appliance_type','appliance_types','condition','condition_details','appliance_details'}): continue
+                  if not (names.intersection({'phone','telephone','tel','email'}) and (names.intersection({'zip','zipcode','zip_code','address','pickup_address','street_address','city','pickup_city'}) or 'pickup' in str(p).lower())): continue
+                  if p.parts[0] == 'reviews': continue
                   counts['pickup_candidates']+=1
                   condition=any(tag=='select' and name=='condition' for tag,name,kind in form['fields'])
                   status='shared_eligible' if scan.shared and condition else 'missing_shared_script' if not scan.shared else 'nonstandard_condition'
