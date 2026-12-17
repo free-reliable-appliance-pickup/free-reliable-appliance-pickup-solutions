@@ -15098,6 +15098,15 @@
         "/tanque-verde-az-appliance-pickup/",
         "/tanque-verde-az-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Phoenix customer form technical usability and quote-consent clarification",
+      "reason": "Owner requested removal of redundant mandatory loading-access question and simple optional Yes/No fee-interest wording. Live forms confirmed the extra required access field despite separate required floor and stairs fields. Earlier PR #1819 browser-tested these exact intake corrections before separating the protected pages. Keep required floor, stairs and appliance details, existing Formspree endpoint and original quote_ok/free_only/blank values; retain separate quote approval statement. Laundry details permit unusual access restrictions if applicable. Only form markup changes; reverse-byte verification outside the form preserves navigation experiment, search titles, canonical, robots, images, links and contact information. This technical maintenance is not a ranking experiment or evidence of ranking gains; note that form completion/lead conversion comparisons may be confounded by the usability fix. Keep existing SEO observation dates and registry experiments intact.",
+      "pages": [
+        "/phoenix-appliance-pickup/",
+        "/phoenix-washer-dryer-pickup/"
+      ]
     }
   ]
 }
