@@ -27,9 +27,10 @@ def assert_single_problem_question(form):
         condition.select_option(fault)
         assert problem.get_attribute("required") is not None
     condition.select_option(current)
+    assert form.locator("input[name=brand_model],select[name=brand_model],input[name=brand],input[name=model],input[name=quantity],select[name=quantity],input[name=appliance_quantity]").count() == 0
     for extra in form.locator("textarea[name='message'],textarea[name='appliance_details']").all():
         prompt = extra.evaluate("el => el.labels[0].textContent + ' ' + el.placeholder")
-        assert not any(term in prompt.lower() for term in ("condition", "damage", "problem", "repair", "whether it works", "what works")), prompt
+        assert not any(term in prompt.lower() for term in ("condition", "damage", "problem", "repair", "whether it works", "what works", "quantity", "brand", "model", "appliance details")), prompt
 
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
@@ -50,6 +51,8 @@ def main():
                     form = page.locator("form[action='" + ENDPOINT + "']")
                     assert form.count() == 1, "approved form missing or duplicate"
                     assert_single_problem_question(form)
+                    if path.startswith("/tucson-az-"):
+                        assert form.locator("textarea[name=message],textarea[name=appliance_details]").count() == 0
                     paid = form.locator("select[name='paid_option'],select[name='paid_removal_preference']")
                     page.wait_for_function("""q => Array.from(document.querySelectorAll('form select[name="paid_option"],form select[name="paid_removal_preference"]')).some(s => s.closest('label') && s.closest('label').textContent.startsWith(q))""", arg=QUESTION, timeout=15000)
                     assert paid.count() == 1, "duplicate fee question"
@@ -57,8 +60,7 @@ def main():
                         assert form.locator("[name=access]").count() == 0, "redundant Phoenix access input remains"
                         assert form.locator("[name=floor][required]").count() == 1
                         assert form.locator("[name=stairs][required]").count() == 1
-                        assert form.locator("[name=message]").count() == 1
-                        assert form.locator("[name=message][required]").count() == 0
+                        assert form.locator("[name=message]").count() == 0, "redundant appliance details remain"
                     assert paid.get_attribute("required") is None, "fee opt-in must be optional"
                     assert paid.locator("option").all_text_contents() == ["Select (optional)","Yes","No"], "unexpected fee choices"
                     assert paid.input_value() == "", "fee consent must not default to Yes"
