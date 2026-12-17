@@ -247,7 +247,7 @@ if(!details){
 const label=document.createElement('label');
 label.className='site-condition-details';
 label.style.cssText='display:block;margin:12px 0;font-weight:600';
-label.textContent='Please explain any problem with the appliance';
+label.textContent="Please explain if there's any problem with the appliance.";
 details=document.createElement('textarea');
 details.name='condition_details';
 details.rows=3;

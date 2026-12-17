@@ -69,4 +69,57 @@ paid.value=['quote_only','free_only'].includes(current)?current:'';
     note.textContent='Free pickup is reviewed first. Upstairs, two-person, difficult-access or nonqualifying appliance removal may require a separate quote. No charge or booking without your approval.';
     holder.appendChild(label);holder.appendChild(note);submit.parentNode.insertBefore(holder,submit);
   });
+  // Existing deferred form enhancement: keep the core routing script within its performance budget.
+function fieldLabel(field){return (field.labels&&field.labels[0])||(field.closest&&field.closest('label'));}
+function replaceLabel(label,value){
+if(!label)return;
+const textNode=Array.from(label.childNodes||[]).find(node=>node.nodeType===3&&node.textContent.trim());
+if(textNode)textNode.textContent=value;
+else if(!label.querySelector('input,textarea,select'))label.textContent=value;
+}
+
+document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
+const details=form.querySelector('[name="condition_details"]');
+if(!details||!form.querySelector('select[name="condition"]'))return;
+replaceLabel(fieldLabel(details),"Please explain if there's any problem with the appliance.");
+details.placeholder='Example: washing machine works but makes a loud noise.';
+// Ask about appliance problems only in condition_details. Remove redundant
+// quantity/brand/model questions, while preserving necessary pickup access notes.
+function removePrompt(field,label){
+if(label.contains(field)){label.remove();return;}
+const wrapper=field.parentElement;
+if(wrapper&&wrapper===label.parentElement&&wrapper.classList.contains('field')&&wrapper.children.length===2){wrapper.remove();return;}
+field.remove();
+label.remove();
+}
+for(const name of ['appliance_details','message']){
+const field=form.querySelector('textarea[name="'+name+'"]');
+if(!field)continue;
+const label=fieldLabel(field);
+if(!label)continue;
+const prompt=label.textContent+' '+field.placeholder;
+if(!/appliance details|appliance condition|working condition|what works|whether it works|repair|problems?|damage|\bcondition\b|\bissues?\b|\bquantity\b|\bbrand\b|\bmodel\b/i.test(prompt))continue;
+const access=/access|stairs|parking|elevator|gates?|doors?|removal details|carry distance/i.test(prompt);
+const specificAccess=/access|parking|gates?|doors?|carry distance/i.test(prompt);
+const separateAccess=Boolean(form.querySelector('[name="floor"],[name="location"]')&&form.querySelector('[name="stairs"]'));
+const hasAccessNotes=Boolean(form.querySelector('input[name="access"],textarea[name="access"],[name="access_notes"],[name="access_details"]'));
+if(!access||(separateAccess&&(hasAccessNotes||!specificAccess))){
+removePrompt(field,label);
+continue;
+}
+const needsAccess=access&&field.required&&!separateAccess;
+replaceLabel(label,needsAccess?'Pickup access details (required)':'Pickup access notes (optional)');
+field.placeholder='Describe any gates, narrow doors, parking or other pickup access restrictions.';
+field.required=needsAccess;
+field.setAttribute('aria-required',String(needsAccess));
+}
+for(const name of ['brand_model','brand','model','quantity','appliance_quantity']){
+const field=form.querySelector('input[name="'+name+'"],select[name="'+name+'"],textarea[name="'+name+'"]');
+if(!field)continue;
+const label=fieldLabel(field);
+if(label)removePrompt(field,label);
+}
+
+form.dataset.applianceIntakeSimplified='1';
+});
 })();
