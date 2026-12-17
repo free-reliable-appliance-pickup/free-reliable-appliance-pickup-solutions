@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-16 — Shared single appliance problem question (staged)
+
+- Owner requested one clear problem question across pickup forms: “Please explain if there's any problem with the appliance.” Update shared browser enhancement for existing condition-select Formspree forms. Keep conditional fault-detail validation, original condition selections, existing field names, optional quantity/model and access notes; remove duplicate condition wording and redundant mandatory details when access is captured separately. Preserve required access notes if dedicated location/stairs controls are missing. No endpoint, routing, SEO metadata, URL, sitemap, coverage or paid-consent changes. Add browser checks for Arizona and representative homepage/California/Oregon forms; no submissions. Exact-head CI, independent review, coverage checks and owner approval pending. Rollback: revert scoped PR.
+
 ## 2026-12-16 — Tucson historical form delivery evidence (documentation only)
 
 - Record a Formspree notification verified in the business inbox for `/tucson-az-appliance-pickup/`, received before the simplified form release. No lead contents, personal identifiers or private links retained. Owner-confirmed request coverage remains 36 ZIP codes within 45 miles, subject to qualification. Historical receipt is not controlled proof of the current form version, verified customer authenticity or dispatch. Current-form receipt and city-specific activation scope remain unverified; explicit owner indexing approval remains pending. Evidence-only change to `data/ttg-release-readiness/AZ.json` and this register; no public URL, routing, sitemap, robots, form, experiment or ranking change. Verify exact two-file diff and unchanged release gates; review and applicable CI before merge. Rollback: revert this documentation PR. Next review after controlled receipt verification.
