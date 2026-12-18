@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2026-12-17 — Phoenix Valley general-page laundry navigation wording (staged)
+
+- Source-verified customer clarity maintenance on 16 existing general appliance pages: litchfield-park, tolleson, el-mirage-az, youngtown, sun-city, sun-city-west, new-river, apache-junction, sun-lakes, maricopa, guadalupe-az, san-tan-valley, rio-verde, waddell, gold-canyon, fountain-hills. Each already links to its corresponding laundry page. Replace search-engine-facing phrasing with plain pickup-request instructions (two phrases on Tolleson, one on each remaining page). No search-title, H1, metadata, links, form, phone, image, canonical, robots, sitemap, routing, eligibility, or new URL changes; HTML tag and href/src/action sequences, head and form blocks identical. Running experiment owners excluded. No discretionary ranking experiment or activation; three settled GSC days insufficient for causal evaluation. Require exact-head CI, independent Codex review, explicit owner approval, public URL verification and rollback by scoped revert; no test submission or ranking claim. PR/commit reference in GitHub history.
+
 ## 2026-12-17 — Tucson controlled endpoint delivery evidence (staged)
 
 - Independently verified business inbox receipt of authorized A1 test at 09:06:58 UTC, matching Tucson general source page, request-only routing, owner manual review and no-dispatch label. Direct Formspree endpoint submission, not a browser UI test. No real pickup or partner assignment; no personal data retained. Preserve 36 accepted request ZIPs and 45-mile qualification, state-level form receipt gate, verified cities, owner release approval, public HTML, routing, robots and sitemaps unchanged. Browser UI verification, city-specific scope and explicit indexing authorization remain pending. Evidence-only proposal; require applicable checks and review before owner-approved merge. Rollback: revert this evidence-only PR.
