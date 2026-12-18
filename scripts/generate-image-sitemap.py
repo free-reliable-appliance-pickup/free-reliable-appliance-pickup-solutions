@@ -111,6 +111,8 @@ extra = [
     "springfield-washer-dryer-pickup",
     "springfield-refrigerator-pickup",
     "springfield-stove-pickup",
+    # Existing indexable Tucson laundry page with owner-requested set photo.
+    "tucson-az-washer-dryer-pickup",
 ]
 
 slugs = []
