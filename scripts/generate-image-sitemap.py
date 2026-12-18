@@ -146,6 +146,15 @@ extra = [
     "sun-city-washer-dryer-pickup",
     "sun-city-west-washer-dryer-pickup",
     "surprise-washer-dryer-pickup",
+    # Existing indexable Phoenix Valley specialty pages with appliance hero images.
+    "phoenix-refrigerator-pickup",
+    "phoenix-freezer-pickup",
+    "phoenix-stove-oven-pickup",
+    "mesa-stove-oven-pickup",
+    "chandler-stove-oven-pickup",
+    "tempe-stove-oven-pickup",
+    "scottsdale-stove-oven-pickup",
+    "gilbert-stove-oven-pickup",
 ]
 
 slugs = []
