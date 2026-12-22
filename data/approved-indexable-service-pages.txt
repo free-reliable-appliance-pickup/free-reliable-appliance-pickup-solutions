@@ -36,8 +36,6 @@ baldwin-park-refrigerator-pickup
 baldwin-park-washer-dryer-pickup
 banning-washer-dryer-pickup
 beaumont-washer-dryer-pickup
-bell-gardens-washer-dryer-pickup
-bell-washer-dryer-pickup
 bellflower-refrigerator-pickup
 bellflower-washer-dryer-pickup
 berkeley-washer-dryer-pickup
@@ -77,7 +75,6 @@ coachella-valley-vacation-rental-appliance-pickup
 coachella-valley-washer-dryer-pickup
 coachella-washer-dryer-pickup
 colton-washer-dryer-pickup
-commerce-washer-dryer-pickup
 commercial-appliance-pickup-locations
 commercial-laundry-appliance-pickup
 commercial-refrigeration-appliance-pickup
@@ -89,7 +86,6 @@ costa-mesa-refrigerator-pickup
 costa-mesa-washer-dryer-pickup
 coto-de-caza-washer-dryer-pickup
 covina-washer-dryer-pickup
-cudahy-washer-dryer-pickup
 culver-city-washer-dryer-pickup
 cypress-washer-dryer-pickup
 dana-point-washer-dryer-pickup
@@ -152,7 +148,6 @@ hotel-hospitality-appliance-pickup
 how-to-get-rid-of-old-refrigerator
 huntington-beach-refrigerator-pickup
 huntington-beach-washer-dryer-pickup
-huntington-park-washer-dryer-pickup
 imperial-beach-washer-dryer-pickup
 indian-wells-washer-dryer-pickup
 indio-washer-dryer-pickup
@@ -329,7 +324,6 @@ sierra-madre-washer-dryer-pickup
 signal-hill-washer-dryer-pickup
 solana-beach-washer-dryer-pickup
 south-el-monte-washer-dryer-pickup
-south-gate-washer-dryer-pickup
 south-orange-county-washer-dryer-pickup
 south-pasadena-washer-dryer-pickup
 south-san-jose-hills-washer-dryer-pickup
