@@ -15926,6 +15926,27 @@
         "/bermuda-dunes-washer-dryer-pickup/",
         "/pga-west-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "California regional hub pickup intake consistency",
+      "reason": "Audit 26 sitemap-listed existing regional customer pickup pages (partner interest excluded). Correct 8 existing ZIP fields and add 4 missing ZIP fields; add 12 absent photo-sharing selectors and 14 absent optional photo links; add 4 static text-photo anchors only on single-number 909 pages, preserving multi-region routing without assigning a default number. Use existing form layouts and no-upload disclosure. Previously submitted field names/options, contact routing, metadata, links, page text, indexability and running SEO experiments preserved. No new pages or requests.",
+      "pages": [
+        "/southern-california-washer-dryer-pickup/",
+        "/high-desert-appliance-pickup/",
+        "/high-desert-washer-dryer-pickup/",
+        "/high-desert-rv-appliance-pickup/",
+        "/coachella-valley-appliance-pickup/",
+        "/southern-california-appliance-pickup/",
+        "/southern-california-refrigerator-pickup/",
+        "/southern-california-freezer-pickup/",
+        "/southern-california-stove-oven-pickup/",
+        "/coachella-valley-senior-living-appliance-pickup/",
+        "/coachella-valley-washer-dryer-pickup/",
+        "/coachella-valley-property-manager-appliance-pickup/",
+        "/coachella-valley-vacation-rental-appliance-pickup/",
+        "/coachella-valley-refrigerator-pickup/"
+      ]
     }
   ]
 }
