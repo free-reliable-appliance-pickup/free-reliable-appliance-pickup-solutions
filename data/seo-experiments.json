@@ -15207,6 +15207,37 @@
         "/santa-ana-refrigerator-pickup/",
         "/irvine-refrigerator-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Additional Inland Empire, San Gabriel Valley and Orange County city intake consistency",
+      "reason": "Verified 24 existing indexable city pages requiring a missing photo link, ZIP or photo-status field, or factual correction of four outdated fixed 80% disclosures. Preserve original phone and SMS links, fields and options, Formspree endpoint, SEO metadata, indexability and active observation windows. No new page, dispatch, ranking claim or activation.",
+      "pages": [
+        "/bloomington-appliance-pickup/",
+        "/colton-appliance-pickup/",
+        "/loma-linda-appliance-pickup/",
+        "/grand-terrace-appliance-pickup/",
+        "/highland-appliance-pickup/",
+        "/norco-appliance-pickup/",
+        "/chino-appliance-pickup/",
+        "/chino-hills-appliance-pickup/",
+        "/la-verne-appliance-pickup/",
+        "/san-dimas-appliance-pickup/",
+        "/azusa-appliance-pickup/",
+        "/duarte-appliance-pickup/",
+        "/arcadia-appliance-pickup/",
+        "/temple-city-appliance-pickup/",
+        "/monrovia-appliance-pickup/",
+        "/el-monte-appliance-pickup/",
+        "/baldwin-park-appliance-pickup/",
+        "/whittier-appliance-pickup/",
+        "/rowland-heights-appliance-pickup/",
+        "/walnut-appliance-pickup/",
+        "/diamond-bar-appliance-pickup/",
+        "/pico-rivera-appliance-pickup/",
+        "/montebello-appliance-pickup/",
+        "/westminster-ca-appliance-pickup/"
+      ]
     }
   ]
 }
