@@ -1,0 +1,111 @@
+name: QA ONLY - one controlled Tucson browser delivery test (DO NOT MERGE)
+on:
+  pull_request:
+    types: [opened]
+    paths: ['.github/workflows/qa-tucson-one-shot-browser-20261217.yml']
+permissions:
+  contents: read
+jobs:
+  single-controlled-test:
+    if: github.run_attempt == 1 && github.head_ref == 'qa/tucson-one-shot-browser-20261217' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: One real browser submit only if request-only safety assertions pass
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlparse, parse_qs
+          site = "https://freereliableappliancepickup.com"
+          slug = "tucson-az-appliance-pickup"
+          target = site + "/" + slug + "/"
+          endpoint = "https://formspree.io/f/mvzeapzd"
+          marker = "FRAP BROWSER DELIVERY TEST TUCSON 20261217 B1 - NO PICKUP / NO DISPATCH"
+          details = marker + "; synthetic test only; no appliance or customer exists; discard; do not contact or assign any partner."
+          name = "FRAP CONTROLLED TEST - NOT A CUSTOMER"
+          address = "CONTROLLED TEST ONLY - NO REAL PICKUP ADDRESS"
+          sent = 0
+          rejected = []
+          responses = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              ctx = browser.new_context(viewport={"width":390,"height":844}, service_workers="block")
+              def gate(route):
+                  global sent
+                  req = route.request
+                  u = urlparse(req.url)
+                  if req.method in ("GET", "HEAD") and u.scheme == "https" and u.netloc == urlparse(site).netloc:
+                      return route.continue_()
+                  if req.method == "GET" and sent == 1 and u.scheme == "https" and u.netloc == "formspree.io":
+                      return route.continue_()
+                  if req.method != "POST":
+                      return route.abort()
+                  if req.url != endpoint or sent != 0:
+                      rejected.append("unexpected or repeat POST blocked")
+                      return route.abort()
+                  d = parse_qs(req.post_data or "", keep_blank_values=True)
+                  def v(k): return d.get(k, [""])
+                  expected = {
+                      "source_page": slug, "name": name, "address": address,
+                      "phone": "6027267552", "city": "Tucson", "state": "AZ", "zip": "85701",
+                      "Routing Market Status": "request-only", "Routing Decision": "NATIONAL_INTAKE",
+                      "Routing Partner ID": "", "Routing Backup Partner ID": "",
+                      "SEO Page Creation": "Disabled", "privacy_acknowledgment": "acknowledged"
+                  }
+                  if any(v(k) != [val] for k,val in expected.items()) or v("condition_details") != [details]:
+                      rejected.append("request payload did not match exact synthetic/manual-review safety gate")
+                      return route.abort()
+                  if v("paid_option") != [""] or "None until qualification" not in v("Coverage Promise")[0]:
+                      rejected.append("fee or coverage safeguard mismatch")
+                      return route.abort()
+                  sent += 1
+                  print("AUTHORIZED ONE-SHOT POST: synthetic request only; no partner IDs", flush=True)
+                  return route.continue_()
+              ctx.route("**/*", gate)
+              page = ctx.new_page()
+              page.on("response", lambda r: responses.append(r.status) if r.url == endpoint and r.request.method == "POST" else None)
+              response = page.goto(target, wait_until="domcontentloaded", timeout=25000)
+              assert response and response.ok and page.url == target, "live page unavailable or redirected"
+              form = page.locator("form[action='https://formspree.io/f/mvzeapzd']").filter(has=page.locator("select[name='condition']"))
+              assert form.count() == 1
+              form.locator("xpath=self::*[@data-appliance-intake-simplified='1'][@data-customer-routing-wired='1']").wait_for(state="attached", timeout=15000)
+              def field(n): return form.locator("[name='"+n+"']")
+              def choose(n, words):
+                  opts = field(n).locator("option").evaluate_all("opts => opts.map(o => ({value:o.value, text:o.textContent}))")
+                  matches = [o["value"] for o in opts if o["value"] and all(w.lower() in o["text"].lower() for w in words)]
+                  assert len(matches) == 1, "ambiguous option: " + n
+                  field(n).select_option(matches[0])
+              for n,v in {"name":name,"phone":"6027267552","address":address,"city":"Tucson","zip":"85701"}.items():
+                  field(n).fill(v)
+              field("state").select_option("AZ")
+              choose("appliance", ["washer","dryer","set"])
+              choose("condition", ["working","issues"])
+              field("condition_details").fill(details)
+              choose("floor", ["garage"])
+              choose("stairs", ["no stairs"])
+              choose("photos_available", ["no photos yet"])
+              for n in ("message","appliance_details"):
+                  f = field(n)
+                  if f.count() == 1 and f.is_visible() and f.get_attribute("required") is not None:
+                      f.fill(details)
+              assert field("paid_option").input_value() == ""
+              field("privacy_acknowledgment").check()
+              assert form.evaluate("f => f.checkValidity()"), "native form validation failed"
+              print("Clicking visible submit exactly once; no retry", flush=True)
+              try:
+                  form.locator("button[type=submit]").click(timeout=15000)
+                  page.wait_for_timeout(15000)
+              finally:
+                  print("POST_COUNT", sent, "POST_HTTP_STATUS", responses, "BLOCKED", rejected, flush=True)
+                  browser.close()
+              assert sent == 1 and not rejected and len(responses) == 1, "single submission not confirmed; do not rerun"
+              assert 200 <= responses[0] < 400, "endpoint did not accept browser POST"
+              print("Browser POST accepted; business inbox receipt must be independently checked. No claim of pickup or indexing.", flush=True)
+          PY
