@@ -15149,6 +15149,17 @@
         "/sf-bay-area-appliance-pickup/",
         "/coachella-valley-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Fresno partner territory intake factual consistency",
+      "reason": "Four existing pages lacked optional photo-link intake, Sanger general lacked ZIP validation and photo-status capture, and Clovis/Sanger general retained obsolete fixed 80% language. Preserve existing submission endpoint, original fields and option values, phone paths, SEO metadata and routing; factual/technical correction only. Do not edit the protected Fresno washer/dryer page.",
+      "pages": [
+        "/fresno-appliance-pickup/",
+        "/clovis-appliance-pickup/",
+        "/sanger-appliance-pickup/",
+        "/clovis-washer-dryer-pickup/"
+      ]
     }
   ]
 }
