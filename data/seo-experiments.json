@@ -15122,6 +15122,33 @@
         "/service-areas/",
         "/inland-empire-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Owner-approved individual mixed-load review consistency across 20 California city and regional/service guides",
+      "reason": "Factual correction of deprecated fixed 80% policy after central individual-review change in PR #1897. Changes limited to eligibility explanations and matching FAQ schema; no titles, metadata, phone links, form markup, canonical or indexability change. Preserve California statewide experiment through 2027-01-03, factual exception only; no ranking claim. Also correct city disclosures; preserve the San Bernardino, Corona, and Fontana observation windows as factual exceptions. All protected-page changes are narrowly scoped to the owner-approved operational policy and matching FAQ schema.",
+      "pages": [
+        "/riverside-appliance-pickup/",
+        "/san-bernardino-appliance-pickup/",
+        "/hemet-appliance-pickup/",
+        "/corona-appliance-pickup/",
+        "/fontana-appliance-pickup/",
+        "/chino-hills-appliance-pickup/",
+        "/la-verne-appliance-pickup/",
+        "/arcadia-appliance-pickup/",
+        "/baldwin-park-appliance-pickup/",
+        "/fullerton-appliance-pickup/",
+        "/santa-ana-appliance-pickup/",
+        "/temecula-appliance-pickup/",
+        "/freezer-pickup/",
+        "/stove-oven-pickup/",
+        "/california-appliance-pickup/",
+        "/southern-california-appliance-pickup/",
+        "/central-valley-appliance-pickup/",
+        "/san-diego-county-appliance-pickup/",
+        "/sf-bay-area-appliance-pickup/",
+        "/coachella-valley-appliance-pickup/"
+      ]
     }
   ]
 }
