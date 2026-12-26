@@ -15293,6 +15293,38 @@
         "/westminster-ca-appliance-pickup/",
         "/whittier-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Inland Empire existing washer/dryer request form mixed-load factual wording correction",
+      "reason": "The shared customer-routing script inserts an outdated fixed 80% mixed-load label in these 25 existing indexable laundry forms. Predeclare missing runtime choices in the same order with identical submission values, changing only the mixed-load display label to individual review, as in PR #1905. Preserve existing options, contact links, script, condition-details requirement, form endpoint, all SEO metadata, indexability and experiment windows. No new pages or dispatch.",
+      "pages": [
+        "/riverside-washer-dryer-pickup/",
+        "/san-bernardino-washer-dryer-pickup/",
+        "/hemet-washer-dryer-pickup/",
+        "/beaumont-washer-dryer-pickup/",
+        "/banning-washer-dryer-pickup/",
+        "/perris-washer-dryer-pickup/",
+        "/menifee-washer-dryer-pickup/",
+        "/murrieta-washer-dryer-pickup/",
+        "/temecula-washer-dryer-pickup/",
+        "/wildomar-washer-dryer-pickup/",
+        "/lake-elsinore-washer-dryer-pickup/",
+        "/rialto-washer-dryer-pickup/",
+        "/highland-washer-dryer-pickup/",
+        "/yucaipa-washer-dryer-pickup/",
+        "/loma-linda-washer-dryer-pickup/",
+        "/grand-terrace-washer-dryer-pickup/",
+        "/colton-washer-dryer-pickup/",
+        "/bloomington-washer-dryer-pickup/",
+        "/rancho-cucamonga-washer-dryer-pickup/",
+        "/fontana-washer-dryer-pickup/",
+        "/ontario-washer-dryer-pickup/",
+        "/upland-washer-dryer-pickup/",
+        "/chino-washer-dryer-pickup/",
+        "/chino-hills-washer-dryer-pickup/",
+        "/montclair-washer-dryer-pickup/"
+      ]
     }
   ]
 }
