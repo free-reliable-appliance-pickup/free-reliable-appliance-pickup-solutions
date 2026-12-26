@@ -23,6 +23,96 @@
   },
   "experiments": [
     {
+      "id": "2026-12-26-anaheim-city-ctr-title",
+      "market": "Anaheim, California — general appliance pickup",
+      "hypothesis": "A concise, broad-service title naming both pickup and removal and the exact city may improve relevance and click-through for the existing general city page without narrowing appliance coverage or changing service promises.",
+      "pagesChanged": [
+        "/anaheim-appliance-pickup/"
+      ],
+      "protectedOwner": "/anaheim-appliance-pickup/",
+      "ownerQuery": "appliance removal anaheim",
+      "baselinePeriod": {
+        "start": "2026-11-26",
+        "end": "2026-12-23"
+      },
+      "baseline": {
+        "source": "First-party finalized GSC Web page and query-page reports via Windsor.ai (28-day matched windows).",
+        "cityPage": {
+          "impressions": 37,
+          "clicks": 0,
+          "avgPosition": 9.03
+        },
+        "previousMatchedWindow": {
+          "start": "2026-10-29",
+          "end": "2026-11-25",
+          "impressions": 7,
+          "clicks": 1,
+          "avgPosition": 16.71
+        },
+        "ownerQuery": {
+          "impressions": 3,
+          "clicks": 0,
+          "avgPosition": 6.67
+        },
+        "limitations": "Very sparse query data, low page click counts, and concurrent technical maintenance; not proof of ranking cause or guaranteed lift. Google may generate its own title link."
+      },
+      "change": "Replace only the exact existing title 'Free Appliance Pickup Anaheim CA | Refrigerator & Appliance Removal' with 'Free Appliance Pickup and Removal in Anaheim, CA' and synchronize existing Open Graph and JSON-LD name mirrors. Keep meta descriptions, H1, main content, local phone, links, forms, photos, eligibility, canonical, robots and sitemap intact.",
+      "lastChanged": "2026-12-26",
+      "evaluateNotBefore": "2027-01-13",
+      "preferredReview": "2027-01-26",
+      "status": "running",
+      "successSignals": [
+        "Compare finalized page impressions, clicks, CTR and average position over matched 28-day windows, with available city query ownership data. Track city owner and avoid shifting specialty intent.",
+        "Maintain exact city URL ownership, working calls and request path; no causal or lead attribution from organic clicks."
+      ],
+      "freezeRule": "Start observation only after verified production deployment; extend dates if deployment delayed to preserve 14 days plus three days GSC finalization. Prefer 28-day matched comparison. No speculative edits during window; log verified technical/factual exceptions."
+    },
+    {
+      "id": "2026-12-26-los-angeles-city-ctr-title",
+      "market": "Los Angeles, California — general appliance pickup",
+      "hypothesis": "A concise, broad-service title naming both pickup and removal and the exact city may improve relevance and click-through for the existing general city page without narrowing appliance coverage or changing service promises.",
+      "pagesChanged": [
+        "/los-angeles-appliance-pickup/"
+      ],
+      "protectedOwner": "/los-angeles-appliance-pickup/",
+      "ownerQuery": "appliance removal los angeles",
+      "baselinePeriod": {
+        "start": "2026-11-26",
+        "end": "2026-12-23"
+      },
+      "baseline": {
+        "source": "First-party finalized GSC Web page and query-page reports via Windsor.ai (28-day matched windows).",
+        "cityPage": {
+          "impressions": 150,
+          "clicks": 1,
+          "avgPosition": 11.85
+        },
+        "previousMatchedWindow": {
+          "start": "2026-10-29",
+          "end": "2026-11-25",
+          "impressions": 47,
+          "clicks": 2,
+          "avgPosition": 7.51
+        },
+        "ownerQuery": {
+          "impressions": 4,
+          "clicks": 0,
+          "avgPosition": 9.25
+        },
+        "limitations": "Very sparse query data, low page click counts, and concurrent technical maintenance; not proof of ranking cause or guaranteed lift. Google may generate its own title link."
+      },
+      "change": "Replace only the exact existing title 'Free Appliance Pickup Los Angeles, CA | Call or Text' with 'Free Appliance Pickup and Removal in Los Angeles, CA' and synchronize existing Open Graph and JSON-LD name mirrors. Keep meta descriptions, H1, main content, local phone, links, forms, photos, eligibility, canonical, robots and sitemap intact.",
+      "lastChanged": "2026-12-26",
+      "evaluateNotBefore": "2027-01-13",
+      "preferredReview": "2027-01-26",
+      "status": "running",
+      "successSignals": [
+        "Compare finalized page impressions, clicks, CTR and average position over matched 28-day windows, with available city query ownership data. Track city owner and avoid shifting specialty intent.",
+        "Maintain exact city URL ownership, working calls and request path; no causal or lead attribution from organic clicks."
+      ],
+      "freezeRule": "Start observation only after verified production deployment; extend dates if deployment delayed to preserve 14 days plus three days GSC finalization. Prefer 28-day matched comparison. No speculative edits during window; log verified technical/factual exceptions."
+    },
+    {
       "id": "2026-12-26-riverside-city-ctr-description",
       "market": "Riverside, California — general appliance pickup",
       "hypothesis": "A direct qualifying free pickup/removal description with the verified local call/text number may improve organic click-through for the existing Riverside city owner page without changing its title, body, or URL ownership.",
