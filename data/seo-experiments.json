@@ -15622,6 +15622,41 @@
         "/granada-hills-appliance-pickup/",
         "/northridge-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Orange County, San Gabriel Valley and Los Angeles Valley intake consistency",
+      "reason": "Exact-source audit of 28 existing indexable forms confirmed shared customer-routing.js inserts outdated fixed 80% mixed-load label. Predeclare identical existing runtime values and ordering for missing choices, using individually reviewed mixed loads. Correct 11 unvalidated ZIP inputs with five-digit validation, 7 missing photo-sharing status fields, and 10 missing optional photo album link fields. Keep existing submitted names, options and routing, original endpoint, telephone/SMS, form layout, SEO metadata and active observation windows. No submissions, paid quotes, or new pages.",
+      "pages": [
+        "/aliso-viejo-washer-dryer-pickup/",
+        "/anaheim-hills-appliance-pickup/",
+        "/anaheim-hills-washer-dryer-pickup/",
+        "/burbank-appliance-pickup/",
+        "/burbank-washer-dryer-pickup/",
+        "/costa-mesa-washer-dryer-pickup/",
+        "/dana-point-washer-dryer-pickup/",
+        "/glendale-appliance-pickup/",
+        "/glendale-washer-dryer-pickup/",
+        "/granada-hills-appliance-pickup/",
+        "/hacienda-heights-appliance-pickup/",
+        "/hacienda-heights-washer-dryer-pickup/",
+        "/huntington-beach-washer-dryer-pickup/",
+        "/laguna-niguel-washer-dryer-pickup/",
+        "/mission-hills-appliance-pickup/",
+        "/montrose-appliance-pickup/",
+        "/montrose-washer-dryer-pickup/",
+        "/north-hollywood-appliance-pickup/",
+        "/northridge-appliance-pickup/",
+        "/san-fernando-appliance-pickup/",
+        "/san-fernando-valley-appliance-pickup/",
+        "/san-fernando-washer-dryer-pickup/",
+        "/san-gabriel-inland-empire-appliance-pickup/",
+        "/san-gabriel-inland-empire-washer-dryer-pickup/",
+        "/south-pasadena-appliance-pickup/",
+        "/south-pasadena-washer-dryer-pickup/",
+        "/sylmar-appliance-pickup/",
+        "/van-nuys-appliance-pickup/"
+      ]
     }
   ]
 }
