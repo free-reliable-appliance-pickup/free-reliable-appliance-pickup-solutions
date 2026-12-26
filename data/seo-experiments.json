@@ -15325,6 +15325,33 @@
         "/chino-hills-washer-dryer-pickup/",
         "/montclair-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Priority Southern California general appliance request form mixed-load factual wording correction",
+      "reason": "Live and exact-source inspection after PR #1907 identified 20 existing indexable general appliance pickup pages where the shared customer routing script injects a fixed 80% mixed-load label. Predeclare missing runtime choices with identical submission values and order; change only mixed-load display label to individual review, consistent with PR #1905 and #1907. Three other audited pages already declared the mixed option; leave untouched. Preserve contact links, script, required issue-details behavior, form endpoint, SEO metadata, indexability and protected observation windows. No new pages or dispatch.",
+      "pages": [
+        "/riverside-appliance-pickup/",
+        "/san-bernardino-appliance-pickup/",
+        "/rancho-cucamonga-appliance-pickup/",
+        "/fontana-appliance-pickup/",
+        "/ontario-appliance-pickup/",
+        "/upland-appliance-pickup/",
+        "/corona-appliance-pickup/",
+        "/san-jacinto-appliance-pickup/",
+        "/hemet-appliance-pickup/",
+        "/beaumont-appliance-pickup/",
+        "/banning-appliance-pickup/",
+        "/perris-appliance-pickup/",
+        "/temecula-appliance-pickup/",
+        "/wildomar-appliance-pickup/",
+        "/lake-elsinore-appliance-pickup/",
+        "/pomona-appliance-pickup/",
+        "/claremont-appliance-pickup/",
+        "/montclair-appliance-pickup/",
+        "/glendora-appliance-pickup/",
+        "/pasadena-appliance-pickup/"
+      ]
     }
   ]
 }
