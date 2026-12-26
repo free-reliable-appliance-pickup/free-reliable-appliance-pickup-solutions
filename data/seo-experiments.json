@@ -15657,6 +15657,14 @@
         "/sylmar-appliance-pickup/",
         "/van-nuys-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "South Pasadena washer/dryer missing call and SMS links",
+      "reason": "Audit 352 sitemap-listed general, laundry and specialty pickup pages in exact mapped Southern California cities (158 laundry and 194 others). 351 contain static telephone links. South Pasadena laundry alone lacked both phone and SMS links despite inviting customers to text photos. Confirm 909-375-6685 from the exact existing South Pasadena general page and the customer-routing.js CA_909_PRIORITY city mapping. Copy only its established call/SMS anchors into existing laundry hero beside the Request Pickup button; preserve form, contact routing, all page content and SEO metadata apart from the two contact anchors. No new pages, phone calls, texts or test submissions.",
+      "pages": [
+        "/south-pasadena-washer-dryer-pickup/"
+      ]
     }
   ]
 }
