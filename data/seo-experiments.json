@@ -23,6 +23,68 @@
   },
   "experiments": [
     {
+      "id": "2026-12-26-riverside-city-ctr-description",
+      "market": "Riverside, California — general appliance pickup",
+      "hypothesis": "A direct qualifying free pickup/removal description with the verified local call/text number may improve organic click-through for the existing Riverside city owner page without changing its title, body, or URL ownership.",
+      "pagesChanged": [
+        "/riverside-appliance-pickup/"
+      ],
+      "protectedOwner": "/riverside-appliance-pickup/",
+      "ownerQuery": "appliance removal riverside",
+      "baselinePeriod": {
+        "start": "2026-11-26",
+        "end": "2026-12-23"
+      },
+      "baseline": {
+        "source": "First-party finalized Google Search Console Web via Windsor.ai; 28-day page and query+page reports.",
+        "cityPage": {
+          "impressions": 47,
+          "clicks": 0,
+          "avgPosition": 7.9362
+        },
+        "previousMatchedWindow": {
+          "start": "2026-10-29",
+          "end": "2026-11-25",
+          "impressions": 40,
+          "clicks": 1,
+          "avgPosition": 10.225
+        },
+        "ownerQuery": {
+          "impressions": 3,
+          "clicks": 0,
+          "avgPosition": 14
+        },
+        "controls": {
+          "sanBernardinoCity": {
+            "impressions": 58,
+            "clicks": 3,
+            "avgPosition": 6.5345
+          },
+          "sanBernardinoCounty": {
+            "impressions": 155,
+            "clicks": 9,
+            "avgPosition": 7.6452
+          },
+          "inlandEmpire": {
+            "impressions": 50,
+            "clicks": 1,
+            "avgPosition": 16.46
+          }
+        },
+        "limitations": "Sparse page and query data; Google can rewrite descriptions. No causal claims, no promised ranking gains. Recent request-form maintenance occurred after baseline and is not an SEO title/body change."
+      },
+      "change": "Synchronize only HTML meta description, Open Graph description and WebPage JSON-LD description to 'Request free appliance pickup and removal in Riverside, CA for qualifying refrigerators, washers, dryers, freezers and stoves. Call/text 909-375-6685.' Preserve title, H1, body, all links, photos, forms, phone/SMS destinations, canonical, robots, routing, sitemap and all other pages.",
+      "successSignals": [
+        "Compare finalized Web page impressions, clicks, CTR and average position, plus disclosed city owner-query exposure, over matched 28-day windows.",
+        "Maintain exact city URL ownership, existing phone and form functionality, and nearby city/county control results. Do not infer conversions from organic clicks."
+      ],
+      "lastChanged": "2026-12-26",
+      "evaluateNotBefore": "2027-01-13",
+      "preferredReview": "2027-01-26",
+      "status": "running",
+      "freezeRule": "Start observation only after verified production deployment; extend dates if deployment is delayed to preserve at least 14 days plus three days of Search Console finalization. Prefer 28-day matched review. No speculative changes during the window; logged verified technical/factual fixes only."
+    },
+    {
       "id": "2026-12-16-phoenix-laundry-city-metro-navigation",
       "market": "Phoenix AZ — washer and dryer pickup",
       "hypothesis": "A direct city-to-regional laundry navigation link helps customers outside Phoenix choose the correct existing pickup request page and clarifies city versus metro intent without rewriting winning general pages.",
