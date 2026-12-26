@@ -15149,6 +15149,33 @@
         "/sf-bay-area-appliance-pickup/",
         "/coachella-valley-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Fresno partner territory intake factual consistency",
+      "reason": "Four existing pages lacked optional photo-link intake, Sanger general lacked ZIP validation and photo-status capture, and Clovis/Sanger general retained obsolete fixed 80% language. Preserve existing submission endpoint, original fields and option values, phone paths, SEO metadata and routing; factual/technical correction only. Do not edit the protected Fresno washer/dryer page.",
+      "pages": [
+        "/fresno-appliance-pickup/",
+        "/clovis-appliance-pickup/",
+        "/sanger-appliance-pickup/",
+        "/clovis-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Specialty appliance intake ZIP and photo sharing consistency",
+      "reason": "Nine existing Fresno, Riverside and San Bernardino refrigerator, freezer and stove/oven forms lacked five-digit ZIP validation and a photo-sharing plan. Preserve existing fields, values, endpoints, contact links, metadata and all content outside the form. No active protected page among the nine. No new URLs, indexing or dispatch.",
+      "pages": [
+        "/fresno-refrigerator-pickup/",
+        "/fresno-freezer-pickup/",
+        "/fresno-stove-oven-pickup/",
+        "/riverside-refrigerator-pickup/",
+        "/riverside-freezer-pickup/",
+        "/riverside-stove-oven-pickup/",
+        "/san-bernardino-refrigerator-pickup/",
+        "/san-bernardino-freezer-pickup/",
+        "/san-bernardino-stove-oven-pickup/"
+      ]
     }
   ]
 }
