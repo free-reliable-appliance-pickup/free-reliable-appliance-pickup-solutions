@@ -15414,6 +15414,42 @@
         "/glendora-appliance-pickup/",
         "/pasadena-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Priority Southern California logo and favicon asset payload optimization",
+      "reason": "Live audit of 93 existing indexable Inland Empire general and specialty pages identified 29 pages referencing the legacy 394,490-byte 512x512 PNG logo in the header and favicon. Visually verified the already-published standard 29,414-byte 236x236 WebP represents the same business artwork and is sufficient for the unchanged 118x118 display dimensions. Replace only the header logo and favicon references and correct the icon MIME type; keep hero and social images, structured data, forms, contact links, SEO metadata other than favicon, layout, indexability and observation windows unchanged. No new assets, pages, dispatch, or promised ranking improvement.",
+      "pages": [
+        "/banning-washer-dryer-pickup/",
+        "/beaumont-washer-dryer-pickup/",
+        "/temecula-appliance-pickup/",
+        "/menifee-appliance-pickup/",
+        "/hemet-appliance-pickup/",
+        "/san-jacinto-appliance-pickup/",
+        "/murrieta-appliance-pickup/",
+        "/beaumont-appliance-pickup/",
+        "/murrieta-washer-dryer-pickup/",
+        "/temecula-washer-dryer-pickup/",
+        "/perris-appliance-pickup/",
+        "/lake-elsinore-appliance-pickup/",
+        "/lake-elsinore-washer-dryer-pickup/",
+        "/wildomar-appliance-pickup/",
+        "/wildomar-washer-dryer-pickup/",
+        "/banning-appliance-pickup/",
+        "/fontana-refrigerator-pickup/",
+        "/fontana-freezer-pickup/",
+        "/san-bernardino-refrigerator-pickup/",
+        "/san-bernardino-freezer-pickup/",
+        "/ontario-refrigerator-pickup/",
+        "/ontario-freezer-pickup/",
+        "/pomona-refrigerator-pickup/",
+        "/pomona-freezer-pickup/",
+        "/riverside-refrigerator-pickup/",
+        "/riverside-freezer-pickup/",
+        "/riverside-stove-oven-pickup/",
+        "/rancho-cucamonga-refrigerator-pickup/",
+        "/rancho-cucamonga-freezer-pickup/"
+      ]
     }
   ]
 }
