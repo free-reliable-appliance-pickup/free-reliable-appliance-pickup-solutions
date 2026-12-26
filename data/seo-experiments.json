@@ -15450,6 +15450,53 @@
         "/rancho-cucamonga-refrigerator-pickup/",
         "/rancho-cucamonga-freezer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Orange County and Los Angeles logo and favicon payload optimization",
+      "reason": "Audit of 98 existing priority sitemap pages found 45 legacy logo references. Optimize the 40 pages with verified 118x118 logo dimensions, excluding five without explicit dimensions. Change only header and favicon to the existing same-artwork 29,414-byte 236x236 WebP from 394,490-byte 512x512 PNG (92.5% fewer asset bytes). Keep layout, photos, forms, contacts, schema, metadata except favicon, indexability and active experiments unchanged. No new pages; actual performance and ranking effects not measured.",
+      "pages": [
+        "/anaheim-appliance-pickup/",
+        "/costa-mesa-appliance-pickup/",
+        "/fountain-valley-appliance-pickup/",
+        "/fullerton-appliance-pickup/",
+        "/huntington-beach-appliance-pickup/",
+        "/irvine-appliance-pickup/",
+        "/lake-forest-appliance-pickup/",
+        "/lake-forest-washer-dryer-pickup/",
+        "/los-angeles-appliance-pickup/",
+        "/mission-viejo-appliance-pickup/",
+        "/mission-viejo-washer-dryer-pickup/",
+        "/newport-beach-appliance-pickup/",
+        "/newport-beach-washer-dryer-pickup/",
+        "/santa-ana-appliance-pickup/",
+        "/tustin-appliance-pickup/",
+        "/yorba-linda-washer-dryer-pickup/",
+        "/la-habra-appliance-pickup/",
+        "/la-habra-washer-dryer-pickup/",
+        "/anaheim-washer-dryer-pickup/",
+        "/santa-ana-washer-dryer-pickup/",
+        "/fullerton-washer-dryer-pickup/",
+        "/fountain-valley-washer-dryer-pickup/",
+        "/laguna-niguel-appliance-pickup/",
+        "/buena-park-appliance-pickup/",
+        "/buena-park-washer-dryer-pickup/",
+        "/garden-grove-appliance-pickup/",
+        "/garden-grove-washer-dryer-pickup/",
+        "/tustin-washer-dryer-pickup/",
+        "/orange-appliance-pickup/",
+        "/orange-washer-dryer-pickup/",
+        "/placentia-appliance-pickup/",
+        "/placentia-washer-dryer-pickup/",
+        "/aliso-viejo-appliance-pickup/",
+        "/dana-point-appliance-pickup/",
+        "/yorba-linda-appliance-pickup/",
+        "/westminster-ca-appliance-pickup/",
+        "/westminster-ca-washer-dryer-pickup/",
+        "/los-angeles-refrigerator-pickup/",
+        "/los-angeles-freezer-pickup/",
+        "/los-angeles-stove-oven-pickup/"
+      ]
     }
   ]
 }
