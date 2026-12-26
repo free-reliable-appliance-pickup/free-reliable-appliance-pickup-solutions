@@ -15587,6 +15587,41 @@
         "/los-angeles-freezer-pickup/",
         "/los-angeles-stove-oven-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Southern California remaining Orange County and San Gabriel / Los Angeles Valley logo optimization",
+      "reason": "Complete five earlier deferred OC pages after confirming square 118px desktop / 76px mobile dimensions in the existing shared site-brand.css. Audit 94 sitemap-listed city-prefix candidates; 27 legacy logo matches, of which four outside target Southern California geography (Walnut Creek and Glendale AZ) were excluded. The remaining 23 California pages pass explicit dimension or shared CSS sizing checks. Change only header logo and favicon references/MIME from 394,490-byte PNG to same-artwork 29,414-byte WebP. Keep all form, contact, title, body, social images, schema, canonical, robots, layout, and active experiments unchanged. Actual CWV and ranking effects not measured.",
+      "pages": [
+        "/costa-mesa-washer-dryer-pickup/",
+        "/dana-point-washer-dryer-pickup/",
+        "/huntington-beach-washer-dryer-pickup/",
+        "/laguna-niguel-washer-dryer-pickup/",
+        "/aliso-viejo-washer-dryer-pickup/",
+        "/anaheim-hills-washer-dryer-pickup/",
+        "/montrose-washer-dryer-pickup/",
+        "/san-gabriel-inland-empire-washer-dryer-pickup/",
+        "/south-pasadena-washer-dryer-pickup/",
+        "/hacienda-heights-appliance-pickup/",
+        "/hacienda-heights-washer-dryer-pickup/",
+        "/glendale-washer-dryer-pickup/",
+        "/burbank-appliance-pickup/",
+        "/burbank-washer-dryer-pickup/",
+        "/san-fernando-appliance-pickup/",
+        "/san-fernando-washer-dryer-pickup/",
+        "/glendale-appliance-pickup/",
+        "/anaheim-hills-appliance-pickup/",
+        "/san-gabriel-inland-empire-appliance-pickup/",
+        "/south-pasadena-appliance-pickup/",
+        "/montrose-appliance-pickup/",
+        "/san-fernando-valley-appliance-pickup/",
+        "/mission-hills-appliance-pickup/",
+        "/north-hollywood-appliance-pickup/",
+        "/van-nuys-appliance-pickup/",
+        "/sylmar-appliance-pickup/",
+        "/granada-hills-appliance-pickup/",
+        "/northridge-appliance-pickup/"
+      ]
     }
   ]
 }
