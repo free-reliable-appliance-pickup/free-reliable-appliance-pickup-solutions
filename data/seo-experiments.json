@@ -15107,6 +15107,21 @@
         "/phoenix-appliance-pickup/",
         "/phoenix-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Owner-approved eligibility policy correction",
+      "reason": "Owner approved qualification wording and individual mixed-load review in place of the fixed 80% threshold. Correct visible explanations, corresponding FAQ schema and eligibility checker; preserve appliance-specific companion rules, numeric validation, all URLs, titles, canonical/robots metadata, phone links and forms. Fifteen simulated checker scenarios passed. This is a factual operational policy correction, not a ranking experiment; existing observation windows remain unchanged. Other legacy pages may require a later inventory.",
+      "pages": [
+        "/free-pickup-qualification/",
+        "/about/",
+        "/how-appliance-pickup-works/",
+        "/service-standards/",
+        "/appliance-pickup-checklist/",
+        "/refrigerator-pickup/",
+        "/service-areas/",
+        "/inland-empire-appliance-pickup/"
+      ]
     }
   ]
 }
