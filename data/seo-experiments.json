@@ -15176,6 +15176,37 @@
         "/san-bernardino-freezer-pickup/",
         "/san-bernardino-stove-oven-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Southern California existing indexable request form consistency",
+      "reason": "Audit found seven general city forms without optional photo album link/share choice and seventeen existing indexable specialty forms with missing ZIP or photo-sharing details. Correct only existing form markup, preserve all previous field names and option values, endpoints, phone links, SEO metadata and observation windows. Three noindex Upland specialty pages deliberately untouched. No new pages, indexing changes or service activation.",
+      "pages": [
+        "/moreno-valley-appliance-pickup/",
+        "/redlands-appliance-pickup/",
+        "/west-covina-appliance-pickup/",
+        "/santa-ana-appliance-pickup/",
+        "/huntington-beach-appliance-pickup/",
+        "/jurupa-valley-appliance-pickup/",
+        "/eastvale-appliance-pickup/",
+        "/fontana-refrigerator-pickup/",
+        "/fontana-freezer-pickup/",
+        "/fontana-stove-oven-pickup/",
+        "/ontario-refrigerator-pickup/",
+        "/ontario-freezer-pickup/",
+        "/ontario-stove-oven-pickup/",
+        "/pomona-refrigerator-pickup/",
+        "/pomona-freezer-pickup/",
+        "/pomona-stove-oven-pickup/",
+        "/pasadena-refrigerator-pickup/",
+        "/west-covina-refrigerator-pickup/",
+        "/los-angeles-refrigerator-pickup/",
+        "/los-angeles-freezer-pickup/",
+        "/los-angeles-stove-oven-pickup/",
+        "/anaheim-refrigerator-pickup/",
+        "/santa-ana-refrigerator-pickup/",
+        "/irvine-refrigerator-pickup/"
+      ]
     }
   ]
 }
