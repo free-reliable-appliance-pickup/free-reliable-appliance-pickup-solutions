@@ -1991,8 +1991,43 @@
       ],
       "evaluateNotBefore": "2026-12-14",
       "preferredReview": "2026-12-17",
-      "status": "running",
-      "freezeRule": "Start only after approved deployment; extend review to at least 14 finalized observation days after actual deployment plus finalization lag."
+      "status": "completed",
+      "freezeRule": "Start only after approved deployment; extend review to at least 14 finalized observation days after actual deployment plus finalization lag.",
+      "review": {
+        "reviewedOn": "2026-12-26",
+        "verdict": "improved",
+        "decision": "Retain the existing clarified regional navigation and close the historical review. Treat the improvement as observed page-level performance, not isolated causal gain. Keep newer December county navigation changes and city experiments separate; no new ranking edit authorized.",
+        "source": "First-party GSC Web and Image via Windsor.ai, finalized equal 24-day windows. PR #1552 merged November 27; comparison ends December 21 before the December 23 county navigation release #1859.",
+        "comparison": {
+          "before": {
+            "start": "2026-10-31",
+            "end": "2026-11-23",
+            "sanBernardinoCounty": {
+              "impressions": 20,
+              "clicks": 0,
+              "position": 7.45
+            },
+            "sanGabrielValley": "No reported page row",
+            "riversideCounty": "No reported page row"
+          },
+          "after": {
+            "start": "2026-11-28",
+            "end": "2026-12-21",
+            "sanBernardinoCounty": {
+              "impressions": 135,
+              "clicks": 9,
+              "position": 7.1926
+            },
+            "sanGabrielValley": {
+              "impressions": 3,
+              "clicks": 1,
+              "position": 4
+            },
+            "riversideCounty": "No reported page row"
+          }
+        },
+        "limitations": "Positive county page-level Web visibility and click signal, but other site changes and query mix may contribute. SGV data sparse; no relevant Image page rows in either window. Missing rows do not prove zero visibility or deindexing. No verified organic lead, causal ranking, or live localized SERP claim."
+      }
     },
     {
       "id": "2026-11-26-fontana-laundry-structural-repetition-pilot",
@@ -2509,8 +2544,47 @@
       ],
       "evaluateNotBefore": "2026-12-09",
       "preferredReview": "2026-12-12",
-      "status": "running",
-      "freezeRule": "After approved deployment, hold further speculative Rancho general meta description changes for at least 14 finalized days; leave dedicated Rancho washer/dryer experiment protected through its own 2026-11-29 evaluation window."
+      "status": "completed",
+      "freezeRule": "After approved deployment, hold further speculative Rancho general meta description changes for at least 14 finalized days; leave dedicated Rancho washer/dryer experiment protected through its own 2026-11-29 evaluation window.",
+      "review": {
+        "reviewedOn": "2026-12-26",
+        "verdict": "inconclusive",
+        "decision": "Retain the current conditional description. Close historical measurement review without another snippet rewrite: CTR improved but total impressions and clicks declined. Continue monitoring exact city ownership and preserve independent running experiments.",
+        "source": "First-party GSC Web and Image via Windsor.ai, finalized equal 28-day windows; baseline reconfirmed. PR #1525 merged November 22; its exact Rancho source description matches current main.",
+        "comparison": {
+          "before": {
+            "start": "2026-10-22",
+            "end": "2026-11-18",
+            "webImpressions": 531,
+            "webClicks": 6,
+            "webCTR": 0.011299435028248588,
+            "webPosition": 9.7571,
+            "imageImpressions": 9,
+            "imageClicks": 0,
+            "imagePosition": 56.8889,
+            "exactOwnerQuery": {
+              "impressions": 20,
+              "clicks": 0,
+              "position": 11.5
+            }
+          },
+          "after": {
+            "start": "2026-11-26",
+            "end": "2026-12-23",
+            "webImpressions": 123,
+            "webClicks": 3,
+            "webCTR": 0.024390243902439025,
+            "webPosition": 9.7154,
+            "imageRows": "No reported page row",
+            "exactOwnerQuery": {
+              "impressions": 4,
+              "clicks": 1,
+              "position": 5
+            }
+          }
+        },
+        "limitations": "Page CTR rose from 1.13% to 2.44% but impressions fell and total clicks halved; exact query sample is sparse and other pages also appeared. Image nonregression not established; missing rows do not prove deindexing. Site changes and seasonality prevent causal attribution to metadata. No verified lead or localized rank claim."
+      }
     },
     {
       "id": "2026-11-21-santa-clara-bay-area-laundry-hub-link",
