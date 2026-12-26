@@ -2130,7 +2130,7 @@
       ],
       "evaluateNotBefore": "2026-12-23",
       "preferredReview": "2026-12-26",
-      "status": "running",
+      "status": "completed",
       "freezeRule": "On approved deployment, avoid further speculative content or link edits to Inland Empire general hub and Riverside city laundry guide until at least Dec 9; factual, technical, safety, indexing and form corrections excepted. Administrative correction: preserve protection through December 23 based on the conservative verified observation start; no change to experiment variables.",
       "productionDeployment": {
         "verifiedAt": "2026-12-06T02:39:49Z",
@@ -2138,6 +2138,69 @@
         "pullRequest": 1535,
         "observationStart": "2026-12-06",
         "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Approved direct Riverside city laundry link present. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      },
+      "review": {
+        "reviewedOn": "2026-12-26",
+        "verdict": "inconclusive",
+        "decision": "Retain both useful city-laundry handoffs. Close the two historical link measurement reviews; no new page, title, form, or link changes authorized by this review. Continue monitoring the dedicated Riverside laundry page and preserve the separate active Riverside city CTR experiment.",
+        "source": "First-party Google Search Console via Windsor.ai, finalized Web and Image page and query-page reports. Equal 18-day windows; before precedes recorded November changes, after starts on conservative verified production observation date December 6. Both links confirmed in exact current main source.",
+        "comparison": {
+          "before": {
+            "start": "2026-11-01",
+            "end": "2026-11-18",
+            "riversideCityLaundry": {
+              "impressions": 1,
+              "clicks": 0,
+              "position": 5
+            },
+            "riversideGeneral": {
+              "impressions": 29,
+              "clicks": 1,
+              "position": 10.2414
+            },
+            "inlandEmpireGeneral": {
+              "impressions": 33,
+              "clicks": 2,
+              "position": 6.2424
+            },
+            "riversideCountyGeneral": "No reported page row",
+            "queryEvidence": {
+              "query": "washer and dryer removal riverside",
+              "page": "/riverside-appliance-pickup/",
+              "impressions": 2,
+              "clicks": 0,
+              "position": 15.5
+            }
+          },
+          "after": {
+            "start": "2026-12-06",
+            "end": "2026-12-23",
+            "riversideCityLaundry": {
+              "impressions": 13,
+              "clicks": 0,
+              "position": 11.4615
+            },
+            "riversideGeneral": {
+              "impressions": 38,
+              "clicks": 0,
+              "position": 7.8421
+            },
+            "inlandEmpireGeneral": {
+              "impressions": 37,
+              "clicks": 1,
+              "position": 19.8378
+            },
+            "riversideCountyGeneral": "No reported page row",
+            "queryEvidence": {
+              "query": "washer and dryer removal riverside",
+              "page": "/riverside-washer-dryer-pickup/",
+              "impressions": 1,
+              "clicks": 0,
+              "position": 19
+            }
+          }
+        },
+        "limitations": "The dedicated city laundry page gained reported impressions (1 to 13) and a disclosed related query moved from the general page to the dedicated page, but clicks remained zero, average position worsened, and the regional hub also lost average position. No disclosed exact owner-query rows or relevant Image rows in these windows; missing rows do not prove zero visibility or deindexing. Both link changes overlap and other site changes or seasonality may influence the observations. No causal ranking, CTR, image nonregression, or lead attribution claim."
       }
     },
     {
@@ -2232,7 +2295,7 @@
       ],
       "evaluateNotBefore": "2026-12-23",
       "preferredReview": "2026-12-26",
-      "status": "running",
+      "status": "completed",
       "freezeRule": "After reviewed/approved deployment, hold additional speculative link/content/SEO changes to this county hub and the Riverside city laundry page through at least Dec 9. Verified factual, form, contact, indexability or safety fixes excepted. Administrative correction: preserve protection through December 23 based on the conservative verified observation start; no change to experiment variables.",
       "productionDeployment": {
         "verifiedAt": "2026-12-06T02:39:49Z",
@@ -2240,6 +2303,69 @@
         "pullRequest": 1527,
         "observationStart": "2026-12-06",
         "verification": "Fresh public HTTP 200 verification during the 2026-12-06 UTC session. Approved direct Riverside city laundry link present. Existing self-canonical and Formspree endpoint present. Exact first deployment timestamp not established by this record; observation start conservatively set to verification date. Google indexing, ranking, rendered mobile interaction and actual lead receipt unverified."
+      },
+      "review": {
+        "reviewedOn": "2026-12-26",
+        "verdict": "inconclusive",
+        "decision": "Retain both useful city-laundry handoffs. Close the two historical link measurement reviews; no new page, title, form, or link changes authorized by this review. Continue monitoring the dedicated Riverside laundry page and preserve the separate active Riverside city CTR experiment.",
+        "source": "First-party Google Search Console via Windsor.ai, finalized Web and Image page and query-page reports. Equal 18-day windows; before precedes recorded November changes, after starts on conservative verified production observation date December 6. Both links confirmed in exact current main source.",
+        "comparison": {
+          "before": {
+            "start": "2026-11-01",
+            "end": "2026-11-18",
+            "riversideCityLaundry": {
+              "impressions": 1,
+              "clicks": 0,
+              "position": 5
+            },
+            "riversideGeneral": {
+              "impressions": 29,
+              "clicks": 1,
+              "position": 10.2414
+            },
+            "inlandEmpireGeneral": {
+              "impressions": 33,
+              "clicks": 2,
+              "position": 6.2424
+            },
+            "riversideCountyGeneral": "No reported page row",
+            "queryEvidence": {
+              "query": "washer and dryer removal riverside",
+              "page": "/riverside-appliance-pickup/",
+              "impressions": 2,
+              "clicks": 0,
+              "position": 15.5
+            }
+          },
+          "after": {
+            "start": "2026-12-06",
+            "end": "2026-12-23",
+            "riversideCityLaundry": {
+              "impressions": 13,
+              "clicks": 0,
+              "position": 11.4615
+            },
+            "riversideGeneral": {
+              "impressions": 38,
+              "clicks": 0,
+              "position": 7.8421
+            },
+            "inlandEmpireGeneral": {
+              "impressions": 37,
+              "clicks": 1,
+              "position": 19.8378
+            },
+            "riversideCountyGeneral": "No reported page row",
+            "queryEvidence": {
+              "query": "washer and dryer removal riverside",
+              "page": "/riverside-washer-dryer-pickup/",
+              "impressions": 1,
+              "clicks": 0,
+              "position": 19
+            }
+          }
+        },
+        "limitations": "The dedicated city laundry page gained reported impressions (1 to 13) and a disclosed related query moved from the general page to the dedicated page, but clicks remained zero, average position worsened, and the regional hub also lost average position. No disclosed exact owner-query rows or relevant Image rows in these windows; missing rows do not prove zero visibility or deindexing. Both link changes overlap and other site changes or seasonality may influence the observations. No causal ranking, CTR, image nonregression, or lead attribution claim."
       }
     },
     {
