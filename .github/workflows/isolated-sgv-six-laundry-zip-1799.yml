@@ -1,0 +1,74 @@
+name: Isolated SGV six laundry ZIP browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/isolated-sgv-six-laundry-zip-1799.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: [avocado-heights, irwindale, la-canada-flintridge, san-marino, sierra-madre, south-san-jose-hills]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d4031c055abfba88de6bba4b829bf32bed97766e
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Verify pinned six forms, no submissions
+        env:
+          TARGET: ${{ matrix.slug }}
+          EXPECTED_SHA: d4031c055abfba88de6bba4b829bf32bed97766e
+        run: |
+          python - <<'PY'
+          import http.server, threading, subprocess, os, json
+          from playwright.sync_api import sync_playwright
+          sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert sha==os.environ['EXPECTED_SHA']
+          city=os.environ['TARGET']
+          slug=city+'-washer-dryer-pickup'
+          cities={'avocado-heights':'Avocado Heights','irwindale':'Irwindale','la-canada-flintridge':'La Cañada Flintridge','san-marino':'San Marino','sierra-madre':'Sierra Madre','south-san-jose-hills':'South San Jose Hills'}
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}'
+          failures=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width in (360,390,1280):
+                  page=browser.new_page(viewport={'width':width,'height':900},is_mobile=width<500,has_touch=width<500)
+                  try:
+                      page.route('**/*',lambda r:r.continue_() if r.request.method in ('GET','HEAD') and r.request.url.startswith(origin+'/') else r.abort())
+                      page.add_init_script("document.addEventListener('submit',e=>e.preventDefault(),true)")
+                      response=page.goto(origin+'/'+slug+'/',wait_until='load',timeout=30000)
+                      page.locator('form').first.scroll_into_view_if_needed()
+                      result=page.evaluate("""args=>{
+                        const f=document.querySelector('form'),get=n=>f.elements.namedItem(n),z=get('zip');
+                        const fits=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1};
+                        const r={formFit:fits(f),zipFit:fits(z),submitFit:fits(f.querySelector('button[type=submit]')),viewportFit:document.documentElement.scrollWidth<=innerWidth+1,
+                          endpoint:f.getAttribute('action')==='https://formspree.io/f/mvzeapzd'&&f.method==='post',
+                          source:get('source_page')?.value===args.slug,state:get('state')?.value==='California',city:get('city')?.value===args.city&&get('city').required,
+                          fields:['name','phone','address','appliance','condition','location','stairs','photos_available','photo_link','message'].every(n=>!!get(n)),
+                          zipContract:z.required&&z.type==='text'&&z.inputMode==='numeric'&&z.autocomplete==='postal-code'&&z.pattern==='[0-9]{5}'&&z.maxLength===5&&f.querySelectorAll('[name=zip]').length===1,
+                          photoContract:get('photos_available').required&&get('photo_link').type==='url'&&!get('photo_link').required,
+                          canonical:document.querySelector('link[rel=canonical]')?.href==='https://freereliableappliancepickup.com/'+args.slug+'/'};
+                        for(const [key,value,valid] of [['empty','',false],['short','1234',false],['alpha','abcde',false],['mixed','91a01',false],['long','123456',false],['normal','91701',true],['leadingZero','01234',true]]){
+                          z.value=value;r[key]=z.checkValidity()===valid;
+                        }
+                        z.value='';return r;
+                      }""",{'slug':slug,'city':cities[city]})
+                      print(json.dumps({'sha':sha,'page':slug,'width':width,'http':response.status,**result}),flush=True)
+                      if response.status!=200 or not all(result.values()):failures.append((slug,width,result))
+                  except Exception as exc:
+                      failures.append((slug,width,str(exc)))
+                  finally:
+                      page.close()
+              browser.close()
+          server.shutdown()
+          assert not failures,failures
+          PY
