@@ -211,60 +211,9 @@ if(submit&&submit.parentNode)submit.parentNode.insertBefore(wrap,submit);else fo
 });
 }
 function enhanceApplianceConditionIntake(){
-// Display-only factual correction for the 48 approved California intake pages (PRs #1903 and #1904).
-const individualReviewPages=new Set([
-  '/anaheim-refrigerator-pickup/',
-  '/arcadia-appliance-pickup/',
-  '/azusa-appliance-pickup/',
-  '/baldwin-park-appliance-pickup/',
-  '/bloomington-appliance-pickup/',
-  '/chino-appliance-pickup/',
-  '/chino-hills-appliance-pickup/',
-  '/colton-appliance-pickup/',
-  '/diamond-bar-appliance-pickup/',
-  '/duarte-appliance-pickup/',
-  '/eastvale-appliance-pickup/',
-  '/el-monte-appliance-pickup/',
-  '/fontana-freezer-pickup/',
-  '/fontana-refrigerator-pickup/',
-  '/fontana-stove-oven-pickup/',
-  '/grand-terrace-appliance-pickup/',
-  '/highland-appliance-pickup/',
-  '/huntington-beach-appliance-pickup/',
-  '/irvine-refrigerator-pickup/',
-  '/jurupa-valley-appliance-pickup/',
-  '/la-verne-appliance-pickup/',
-  '/loma-linda-appliance-pickup/',
-  '/los-angeles-freezer-pickup/',
-  '/los-angeles-refrigerator-pickup/',
-  '/los-angeles-stove-oven-pickup/',
-  '/monrovia-appliance-pickup/',
-  '/montebello-appliance-pickup/',
-  '/moreno-valley-appliance-pickup/',
-  '/norco-appliance-pickup/',
-  '/ontario-freezer-pickup/',
-  '/ontario-refrigerator-pickup/',
-  '/ontario-stove-oven-pickup/',
-  '/pasadena-refrigerator-pickup/',
-  '/pico-rivera-appliance-pickup/',
-  '/pomona-freezer-pickup/',
-  '/pomona-refrigerator-pickup/',
-  '/pomona-stove-oven-pickup/',
-  '/redlands-appliance-pickup/',
-  '/rowland-heights-appliance-pickup/',
-  '/san-dimas-appliance-pickup/',
-  '/santa-ana-appliance-pickup/',
-  '/santa-ana-refrigerator-pickup/',
-  '/temple-city-appliance-pickup/',
-  '/walnut-appliance-pickup/',
-  '/west-covina-appliance-pickup/',
-  '/west-covina-refrigerator-pickup/',
-  '/westminster-ca-appliance-pickup/',
-  '/whittier-appliance-pickup/'
-]);
 const additions=[
 ['Working With Issues','Working, but has a problem (explain below)'],
-['Mixed Load - Majority Working',individualReviewPages.has(pagePath())?'Mixed load (reviewed individually)':'Mixed load (about 80% of major appliances working)']
+['Mixed Load - Majority Working','Mixed load (about 80% of major appliances working)']
 ];
 document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
 const select=form.querySelector('select[name="condition"]');

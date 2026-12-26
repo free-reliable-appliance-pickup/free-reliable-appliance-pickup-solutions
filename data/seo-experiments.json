@@ -15242,7 +15242,7 @@
     {
       "date": "2026-12-25",
       "type": "California existing request form dropdown factual wording correction",
-      "reason": "Live checks after PRs #1903 and #1904 found the shared customer-routing script still inserts a fixed 80% mixed-load display label. On only the 48 approved existing California pages, replace that visible label with individual review; preserve its exact submitted value, all condition options and validation, routing, contact links, endpoints, SEO and observation windows. Other markets and pages retain their current behavior. No new pages or dispatch.",
+      "reason": "Live checks after PRs #1903 and #1904 found the shared customer-routing script still inserts a fixed 80% mixed-load display label. On only 48 approved existing California pages, declare the existing runtime condition choices using identical submitted values, order, and working-issues label; replace the mixed-load display label with individual review. The unchanged shared script detects existing values, does not duplicate them, and retains required condition-details behavior. No shared script, routing, endpoints, contacts, SEO, indexing or experiment-window changes; no new pages or dispatch.",
       "pages": [
         "/anaheim-refrigerator-pickup/",
         "/arcadia-appliance-pickup/",
