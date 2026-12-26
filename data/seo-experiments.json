@@ -15665,6 +15665,17 @@
       "pages": [
         "/south-pasadena-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Inland Empire static text-photo fallback links",
+      "reason": "Audit 52 existing sitemap-listed Riverside/San Bernardino priority pages: all 52 have static call links; four have no static SMS anchor despite photo-sharing instructions. Existing phone links and CA_909_PRIORITY routing agree on 909-375-6685. Add the existing Beaumont general page text-photo button next to each existing hero call button as a fallback if shared JavaScript does not run. Original forms, existing telephone links, eligibility, SEO metadata, and indexability unchanged. No new pages, calls, texts or requests.",
+      "pages": [
+        "/banning-washer-dryer-pickup/",
+        "/beaumont-washer-dryer-pickup/",
+        "/yucaipa-washer-dryer-pickup/",
+        "/banning-appliance-pickup/"
+      ]
     }
   ]
 }
