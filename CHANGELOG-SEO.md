@@ -1,5 +1,10 @@
 # SEO change and decision register
 
+## 2026-12-26 — California Golden 3.0 ten city FAQ structured-data parity (staged)
+
+- Based on county FAQ candidate `0d6f28bf575cc6c67554f433ecf6c0c4f507ba8f` (PR #1926), with ten independent existing city sources checked against the production base. Ontario, Highland, Redlands, San Jacinto, Beaumont, Jurupa Valley, Yucaipa, Upland, Anaheim and Fullerton publish at least one structured FAQ question not matching the visible FAQ. Replace only the mainEntity question/answer arrays with the exact visible Q&A pairs; strip inline HTML tags without losing anchor text. All other source bytes reverse-verified. Preserve titles, visible body, forms, phone, route, images, canonical, robots, sitemap and existing experiments. Scope: narrow technical/factual maintenance, not ranking experiment. Require #1926 first, exact-head CI, owner approval and production source checks. Rollback via scoped revert. No indexing, ranking, or lead effect attributed.
+
+
 ## 2026-12-26 — California Golden 3.0 county FAQ structured-data parity (staged)
 
 - Base `1e3f7de248176af883eccffce4b13fb736b09ee3`. Source verified Riverside and San Bernardino County general pickup FAQPage question/answer arrays do not match the visible FAQ sections. Replace only the arrays with 4 and 3 exact visible pairs respectively; phone anchor becomes its visible text. This is a narrow factual/technical maintenance change, not a new SEO experiment; no visible text, routing, forms, titles, images, canonical, robots, sitemap, existing experiments or business terms changed. Reverse byte checks preserve source and JSON registry experiments. Require exact-head CI, owner release approval and public source parity check. Rollback by scoped revert. No indexing, rankings or lead change asserted; review public source on release.
