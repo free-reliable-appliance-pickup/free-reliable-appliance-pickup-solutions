@@ -336,11 +336,17 @@ async function main(){
     select.value='Mostly working multi-appliance load';
     listener.change();
     assertEqual(select.detailsLabel.child.required,true,'Texas mixed-appliance load requires details');
+    return select.options;
   }
   checkConditionPreservation(
     ['', 'Fully working','Needs minor repair','Not working','Unknown','Mixed load - majority working'],
     'Mixed load - majority working',7
   );
+  const injectedMixedOptions=checkConditionPreservation(
+    ['', 'Fully working','Needs minor repair','Not working','Unknown'],
+    'Mixed Load - Majority Working',7
+  );
+  assertEqual(injectedMixedOptions.find(x=>x.value==='Mixed Load - Majority Working').textContent,'Mixed load (reviewed individually)','Injected label follows owner-approved individual review');
   console.log('PASS: mixed appliance load preserved in the live form enhancement');
 
 
