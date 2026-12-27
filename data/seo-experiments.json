@@ -16228,6 +16228,20 @@
         "/walnut-creek-appliance-pickup/",
         "/walnut-creek-washer-dryer-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "type": "California protected-page technical request intake consistency",
+      "reason": "Verified 7 existing self-canonical California request forms with 6 absent ZIP patterns, 1 missing photo-sharing selector, 5 missing static optional photo-link controls, and 5 missing no-upload disclosures. Preserve existing valid ZIP+4, runtime Photo Link field name, original form choices, existing photos_available optional/required state, endpoints, contact and routing, page text outside exact form controls, metadata, canonical and experiment status/baselines. Exclude seven overlapping open PR paths. These are only documented technical form corrections; no SEO experiment variable or evaluation date modified. No new pages, dispatch or real form submissions.",
+      "pages": [
+        "/altadena-washer-dryer-pickup/",
+        "/altadena-appliance-pickup/",
+        "/hawaiian-gardens-appliance-pickup/",
+        "/villa-park-appliance-pickup/",
+        "/sf-bay-area-washer-dryer-pickup/",
+        "/coto-de-caza-appliance-pickup/",
+        "/bradbury-appliance-pickup/"
+      ]
     }
   ]
 }
