@@ -23,6 +23,52 @@
   },
   "experiments": [
     {
+      "id": "2026-12-26-riverside-county-east-city-handoff",
+      "market": "Riverside County — San Jacinto, Hemet, Beaumont and Banning",
+      "hypothesis": "Adding four omitted direct city destinations to the existing county directory allows customers to choose the actual pickup location without broadening coverage. Search discovery benefit is unproven.",
+      "pagesChanged": [
+        "/riverside-county-appliance-pickup/"
+      ],
+      "protectedOwner": "/riverside-county-appliance-pickup/",
+      "ownerQuery": "free appliance pickup riverside county",
+      "baselinePeriod": {
+        "start": "2026-11-26",
+        "end": "2026-12-23"
+      },
+      "baseline": {
+        "dataSource": "Finalized Search Console Web page rows via Windsor.ai, 28 days",
+        "riversideCounty": "No reported page row; not evidence of zero impressions or deindexing",
+        "sanJacinto": {
+          "impressions": 6,
+          "clicks": 2,
+          "position": 2.6667
+        },
+        "hemet": {
+          "impressions": 9,
+          "clicks": 2,
+          "position": 3.6667
+        },
+        "beaumont": "No reported page row",
+        "banning": {
+          "impressions": 5,
+          "clicks": 0,
+          "position": 2.8
+        },
+        "sourceChecks": "All four target pages are sitemap-listed, self-canonical and not noindex at base 1259f688e9a0ecf7ba6aa6b3c4660ec500b49824; target pages already link to the county hub."
+      },
+      "change": "Append four destination links within existing Choose a Riverside County Pickup Page directory. Keep all existing links, forms, contact, schema, metadata, canonical, indexability and city pages unchanged. San Bernardino County hub held unchanged after recent county navigation changes and positive observed Search Console performance.",
+      "lastChanged": "2026-12-26",
+      "evaluateNotBefore": "2027-01-12",
+      "preferredReview": "2027-01-15",
+      "status": "proposed",
+      "successSignals": [
+        "All four direct links resolve to intended city pages",
+        "Measure county and destination Web impressions and clicks over at least 14 finalized days after actual production deployment; monitor qualified lead data if available",
+        "No loss of existing links or form regressions"
+      ],
+      "freezeRule": "Only start observation after approved deployment; adjust evaluateNotBefore to at least 14 finalized days after verified deployment plus 3 days for finalization. No speculative further navigation, title or content changes before review."
+    },
+    {
       "id": "2026-12-26-anaheim-city-ctr-title",
       "market": "Anaheim, California — general appliance pickup",
       "hypothesis": "A concise, broad-service title naming both pickup and removal and the exact city may improve relevance and click-through for the existing general city page without narrowing appliance coverage or changing service promises.",
