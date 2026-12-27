@@ -14303,6 +14303,15 @@
   ],
   "technicalMaintenance": [
     {
+      "date": "2026-12-26",
+      "type": "California county FAQ structured-data parity",
+      "reason": "Verified visible FAQ and FAQPage mainEntity mismatches on two existing county hubs. Replace only the exact structured-data array with the visible question/answer pairs (San Bernardino County 3, Riverside County 4); telephone anchor becomes its visible text. No change to visible content, local routes, forms, titles, images, canonical, robots, sitemap or experiment records. No ranking or indexing impact asserted. Scoped rollback by reverting this PR.",
+      "pages": [
+        "/san-bernardino-county-appliance-pickup/",
+        "/riverside-county-appliance-pickup/"
+      ]
+    },
+    {
       "date": "2026-12-06",
       "type": "California hero image preload MIME correction",
       "reason": "Correct two verified RIFF/WEBP hero image preload declarations from image/jpeg to image/webp in Montclair and West Covina. This is a technical resource hint repair; preserve existing image bytes, visible copy, titles, forms, routing, canonicals, robots, sitemaps and all experiment records. No ranking impact claimed; West Covina active title experiment remains protected.",
