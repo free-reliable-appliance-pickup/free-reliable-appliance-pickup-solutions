@@ -14413,7 +14413,7 @@
     {
       "date": "2026-12-27",
       "type": "Mixed-load qualification policy factual consistency",
-      "reason": "Replace 45 obsolete fixed 80% mixed-load statements on 44 existing sitemap-listed self-canonical indexable pages with individual appliance-condition review, consistent with owner-approved PR #1897 and the current central qualification page. Only exact visible body sentences changed; preserve all forms, submitted values, endpoints, phone links, title, meta, links, schema, scripts, robots, canonical, sitemap, other qualification rules and every existing experiment record. 24 pages have related running experiments; note this factual correction as a possible confound when evaluating. No new ranking experiment or uplift claimed. Scoped revert if necessary.",
+      "reason": "Replace 42 obsolete fixed 80% mixed-load statements on 41 existing sitemap-listed self-canonical indexable pages with individual appliance-condition review, consistent with owner-approved PR #1897 and the current central qualification page. Only exact visible body sentences changed; preserve all forms, submitted values, endpoints, phone links, title, meta, links, schema, scripts, robots, canonical, sitemap, other qualification rules and every existing experiment record. Some pages have related running experiments; note this factual correction as a possible confound when evaluating. No new ranking experiment or uplift claimed. Scoped revert if necessary.",
       "pages": [
         "/aurora-appliance-pickup/",
         "/buckeye-appliance-pickup/",
@@ -14423,7 +14423,6 @@
         "/anthem-appliance-pickup/",
         "/gold-canyon-appliance-pickup/",
         "/denver-appliance-pickup/",
-        "/eugene-appliance-pickup/",
         "/el-mirage-az-appliance-pickup/",
         "/glendale-az-appliance-pickup/",
         "/nationwide-stove-pickup/",
@@ -14434,8 +14433,6 @@
         "/nationwide-refrigerator-freezer-pickup/",
         "/north-carolina-appliance-pickup/",
         "/guadalupe-az-appliance-pickup/",
-        "/phoenix-appliance-pickup/",
-        "/phoenix-washer-dryer-pickup/",
         "/puget-sound-appliance-pickup/",
         "/queen-creek-appliance-pickup/",
         "/rio-verde-appliance-pickup/",
