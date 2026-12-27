@@ -220,7 +220,7 @@ const select=form.querySelector('select[name="condition"]');
 if(!select)return;
 const existing=new Set(Array.from(select.options,option=>String(option.value||'').trim().toLowerCase()));
 additions.forEach(([value,label])=>{
-if(existing.has(value.toLowerCase()))return;
+if(existing.has(value.toLowerCase())||Array.from(select.options).some(option=>String(option.textContent||'').trim().toLowerCase()===label.toLowerCase()))return;
 const option=document.createElement('option');
 option.value=value;
 option.textContent=label;
