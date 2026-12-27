@@ -23,6 +23,68 @@
   },
   "experiments": [
     {
+      "id": "2026-12-27-inland-empire-regional-ctr-title",
+      "market": "Inland Empire, California — general regional appliance pickup",
+      "hypothesis": "A clearer title naturally combining pickup and removal with the region name may improve click-through for regional removal searches without changing service promises or city intent.",
+      "pagesChanged": [
+        "/inland-empire-appliance-pickup/"
+      ],
+      "protectedOwner": "/inland-empire-appliance-pickup/",
+      "ownerQuery": "appliance removal inland empire",
+      "baselinePeriod": {
+        "start": "2026-11-27",
+        "end": "2026-12-24"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console Web data via Windsor.ai; matched 28-day page reports and current query-page report.",
+        "regionalPage": {
+          "impressions": 54,
+          "clicks": 1,
+          "avgPosition": 17.5556
+        },
+        "ownerQuery": {
+          "impressions": 12,
+          "clicks": 0,
+          "avgPosition": 2.5833
+        },
+        "previousMatchedWindow": {
+          "start": "2026-10-30",
+          "end": "2026-11-26",
+          "impressions": 48,
+          "clicks": 2,
+          "avgPosition": 8.7708
+        },
+        "controls": {
+          "sanBernardinoCounty": {
+            "impressions": 158,
+            "clicks": 9,
+            "avgPosition": 8.057
+          },
+          "riversideCity": {
+            "impressions": 49,
+            "clicks": 0,
+            "avgPosition": 7.8776
+          },
+          "ranchoCucamonga": {
+            "impressions": 124,
+            "clicks": 3,
+            "avgPosition": 9.7419
+          }
+        },
+        "limitations": "Small query sample, variable query mix, older regional internal-link experiment closed as inconclusive. No guarantee of title link display or causal ranking uplift."
+      },
+      "change": "Replace title, existing Open Graph title and matching WebPage name only, from 'Free Appliance Pickup Inland Empire CA | Removal & Recycling' to 'Free Appliance Pickup & Removal in the Inland Empire, CA'. Preserve existing service schema name, description, H1, body, links, forms, 909 contact, images, canonical, robots, sitemap and other city pages.",
+      "lastChanged": "2026-12-27",
+      "evaluateNotBefore": "2027-01-14",
+      "preferredReview": "2027-01-27",
+      "status": "proposed",
+      "successSignals": [
+        "Compare finalized 28-day Web page impressions, clicks, CTR, position and available exact owner-query rows against baseline.",
+        "Keep city and county owner pages unchanged; monitor their performance and confirm existing phone and form routing."
+      ],
+      "freezeRule": "Start observation only after verified production deployment, and extend evaluation date if needed to allow 14 days plus 3 days for finalized data. No speculative edits until review."
+    },
+    {
       "id": "2026-12-26-riverside-county-east-city-handoff",
       "market": "Riverside County — San Jacinto, Hemet, Beaumont and Banning",
       "hypothesis": "Adding four omitted direct city destinations to the existing county directory allows customers to choose the actual pickup location without broadening coverage. Search discovery benefit is unproven.",
