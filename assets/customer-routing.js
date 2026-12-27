@@ -218,14 +218,13 @@ const additions=[
 document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
 const select=form.querySelector('select[name="condition"]');
 if(!select)return;
-const existing=new Set(Array.from(select.options,option=>String(option.value||'').trim().toLowerCase()));
+const norm=v=>String(v||'').trim().toLowerCase();
 additions.forEach(([value,label])=>{
-if(existing.has(value.toLowerCase()))return;
+if(Array.from(select.options).some(o=>norm(o.value)===norm(value)||norm(o.textContent)===norm(label)))return;
 const option=document.createElement('option');
 option.value=value;
 option.textContent=label;
 select.appendChild(option);
-existing.add(value.toLowerCase());
 });
 let details=form.querySelector('[name="condition_details"]');
 if(!details){
