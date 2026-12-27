@@ -16242,6 +16242,22 @@
         "/coto-de-caza-appliance-pickup/",
         "/bradbury-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "type": "California remaining legacy-overlap intake corrections",
+      "reason": "Re-audit of nine current-main California city forms previously deferred for older overlapping PRs. Confirmed 9 missing ZIP validations, 9 static optional photo links, 2 missing photo status selectors, 9 missing no-upload disclosures and three missing city/location/stairs inputs on Thousand Palms laundry (copied from existing sibling general form). Preserve all existing status/condition values, optional/required choices, runtime Photo Link field name, existing endpoints, contact routing, metadata, indexability, experiments and page text outside exact technical corrections. Older PRs were checked against current main and left open; unrelated changes were not imported. No new pages or real form submissions.",
+      "pages": [
+        "/la-canada-flintridge-appliance-pickup/",
+        "/sierra-madre-appliance-pickup/",
+        "/antelope-valley-washer-dryer-pickup/",
+        "/avocado-heights-appliance-pickup/",
+        "/south-san-jose-hills-appliance-pickup/",
+        "/city-of-industry-appliance-pickup/",
+        "/irwindale-appliance-pickup/",
+        "/thousand-palms-washer-dryer-pickup/",
+        "/thousand-palms-appliance-pickup/"
+      ]
     }
   ]
 }
