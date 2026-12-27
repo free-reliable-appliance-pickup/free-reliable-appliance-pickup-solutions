@@ -211,7 +211,7 @@ if(submit&&submit.parentNode)submit.parentNode.insertBefore(wrap,submit);else fo
 });
 }
 function enhanceApplianceConditionIntake(){
-const additions=[
+const add=[
 ['Working With Issues','Working, but has a problem (explain below)'],
 ['Mixed Load - Majority Working','Mixed load (about 80% of major appliances working)']
 ];
@@ -219,12 +219,12 @@ document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{
 const select=form.querySelector('select[name="condition"]');
 if(!select)return;
 const norm=v=>String(v||'').trim().toLowerCase();
-additions.forEach(([value,label])=>{
+add.forEach(([value,label])=>{
 if(Array.from(select.options).some(o=>norm(o.value)===norm(value)||norm(o.textContent)===norm(label)))return;
-const option=document.createElement('option');
-option.value=value;
-option.textContent=label;
-select.appendChild(option);
+const o=document.createElement('option');
+o.value=value;
+o.textContent=value.startsWith('Mixed')?'Mixed load (reviewed individually)':label;
+select.appendChild(o);
 });
 let details=form.querySelector('[name="condition_details"]');
 if(!details){
