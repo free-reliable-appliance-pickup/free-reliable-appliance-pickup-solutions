@@ -850,3 +850,7 @@ Next action / no-revisit-before:
 - Validate exact-head CI and live source samples before asserting deployment. No submissions.
 
 - Deferred three protected pages: Phoenix general, Phoenix laundry and Eugene general until observation windows end and results are reviewed.
+
+## 2026-12-27 — SGV and Inland Empire regional mixed-load wording correction (staged)
+
+- Source baseline `6bbdc489d949414ac3e63349d426aa26fdc5bfcf`: two existing sitemap-listed indexable self-canonical pages contain four outdated fixed 80% mixed-load sentences: three on the SGV–Inland Empire general corridor and one on the San Gabriel Valley laundry hub. Replace only those sentences with the current individual-review policy from the central qualification page and approved PR #1897; preserve dishwasher/microwave requirements, other content, all forms, field values, contact links, routing, images, schema, metadata, titles, robots, canonical, sitemap and experiment registry. The corridor customer-consolidation experiment remains running through its earliest January 3 evaluation gate; this factual eligibility correction is an explicitly documented possible confound, not a discretionary ranking change. The SGV laundry official-alternatives experiment remains marked running with its December 9 gate already passed. Exact reverse transformation verified. Require exact-head CI, owner release approval, and public source verification; no customer submissions or ranking claims. Rollback: scoped revert.
