@@ -83,7 +83,7 @@ def pickup_intake_source_evidence(html):
         names = form['names']
         missing = [x for x in ('name', 'phone', 'address', 'zip', 'appliance',
                                'condition', 'source_page') if x not in names]
-        if not any(x in names for x in ('photos_available', 'photo_method')):
+        if not any(x in names for x in ('photos_available', 'photo_method', 'photo_sharing')):
             missing.append('photo_method/photos_available')
         # Existing regional forms also use access/access_level for pickup floor.
         if not any(x in names for x in ('floor', 'location', 'access', 'access_level')):
@@ -133,6 +133,15 @@ assert 'floor/location' in pickup_intake_source_evidence(
     '<form action="https://formspree.io/f/mvzeapzd" method="post">'
     '<select name="stairs"></select></form>'
 )['missing_fields']
+# Existing native photo-sharing selectors use three verified field names.
+for field_name in ('photos_available', 'photo_method', 'photo_sharing'):
+    sample = ('<form action="https://formspree.io/f/mvzeapzd" method="post">'
+              '<select name="' + field_name + '"><option>Text after submitting</option></select></form>')
+    assert 'photo_method/photos_available' not in pickup_intake_source_evidence(sample)['missing_fields']
+# An optional photo link or commented-out selector is not a photo method.
+for field_markup in ('<input name="photo_link">', '<!-- <select name="photo_sharing"></select> -->'):
+    sample = ('<form action="https://formspree.io/f/mvzeapzd" method="post">' + field_markup + '</form>')
+    assert 'photo_method/photos_available' in pickup_intake_source_evidence(sample)['missing_fields']
 assert local_request_link('/city/#request')
 assert not local_request_link('//example.org/city/#request')
 assert has_native_request_target('<section id="request"></section>')
@@ -359,7 +368,7 @@ def write_report():
     section('Indexable service pages with multiple or non-POST pickup forms',[
         p['path'] for p in duplicate_or_nonpost],100)
     section('Service forms missing common intake or source fields (inspect before changes)',[
-        p['path']+' | '+', '.join(p['intake']['missing_fields']) for p in missing_dispatch],100)
+        p['path']+' | '+', '.join(p['intake']['missing_fields']) for p in missing_dispatch],None)
     section('Unresolved sitemap URLs',['%s: %s'%(p,why) for p,why in missing])
     section('Sitemap noindex pages',[p['path'] for p in noindex],50)
     section('Non-self canonical',[p['path']+' -> '+p['canonical'] for p in crosscanon])
