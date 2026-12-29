@@ -948,3 +948,8 @@ Next action / no-revisit-before:
 ## 2026-12-28 — High Desert and Coachella Valley intake guidance
 
 - Clarify pickup access details in the existing High Desert laundry and Coachella Valley property-manager/vacation-rental message fields; retain current required/optional states. Enable native phone autocomplete/input mode on the two property forms. No new collection fields, routing, phone numbers, eligibility, metadata, or indexability changes. No running experiment owner or changed page touched.
+
+
+## 2026-12-28 — High Desert laundry rendered form prompt correction
+
+- Public verification of PR #2011 exposed that the existing paid-removal-choice script replaces the combined condition/access prompt after it adds the separate condition_details question. Make the existing required message field explicitly access-only, with floor, stairs, gate, narrow doors and parking guidance, so the existing script preserves it. No new fields, no shared JavaScript, routing, phone numbers, eligibility, metadata or indexability changes; condition concerns remain in the existing dedicated question. No real submission.
