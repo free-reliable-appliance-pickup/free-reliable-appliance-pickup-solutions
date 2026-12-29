@@ -958,3 +958,8 @@ Next action / no-revisit-before:
 ## 2026-12-28 — RV regional rendered access guidance
 
 - Fresh rendered-form checks on High Desert RV and Antelope Valley RV confirmed the same shared script replaces mixed condition/access prompt after adding separate condition_details. Preserve required access-only guidance for floor, stairs, gates, parking, staging of already-disconnected equipment and carrying distance in both existing forms. No new fields or changes to shared script, routing, contact, qualification, canonical, robots or metadata. No real submission. No active experiment owner or changed page touched.
+
+
+## 2026-12-28 — San Marino verified municipal alternative
+
+- Competitor watch 52415201003 identified a missing customer alternative. Verified the current solid-waste provider independently using the City’s May 22 2025 briefing, state CEQA record https://ceqanet.lci.ca.gov/2025051215 and the current Valley Vista Services San Marino guide https://www.valleyvistaservices.com/residential/san-marino/. Add one factual customer-help paragraph to the existing request-trust section, conditional on reuse ineligibility, with no fee or collection guarantee. The October snippet experiment review gate has passed; the available finalized Dec 24–26 Search Console sample has no reported page row, insufficient to evaluate the 28-day baseline. Preserve the title, meta, H1, schema, canonical, robots, service promise, phone, form and other copy. This is a customer resource addition, not a speculative ranking rewrite.
