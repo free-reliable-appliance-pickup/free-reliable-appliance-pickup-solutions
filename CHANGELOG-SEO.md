@@ -953,3 +953,8 @@ Next action / no-revisit-before:
 ## 2026-12-28 — High Desert laundry rendered form prompt correction
 
 - Public verification of PR #2011 exposed that the existing paid-removal-choice script replaces the combined condition/access prompt after it adds the separate condition_details question. Make the existing required message field explicitly access-only, with floor, stairs, gate, narrow doors and parking guidance, so the existing script preserves it. No new fields, no shared JavaScript, routing, phone numbers, eligibility, metadata or indexability changes; condition concerns remain in the existing dedicated question. No real submission.
+
+
+## 2026-12-28 — RV regional rendered access guidance
+
+- Fresh rendered-form checks on High Desert RV and Antelope Valley RV confirmed the same shared script replaces mixed condition/access prompt after adding separate condition_details. Preserve required access-only guidance for floor, stairs, gates, parking, staging of already-disconnected equipment and carrying distance in both existing forms. No new fields or changes to shared script, routing, contact, qualification, canonical, robots or metadata. No real submission. No active experiment owner or changed page touched.
