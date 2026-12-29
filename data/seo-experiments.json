@@ -23,6 +23,48 @@
   },
   "experiments": [
     {
+      "id": "2026-12-29-orange-county-regional-removal-title",
+      "market": "Orange County, California — general regional appliance pickup",
+      "hypothesis": "Adding removal to the existing pickup-first title may improve relevance and click-through for regional removal searches without changing the service or city page ownership.",
+      "pagesChanged": [
+        "/orange-county-appliance-pickup/"
+      ],
+      "protectedOwner": "/orange-county-appliance-pickup/",
+      "ownerQuery": "appliance removal orange county",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console Web page and query-page reports via Windsor.ai",
+        "regionalPage": {
+          "impressions": 145,
+          "clicks": 11,
+          "avgPosition": 17.7862
+        },
+        "ownerQuery": {
+          "impressions": 23,
+          "clicks": 0,
+          "avgPosition": 15.0435
+        },
+        "previousMatchedWindow": {
+          "start": "2026-11-01",
+          "end": "2026-11-28",
+          "note": "No reported page row; do not infer zero."
+        },
+        "limitations": "Small query sample; indexed with matching canonical; no proven causation or ranking guarantee."
+      },
+      "change": "Only HTML title, existing Open Graph title and matching WebPage name from 'Free Appliance Pickup Orange County | 909-375-6685' to 'Free Appliance Pickup and Removal in Orange County, CA'. Preserve phone in description and visible call and text CTA, H1, body, canonical, robots, form, links and other pages.",
+      "lastChanged": "2026-12-29",
+      "evaluateNotBefore": "2027-01-15",
+      "preferredReview": "2027-01-29",
+      "status": "proposed",
+      "successSignals": [
+        "Compare finalized page clicks, impressions, CTR, position and exact owner query against baseline; monitor Orange County city owners and maintain existing contact and lead routes."
+      ],
+      "freezeRule": "Start observation only following verified deployment; extend evaluation if needed for 14 days plus three days finalization. No further speculative edits until review."
+    },
+    {
       "id": "2026-12-27-inland-empire-regional-ctr-title",
       "market": "Inland Empire, California — general regional appliance pickup",
       "hypothesis": "A clearer title naturally combining pickup and removal with the region name may improve click-through for regional removal searches without changing service promises or city intent.",
