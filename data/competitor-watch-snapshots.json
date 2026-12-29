@@ -330,12 +330,12 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Arcadia, CA",
-      "word_count": 1131
+      "word_count": 1159
     },
     "tma-azusa": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/azusa",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/azusa",
-      "fingerprint": "d54cb210b6735d55762bf8f7c9089677db7a5e2b74edfdd56ffb64e1da543b61",
+      "fingerprint": "d655c424b1012fdd54de246c40918adab0f5a12947c31b0208490cf89e53407f",
       "h1": "Request Free Appliance Pickup in Azusa , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -406,13 +406,13 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Azusa, CA",
-      "word_count": 873
+      "word_count": 889
     },
     "tma-chino": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/chino",
@@ -495,7 +495,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Chino, CA",
-      "word_count": 1171
+      "word_count": 1183
     },
     "tma-chino-hills": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/chino-hills",
@@ -578,7 +578,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Chino Hills, CA",
-      "word_count": 1210
+      "word_count": 1238
     },
     "tma-claremont": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/claremont",
@@ -660,7 +660,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Claremont, CA",
-      "word_count": 957
+      "word_count": 984
     },
     "tma-clovis": {
       "canonical": "https://www.takemyappliance.com/locations/northern-california/clovis",
@@ -740,7 +740,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Clovis, CA",
-      "word_count": 1251
+      "word_count": 1279
     },
     "tma-costa-mesa": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/costa-mesa",
@@ -823,7 +823,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Costa Mesa, CA",
-      "word_count": 1548
+      "word_count": 1561
     },
     "tma-covina": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/covina",
@@ -906,7 +906,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Covina, CA",
-      "word_count": 1175
+      "word_count": 1203
     },
     "tma-denver": {
       "canonical": "https://www.takemyappliance.com/locations/colorado/denver",
@@ -987,12 +987,12 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Denver, CO",
-      "word_count": 1529
+      "word_count": 1556
     },
     "tma-diamond-bar": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/diamond-bar",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/diamond-bar",
-      "fingerprint": "8219b479031c196fa4bc61714045626d86a51a169fde07262b0e7ceea59fef59",
+      "fingerprint": "43c37694df0410e147f0d279465795570a50dab058f43513fa1e5ba059648ff5",
       "h1": "Free Appliance Removal in Diamond Bar , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1063,18 +1063,18 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Diamond Bar, CA",
-      "word_count": 911
+      "word_count": 923
     },
     "tma-duarte": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/duarte",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/duarte",
-      "fingerprint": "11d68d7f935414795d83c19fbe6b3b0ddc6d21caf65248872def4bd2c777c7f5",
+      "fingerprint": "db9e8e2a13ed7826756fe8e9fff4af90746c67ccce5e9166d1b216326b9b95af",
       "h1": "Get Free Appliance Pickup in Duarte , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1145,13 +1145,13 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Duarte, CA",
-      "word_count": 895
+      "word_count": 905
     },
     "tma-el-monte": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/el-monte",
@@ -1233,7 +1233,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in El Monte, CA",
-      "word_count": 1203
+      "word_count": 1233
     },
     "tma-fontana": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/fontana",
@@ -1316,7 +1316,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Fontana, CA",
-      "word_count": 1384
+      "word_count": 1411
     },
     "tma-fresno": {
       "canonical": "https://www.takemyappliance.com/locations/northern-california/fresno",
@@ -1397,7 +1397,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Fresno, CA",
-      "word_count": 1579
+      "word_count": 1609
     },
     "tma-huntington-beach": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/huntington-beach",
@@ -1480,7 +1480,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Huntington Beach, CA",
-      "word_count": 1515
+      "word_count": 1542
     },
     "tma-irvine": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/irvine",
@@ -1563,12 +1563,12 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Irvine, CA",
-      "word_count": 1377
+      "word_count": 1405
     },
     "tma-la-puente": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/la-puente",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/la-puente",
-      "fingerprint": "75fc65ad2e021a2b8a5ca4db9d7eacf0111e23c54605b2bf9e44f368078fff16",
+      "fingerprint": "88306ac0fe9187424b3a719b89b7ebcdb3edeee6ce3dc69612b57f52356b8995",
       "h1": "Get Free Appliance Pickup in La Puente , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1639,18 +1639,18 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in La Puente, CA",
-      "word_count": 917
+      "word_count": 928
     },
     "tma-la-verne": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/la-verne",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/la-verne",
-      "fingerprint": "adc2f321c7d677800abea1a3f55ecb3d9007ca1f6d62f3a4ece21b7fd7057898",
+      "fingerprint": "54c28a360a7057ec0dcf3d64a2a59728fadbc3dc75112f11abc701e21079ecb8",
       "h1": "Get Free Appliance Pickup in La Verne , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1721,13 +1721,13 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in La Verne, CA",
-      "word_count": 896
+      "word_count": 910
     },
     "tma-mission-viejo": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/mission-viejo",
@@ -1810,12 +1810,12 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Mission Viejo, CA",
-      "word_count": 1175
+      "word_count": 1203
     },
     "tma-montclair": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/montclair",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/montclair",
-      "fingerprint": "772cd507fc05af63bd893750eb7f79f03cdf08bcd842009d73f8f84f668040e2",
+      "fingerprint": "c6f0df5e1d4d01d3669138cf24ddc1375d0a8f213a579ef12d63e2edb047c581",
       "h1": "Free Pickup for Old Appliances in Montclair , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1886,18 +1886,18 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Montclair, CA",
-      "word_count": 892
+      "word_count": 902
     },
     "tma-montebello": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/montebello",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/montebello",
-      "fingerprint": "d778fef90a337e228de95053649b8086e0c30a768da1a7c16006cf865acbf4b2",
+      "fingerprint": "e80dde594bdae9fc7bc28f6dac678913bb9b8d0327de0bb788ded4383dbe991a",
       "h1": "Request Free Appliance Pickup in Montebello , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1968,13 +1968,13 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Montebello, CA",
-      "word_count": 883
+      "word_count": 902
     },
     "tma-newport-beach": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/newport-beach",
@@ -2057,7 +2057,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Newport Beach, CA",
-      "word_count": 1246
+      "word_count": 1273
     },
     "tma-ontario": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/ontario",
@@ -2140,13 +2140,13 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Ontario, CA",
-      "word_count": 1215
+      "word_count": 1245
     },
     "tma-orange-county": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/county/orange-county",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/county/orange-county",
-      "fingerprint": "4788fa7b804edd191b0aa133b6f9d3451fd791429763f7cb4d708d3236aa661f",
-      "h1": "Free Appliance Pickup in Orange County California ( CA )",
+      "fingerprint": "1f2fe622fb04a0c0c501dd71326c0f0fa1625120fcd6a54bc147db27c621d461",
+      "h1": "Free Appliance Pickup in Orange County , California ( CA )",
       "important_internal_link_count": 41,
       "important_internal_links": [
         "/appliance-removal",
@@ -2224,7 +2224,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Recycling in Orange County, CA",
-      "word_count": 909
+      "word_count": 959
     },
     "tma-pasadena": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/pasadena",
@@ -2307,7 +2307,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Pasadena, CA",
-      "word_count": 1556
+      "word_count": 1586
     },
     "tma-phoenix": {
       "canonical": "https://www.takemyappliance.com/locations/arizona/phoenix",
@@ -2389,7 +2389,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Phoenix, AZ",
-      "word_count": 1424
+      "word_count": 1452
     },
     "tma-pomona": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/pomona",
@@ -2473,7 +2473,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Pomona, CA",
-      "word_count": 1550
+      "word_count": 1578
     },
     "tma-portland": {
       "canonical": "https://www.takemyappliance.com/locations/oregon/portland",
@@ -2553,7 +2553,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Portland, OR",
-      "word_count": 1550
+      "word_count": 1575
     },
     "tma-rancho-cucamonga": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/rancho-cucamonga",
@@ -2636,7 +2636,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Rancho Cucamonga, CA",
-      "word_count": 1383
+      "word_count": 1402
     },
     "tma-rialto": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/rialto",
@@ -2718,7 +2718,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Rialto, CA",
-      "word_count": 1191
+      "word_count": 1219
     },
     "tma-san-bernardino": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-bernardino",
@@ -2801,12 +2801,12 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in San Bernardino, CA",
-      "word_count": 1370
+      "word_count": 1358
     },
     "tma-san-dimas": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-dimas",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/san-dimas",
-      "fingerprint": "e8929efaedb99c55826e606f35049a8336d86d9403494794d6808cddfefb4e74",
+      "fingerprint": "38454cb7462819fe52d06ecfdb12a0fe204709fa2e3ff77ae644e455fa0a0948",
       "h1": "Free Appliance Removal in San Dimas , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -2877,18 +2877,18 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in San Dimas, CA",
-      "word_count": 907
+      "word_count": 928
     },
     "tma-san-marino": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-marino",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/san-marino",
-      "fingerprint": "822a2ca5f849123529802ef517f174349d2bfdbab76cbe2589a1a3d5e6be9762",
+      "fingerprint": "81310bb46ed2834868a6935c9605bfd12c277e98832bf369acda99c882e4610d",
       "h1": "Free Appliance Removal in San Marino , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -2959,13 +2959,13 @@
         "appliance_depth": true,
         "commercial_recurring": true,
         "faq": true,
-        "local_fallback": false,
+        "local_fallback": true,
         "local_specificity": true,
         "photo_first": false,
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in San Marino, CA",
-      "word_count": 901
+      "word_count": 915
     },
     "tma-socal-hub": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california",
@@ -3130,7 +3130,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Recycling in Southern California",
-      "word_count": 1384
+      "word_count": 1427
     },
     "tma-upland": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/upland",
@@ -3213,7 +3213,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Upland, CA",
-      "word_count": 1154
+      "word_count": 1181
     },
     "tma-west-covina": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/west-covina",
@@ -3296,7 +3296,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in West Covina, CA",
-      "word_count": 1467
+      "word_count": 1495
     },
     "tma-whittier": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/whittier",
@@ -3379,7 +3379,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Whittier, CA",
-      "word_count": 1224
+      "word_count": 1251
     },
     "tma-yorba-linda": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/yorba-linda",
@@ -3462,7 +3462,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Removal in Yorba Linda, CA",
-      "word_count": 1287
+      "word_count": 1301
     }
   },
   "version": 1
