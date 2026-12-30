@@ -2605,6 +2605,41 @@
       "priority": 2
     },
     {
+      "city": "University Place",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Puget Sound",
+      "priority": 2
+    },
+    {
+      "city": "Fircrest",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Puget Sound",
+      "priority": 2
+    },
+    {
+      "city": "Puyallup",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Puget Sound",
+      "priority": 2
+    },
+    {
+      "city": "Parkland",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Puget Sound",
+      "priority": 2
+    },
+    {
+      "city": "Spanaway",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Puget Sound",
+      "priority": 2
+    },
+    {
       "city": "Vancouver",
       "state": "Washington",
       "state_code": "WA",
