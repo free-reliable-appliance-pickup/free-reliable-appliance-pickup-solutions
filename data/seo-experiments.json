@@ -14613,6 +14613,19 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-29",
+      "type": "Washington factual qualification and request-form consistency",
+      "reason": "Verified stale 80%/most-appliances working rules on statewide Washington and Spokane specialty/general pages; replace with current individual mixed-load policy. Enforce five-digit ZIP length where missing and align Spokane manual photo intake using verified Washington SMS phone and optional link. Route already-mentioned Liberty Lake to existing Spokane Metro manual review; no partner assignment, dispatch, new service territory or indexability changes. Protected Washington statewide laundry/general pages corrected only for factual/intake accuracy; preserve titles, canonicals, robots, forms, photos, source attribution, and observation windows.",
+      "pages": [
+        "/spokane-washer-dryer-pickup/",
+        "/spokane-stove-pickup/",
+        "/spokane-appliance-pickup/",
+        "/washington-appliance-pickup/",
+        "/washington-washer-dryer-pickup/",
+        "/washington-stove-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
       "type": "Tacoma existing noindex request form consistency",
       "reason": "Remove obsolete fixed 80% threshold and working-percentage wording; enforce five-digit ZIP and add photo status/optional link with existing Washington SMS contact. Preserve existing submitted fields, route, noindex and canonical. Replace regional laundry guide link with dedicated Tacoma laundry owner.",
       "pages": [
