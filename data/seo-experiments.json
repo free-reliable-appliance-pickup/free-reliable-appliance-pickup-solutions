@@ -23,6 +23,36 @@
   },
   "experiments": [
     {
+      "id": "2026-12-29-moses-lake-confirmed-partner-laundry-owner",
+      "market": "Moses Lake and Central Washington — laundry pickup",
+      "hypothesis": "Activate one established, locally useful laundry request page for owner-confirmed partner coverage to improve discovery of qualifying washer and dryer pickup in Moses Lake; retain regional state ownership and noindex general city page.",
+      "pagesChanged": [
+        "/moses-lake-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/moses-lake-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup moses lake",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized Search Console page and query-page reports via Windsor.ai",
+        "cityPages": "No returned rows for Moses Lake page URLs",
+        "cityQueries": "No returned rows for Moses Lake queries",
+        "inspection": "URL unknown to Google; never crawled. Existing noindex and absent from sitemap. Owner stated Dec 10–11 that Moses Lake has a local pickup partner; owner accepted approximately 45-mile coverage, with individual outer-route review. Public market routing remains request-only without assigned partner ID."
+      },
+      "change": "Owner-approved indexability activation only after separately merged exact policy. PR #2030 already improved local laundry request guidance and FAQs, kept real photo, 17 named communities and original form. Now remove noindex from one existing laundry URL, add exactly one approval and sitemap entry; no change to the statewide page, general city noindex or operational routing. Manual coordination, no automatic dispatch.",
+      "lastChanged": "2026-12-29",
+      "evaluateNotBefore": "2027-01-15",
+      "preferredReview": "2027-01-29",
+      "status": "running",
+      "successSignals": [
+        "Verify live page HTTP 200, self-canonical, index eligibility, sitemap entry, correct contact and form source.",
+        "Observe finalized Search Console query/page visibility and qualified requests; no ranking promise."
+      ],
+      "freezeRule": "No speculative changes until observation gate; retain manual confirmation and assess finalized Search Console data."
+    },
+    {
       "id": "2026-12-29-tacoma-owner-requested-white-top-load-hero",
       "market": "Tacoma, WA — washer and dryer pickup",
       "hypothesis": "With owner-confirmed local pickup partner coverage, a distinct Tacoma laundry request page with local access guidance and appropriate internal routing may improve city-specific discovery and qualified requests, while Puget Sound retains regional ownership.",
