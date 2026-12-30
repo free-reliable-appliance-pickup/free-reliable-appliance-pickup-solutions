@@ -14742,6 +14742,16 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
+      "type": "Portland approved stove page navigation handoff",
+      "reason": "The approved, indexed Portland stove and oven owner is missing from Oregon state and service-area navigation; the national stove guide still routes Portland stove visitors to the general pickup page. Add one link on each directory and replace that one stove-specific general-page link with the exact new owner. All three Portland owners, existing observations, sitemap, titles, robots, canonicals, images, forms, contact details and coverage remain unchanged. No new URL; no confirmed ranking improvement asserted.",
+      "pages": [
+        "/oregon-appliance-pickup/",
+        "/stove-oven-pickup/",
+        "/service-areas/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "type": "Oregon I-5 factual qualification maintenance",
       "reason": "Correct obsolete fixed 80% mixed-load requirement on existing Springfield and Keizer general pages only; individually assess photos, each appliance condition, ZIP, access and route availability. Preserve title/meta/canonical/robots/contact/form/coverage and all specialty pages. Eugene and Grants Pass excluded due to active experiment gates; revisit after gates. No expansion or dispatch.",
       "pages": [
