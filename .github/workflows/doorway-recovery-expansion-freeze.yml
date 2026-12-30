@@ -161,15 +161,34 @@ jobs:
           assert not exact_tucson_exception(list(tucson_exposure) + ['NEWLY INDEXABLE HTML other/index.html'], expected_policy, expected_policy)
           assert not exact_tucson_exception(list(tucson_exposure)[:-1], expected_policy, expected_policy)
           assert not exact_tucson_exception(list(tucson_exposure), expected_policy, {})
+          tacoma_policy_path = 'data/seo-policy/tacoma-laundry-indexing-exception-20261229.json'
+          expected_tacoma_policy = {"policy_id":"tacoma-laundry-one-url-20261229","service_slug":"tacoma-washer-dryer-pickup","scope":"one Tacoma washer and dryer service URL only; separate owner-approved policy merge before activation; confirmed local partner coverage; manual coordination; no automatic dispatch; no other inventory expansion","source_evidence_pr":2024,"owner_approved_on":"2026-12-29"}
+          tacoma_exposure = frozenset(["NEW SITEMAP URL https://freereliableappliancepickup.com/tacoma-washer-dryer-pickup/","NEW APPROVAL data/approved-indexable-service-pages.txt tacoma-washer-dryer-pickup","NEWLY INDEXABLE HTML tacoma-washer-dryer-pickup/index.html"])
+          def exact_tacoma_exception(problems, old_policy, new_policy):
+              return (old_policy == new_policy == expected_tacoma_policy
+                      and len(problems) == len(tacoma_exposure)
+                      and set(problems) == tacoma_exposure)
+          assert exact_tacoma_exception(list(tacoma_exposure), expected_tacoma_policy, expected_tacoma_policy)
+          assert not exact_tacoma_exception(list(tacoma_exposure), None, expected_tacoma_policy)
+          assert not exact_tacoma_exception(list(tacoma_exposure), expected_tacoma_policy, None)
+          assert not exact_tacoma_exception(list(tacoma_exposure)[:-1], expected_tacoma_policy, expected_tacoma_policy)
+          assert not exact_tacoma_exception(list(tacoma_exposure) + ['NEWLY INDEXABLE HTML other/index.html'], expected_tacoma_policy, expected_tacoma_policy)
+          assert not exact_tacoma_exception(list(tacoma_exposure) + list(tucson_exposure), expected_tacoma_policy, expected_tacoma_policy)
+          assert not exact_tacoma_exception(list(tacoma_exposure), expected_policy, expected_policy)
           if problems:
               import json
               old_policy = json.loads(prior(policy_path)) if policy_path in old_paths else None
               new_policy = json.loads(Path(policy_path).read_text()) if policy_path in new_paths else None
               # Require the prior, independently merged policy, and the full exact six
               # additions. No partial publication, extra slug, or new self-approval.
-              if not exact_tucson_exception(problems, old_policy, new_policy):
+              old_tacoma_policy = json.loads(prior(tacoma_policy_path)) if tacoma_policy_path in old_paths else None
+              new_tacoma_policy = json.loads(Path(tacoma_policy_path).read_text()) if tacoma_policy_path in new_paths else None
+              if exact_tucson_exception(problems, old_policy, new_policy):
+                  print('PASS: exact separately approved two-URL Tucson policy exception; all other expansion remains frozen.')
+              elif exact_tacoma_exception(problems, old_tacoma_policy, new_tacoma_policy):
+                  print('PASS: exact separately approved one-URL Tacoma laundry policy exception; all other expansion remains frozen.')
+              else:
                   raise SystemExit('Doorway recovery freeze: additions require a separately reviewed policy change.')
-              print('PASS: exact separately approved two-URL Tucson policy exception; all other expansion remains frozen.')
           else:
               print('PASS: no newly exposed URLs detected by the freeze.')
           PY
