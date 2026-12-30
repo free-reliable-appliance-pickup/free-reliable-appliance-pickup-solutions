@@ -23,6 +23,51 @@
   },
   "experiments": [
     {
+      "id": "2026-12-29-tacoma-owner-requested-white-top-load-hero",
+      "market": "Tacoma, WA — washer and dryer pickup",
+      "hypothesis": "With owner-confirmed local pickup partner coverage, a distinct Tacoma laundry request page with local access guidance and appropriate internal routing may improve city-specific discovery and qualified requests, while Puget Sound retains regional ownership.",
+      "pagesChanged": [
+        "/tacoma-washer-dryer-pickup/",
+        "/puget-sound-washer-dryer-pickup/",
+        "/washington-washer-dryer-pickup/",
+        "/puget-sound-appliance-pickup/"
+      ],
+      "protectedOwner": "/tacoma-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup tacoma",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized Search Console page and query-page reports via Windsor.ai",
+        "regionalLaundry": "No reported row",
+        "tacomaQueries": "No reported Tacoma query rows",
+        "regionalGeneral": {
+          "impressions": 16,
+          "clicks": 0,
+          "position": 7.125
+        },
+        "inspection": "Existing Puget Sound laundry submitted and indexed, matching canonical; Tacoma city laundry page did not exist. Owner confirmed local Tacoma/Pierce County pickup coverage December 29."
+      },
+      "change": "Add one self-canonical indexable city laundry page with conditional local coverage, actual user-owned laundry photo as illustrative example, existing WA call/text and Formspree endpoint, exact Tacoma source routing, and unique customer guidance. Add single sitemap URL and contextual links from regional/statewide pages; regional title stays regional, reducing exact city competition. Tacoma general remains noindex with technical form corrections separately logged. Same launch day follow-up: identify nearby Pierce County request communities on Tacoma page and regional bridge, and map five missing city labels to existing Puget Sound manual review routing. No automatic dispatch, new indexable URL, or claim of guaranteed service. Owner-requested visual update: use an existing genuine white top-load washer and white dryer set for Tacoma only, including social and structured image metadata. No text, contact, form, URL, or regional routing changes.",
+      "lastChanged": "2026-12-29",
+      "evaluateNotBefore": "2027-01-15",
+      "preferredReview": "2027-01-29",
+      "status": "running",
+      "deploymentVerified": {
+        "date": "2026-12-29",
+        "activationPR": 2026,
+        "coverageFollowupPR": 2027,
+        "verification": "Live Tacoma HTTP 200, regional bridge and public city catalog confirmed; sitemap and original contact/form verified. Google URL inspection unknown/not yet crawled at launch. Manual intake; no automatic dispatch. This verification covers the initial launch; replacement hero verification pending."
+      },
+      "successSignals": [
+        "Verify live page, sitemap, canonical, source page and correct Washington call/text/form routing.",
+        "Compare finalized city and regional page/query visibility and qualified lead attribution without claiming a rank from missing rows."
+      ],
+      "freezeRule": "Observe after verified deployment for at least 14 days plus 3 days finalization; no speculative changes until review.",
+      "supersedes": "2026-12-29-tacoma-confirmed-partner-laundry-city-owner"
+    },
+    {
       "id": "2026-12-29-tacoma-confirmed-partner-laundry-city-owner",
       "market": "Tacoma, WA — washer and dryer pickup",
       "hypothesis": "With owner-confirmed local pickup partner coverage, a distinct Tacoma laundry request page with local access guidance and appropriate internal routing may improve city-specific discovery and qualified requests, while Puget Sound retains regional ownership.",
@@ -53,13 +98,20 @@
       "lastChanged": "2026-12-29",
       "evaluateNotBefore": "2027-01-15",
       "preferredReview": "2027-01-29",
-      "status": "running",
-      "deploymentVerified": {"date": "2026-12-29", "activationPR": 2026, "coverageFollowupPR": 2027, "verification": "Live Tacoma HTTP 200, regional bridge and public city catalog confirmed; sitemap and original contact/form verified. Google URL inspection unknown/not yet crawled at launch. Manual intake; no automatic dispatch."},
+      "status": "superseded",
+      "deploymentVerified": {
+        "date": "2026-12-29",
+        "activationPR": 2026,
+        "coverageFollowupPR": 2027,
+        "verification": "Live Tacoma HTTP 200, regional bridge and public city catalog confirmed; sitemap and original contact/form verified. Google URL inspection unknown/not yet crawled at launch. Manual intake; no automatic dispatch."
+      },
       "successSignals": [
         "Verify live page, sitemap, canonical, source page and correct Washington call/text/form routing.",
         "Compare finalized city and regional page/query visibility and qualified lead attribution without claiming a rank from missing rows."
       ],
-      "freezeRule": "Observe after verified deployment for at least 14 days plus 3 days finalization; no speculative changes until review."
+      "freezeRule": "Observe after verified deployment for at least 14 days plus 3 days finalization; no speculative changes until review.",
+      "supersededBy": "2026-12-29-tacoma-owner-requested-white-top-load-hero",
+      "review": "Owner requested a different real white top-load washer/dryer photograph on launch day, before observation. No performance conclusion drawn; observation continues under replacement record with unchanged gate."
     },
     {
       "id": "2026-12-29-orange-county-regional-removal-title",
