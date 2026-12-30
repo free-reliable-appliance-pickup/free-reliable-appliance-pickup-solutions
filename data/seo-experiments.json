@@ -23,6 +23,49 @@
   },
   "experiments": [
     {
+      "id": "2026-12-30-hillsboro-happy-valley-customer-first-intro",
+      "market": "Portland metro — Hillsboro and Happy Valley",
+      "hypothesis": "Replacing search-engine-facing keyword enumeration with an actual customer decision prompt makes two existing city pages clearer for request intent while retaining their qualification, existing links and core metadata.",
+      "pagesChanged": [
+        "/hillsboro-appliance-pickup/",
+        "/happy-valley-appliance-pickup/"
+      ],
+      "protectedOwners": [
+        "/hillsboro-appliance-pickup/",
+        "/happy-valley-appliance-pickup/"
+      ],
+      "ownerQuery": "free appliance pickup in each city",
+      "baselinePeriod": {
+        "start": "2026-12-01",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console page rows via Windsor.ai, no fresh data",
+        "hillsboro": {
+          "clicks": 0,
+          "impressions": 12,
+          "position": 9.9167
+        },
+        "happyValley": {
+          "clicks": 1,
+          "impressions": 1,
+          "position": 1
+        },
+        "note": "Extremely small samples; not proof of stable rankings. Existing Oregon City protected winner and Portland general/laundry/stove experiments remain unchanged."
+      },
+      "change": "Replace only one search-facing H2 and bold keyword-list paragraph on each page with customer-oriented appliance-load guidance. Rest of same paragraph (types, existing Portland laundry handoff and qualification), all other visible content, form controls, original Formspree endpoint, phone, hero, metadata, canonical, schema, indexability and sitemap remain byte-identical. No new URLs or coverage promise.",
+      "lastChanged": "2026-12-30",
+      "evaluateNotBefore": "2027-01-16",
+      "preferredReview": "2027-01-30",
+      "status": "running",
+      "successSignals": [
+        "Track finalized city page and query impressions, clicks and CTR against the baseline; interpret small samples cautiously.",
+        "Maintain local query-page ownership and indexability; no regressions in forms or links.",
+        "No ranking guarantee."
+      ],
+      "freezeRule": "No speculative follow-up SEO changes to these two pages before 2027-01-16; technical and factual corrections only."
+    },
+    {
       "id": "2026-12-30-portland-stove-oven-owner",
       "market": "Portland, Oregon — cooking appliances",
       "hypothesis": "A single locally useful cooking-appliance request page can gain relevant stove, range and oven visibility while preserving the existing general and laundry owners.",
