@@ -23,6 +23,46 @@
   },
   "experiments": [
     {
+      "id": "2026-12-30-vancouver-confirmed-partner-laundry-owner",
+      "market": "Vancouver, Washington and Clark County — laundry pickup",
+      "hypothesis": "Activate one locally useful Vancouver washer and dryer request page for existing partner coverage and distinct laundry search intent; measure discovery without modifying the previously indexed general Vancouver owner.",
+      "pagesChanged": [
+        "/vancouver-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/vancouver-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup vancouver wa",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized Google Search Console page and Vancouver query-page report documented in merged PR #2033 and current inspection of general page",
+        "newDedicatedUrl": "Newly prepared noindex in PR #2038; no pre-existing indexable URL.",
+        "generalVancouver": {
+          "impressions": 55,
+          "clicks": 1,
+          "position": 9.5273
+        },
+        "generalQuery": {
+          "query": "appliance removal vancouver wa",
+          "impressions": 11,
+          "clicks": 0,
+          "position": 22.4545
+        },
+        "generalInspection": "Submitted and indexed; last crawl Dec 25; self-canonical; fetch successful."
+      },
+      "change": "Owner explicitly approved the exact single Vancouver Washington laundry URL on Dec 30. Activate only after independently merged exact policy. PR #2038 prepared local laundry-specific guidance, existing Clark County 20-mile request review, shared contact, real user-owned photo and established Vancouver form routing, no automatic dispatch. Add one approved service slug and one sitemap entry; leave existing general Vancouver page and its running experiment unchanged.",
+      "lastChanged": "2026-12-30",
+      "evaluateNotBefore": "2027-01-16",
+      "preferredReview": "2027-01-30",
+      "status": "running",
+      "successSignals": [
+        "Confirm live HTTP success, index eligibility, exact sitemap entry, self-canonical, phone/photo and original form endpoint.",
+        "Compare finalized laundry-specific impressions, clicks, query/page ownership and qualified requests with baseline while monitoring general Vancouver visibility."
+      ],
+      "freezeRule": "No speculative content rewrites before observation gate; maintain manual review and no automatic dispatch. Preserve general Vancouver owner and compare finalized Search Console evidence."
+    },
+    {
       "id": "2026-12-29-vancouver-existing-page-laundry-intake-clarity",
       "market": "Vancouver, WA and nearby Clark County",
       "hypothesis": "Local laundry request guidance on the existing indexed general page may improve qualified washer/dryer leads without creating a competing city service URL or changing a page that already has measurable visibility.",
