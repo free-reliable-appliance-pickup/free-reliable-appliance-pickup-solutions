@@ -16563,12 +16563,10 @@
     },
     {
       "date": "2026-12-29",
-      "type": "Washington protected hub request intake consistency",
-      "reason": "Verified three existing indexed Washington and Puget Sound request forms. Add the missing optional email control to regional laundry, clarify existing optional email labels, add missing photo-status choices and statewide direct SMS photo instructions with no-upload disclosure, and clarify appliance-problem reporting. Preserve all existing form fields, options, endpoint, routing, ZIP validation, page content outside forms, phone links, metadata, indexing, sitemap and every experiment status, baseline and observation window. No new pages, assignments, dispatch or actual requests.",
+      "type": "Washington statewide general request intake correction",
+      "reason": "Verified missing static SMS photo instructions and no-upload disclosure, incomplete photo-status choices, unclear optional email label and appliance-problem prompt on existing statewide general form. Preserve original endpoints, fields, options, routing, ZIP validation, metadata, sitemap and experiments. Puget Sound regional pages explicitly excluded to honor Tacoma experiment protection. No new pages or actual requests.",
       "pages": [
-        "/washington-appliance-pickup/",
-        "/puget-sound-appliance-pickup/",
-        "/puget-sound-washer-dryer-pickup/"
+        "/washington-appliance-pickup/"
       ]
     }
   ]
