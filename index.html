@@ -213,6 +213,12 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
       {name:'Stockton, CA',zip:['95202','95203','95204','95205','95206','95207','95209','95210','95212','95219'],phone:'310-774-4304',tel:'+13107744304',href:'/stockton-appliance-pickup/'},
       {name:'Santa Clara, CA',zip:['95050','95051','95054'],phone:'310-774-4304',tel:'+13107744304',href:'/santa-clara-appliance-pickup/'},
       {name:'Portland, OR',zip:['97201','97202','97203','97204','97205','97206','97209','97210','97211','97212','97213','97214','97215','97216','97217','97219','97220','97221','97227','97230','97232','97233','97236','97239','97266'],phone:'503-868-4455',tel:'+15038684455',href:'/portland-appliance-pickup/'},
+      {name:'Beaverton area, OR',zip:['97005','97006','97007','97008'],phone:'503-868-4455',tel:'+15038684455',href:'/beaverton-appliance-pickup/'},
+      {name:'Hillsboro area, OR',zip:['97123','97124'],phone:'503-868-4455',tel:'+15038684455',href:'/hillsboro-appliance-pickup/'},
+      {name:'Gresham area, OR',zip:['97030','97080'],phone:'503-868-4455',tel:'+15038684455',href:'/gresham-appliance-pickup/'},
+      {name:'Tigard area, OR',zip:['97223','97224'],phone:'503-868-4455',tel:'+15038684455',href:'/tigard-appliance-pickup/'},
+      {name:'Happy Valley area, OR',zip:['97086'],phone:'503-868-4455',tel:'+15038684455',href:'/happy-valley-appliance-pickup/'},
+      {name:'Oregon City area, OR',zip:['97045'],phone:'503-868-4455',tel:'+15038684455',href:'/oregon-city-appliance-pickup/'},
       {name:'Vancouver, WA',zip:['98660','98661','98662','98683','98685','98686'],phone:'503-868-4455',tel:'+15038684455',href:'/vancouver-appliance-pickup/'},
       {name:'Keizer / North Salem, OR',zip:['97303'],phone:'503-868-4455',tel:'+15038684455',href:'/keizer-appliance-pickup/'},
       {name:'Salem, OR',zip:['97301','97302','97304','97305','97306','97317'],phone:'503-868-4455',tel:'+15038684455',href:'/salem-appliance-pickup/'},
@@ -287,6 +293,7 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
           ? '<a href="'+route.href+'">Free appliance pickup (all major appliances)</a> · <a href="'+laundryHref+'">Free washer &amp; dryer pickup</a>'
           : '<a href="'+route.href+'">See local pickup information</a>';
         if(route.href==='/portland-appliance-pickup/') serviceLinks+=' · <a href="/portland-stove-pickup/#request">Free stove &amp; oven pickup</a>';
+        if(['/beaverton-appliance-pickup/','/hillsboro-appliance-pickup/','/gresham-appliance-pickup/','/tigard-appliance-pickup/','/happy-valley-appliance-pickup/','/oregon-city-appliance-pickup/'].indexOf(route.href)!==-1) serviceLinks+=' · <a href="/oregon-appliance-pickup/#request">Other Oregon pickup requests</a><br><small>ZIP codes may cover more than one community. Enter your actual pickup city and address.</small>';
         if(route.href==='/keizer-appliance-pickup/') serviceLinks='<a href="/keizer-appliance-pickup/">Keizer appliance pickup</a> · <a href="/salem-appliance-pickup/">North Salem appliance pickup</a> · <a href="/salem-washer-dryer-pickup/#request">Salem-area washer &amp; dryer pickup</a><br><small>ZIP 97303 serves both communities. Choose your actual pickup city.</small>';
         result.innerHTML='<strong>'+route.region+' pickup contact</strong><br><a href="tel:'+route.tel+'">Call '+route.phone+'</a> · <a href="sms:'+route.tel+'">Text appliance photos</a> · '+serviceLinks+' · <a href="#request">Send pickup request</a><br><small>Pickup still depends on appliance condition, access and current route availability.</small>';
       }else{
