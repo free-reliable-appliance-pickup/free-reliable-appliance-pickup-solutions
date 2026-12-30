@@ -16560,6 +16560,14 @@
         "/thousand-palms-washer-dryer-pickup/",
         "/thousand-palms-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "type": "Washington statewide general request intake correction",
+      "reason": "Verified missing static SMS photo instructions and no-upload disclosure, incomplete photo-status choices, unclear optional email label and appliance-problem prompt on existing statewide general form. Preserve original endpoints, fields, options, routing, ZIP validation, metadata, sitemap and experiments. Puget Sound regional pages explicitly excluded to honor Tacoma experiment protection. No new pages or actual requests.",
+      "pages": [
+        "/washington-appliance-pickup/"
+      ]
     }
   ]
 }
