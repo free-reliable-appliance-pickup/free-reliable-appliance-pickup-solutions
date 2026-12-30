@@ -23,6 +23,41 @@
   },
   "experiments": [
     {
+      "id": "2026-12-30-portland-stove-oven-owner",
+      "market": "Portland, Oregon — cooking appliances",
+      "hypothesis": "A single locally useful cooking-appliance request page can gain relevant stove, range and oven visibility while preserving the existing general and laundry owners.",
+      "pagesChanged": [
+        "/portland-stove-pickup/"
+      ],
+      "protectedOwner": "/portland-stove-pickup/",
+      "ownerQuery": "free stove pickup portland",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized GSC general/laundry page baseline in 2026-12-30-portland-reuse-and-laundry-intent; disclosed Portland query report Sept 28–Dec 26 had no visible stove, range or oven rows; low-volume queries may be withheld.",
+        "newDedicatedUrl": "Prepared noindex in PR #2045; no prior indexable dedicated page.",
+        "general": {
+          "impressions": 649,
+          "clicks": 7,
+          "position": 24.1911
+        },
+        "laundry": "Indexed, no page rows in finalized report.",
+        "competitor": "TakeMyAppliance publishes a dedicated Portland cooking appliance page; observed search result, not a measured query volume or ranking promise."
+      },
+      "change": "Owner directed continuation after single-URL approval question. Activate only the verified new stove URL after independently merged exact policy. Retain real electric glass-top stove hero, existing Portland phone and original Formspree endpoint. No edits to general or laundry owners, routes, intake or auto dispatch. Add one sitemap URL and service approval.",
+      "lastChanged": "2026-12-30",
+      "evaluateNotBefore": "2027-01-16",
+      "preferredReview": "2027-01-30",
+      "status": "running",
+      "successSignals": [
+        "Live HTTP 200, index eligibility, self-canonical, one sitemap entry, original phone and form, correct hero.",
+        "Compare finalized stove-related query impressions, clicks, page ownership and qualified requests; monitor general and laundry visibility."
+      ],
+      "freezeRule": "No speculative rewrites before observation gate. Keep two existing Portland owners unchanged; compare finalized Search Console evidence before expansion."
+    },
+    {
       "id": "2026-12-30-portland-reuse-and-laundry-intent",
       "market": "Portland, Oregon",
       "hypothesis": "Clarify distinct general appliance reuse and laundry removal search intent on the two existing indexed owners; make the laundry result and request action clearer without creating another URL or changing the established general title.",
