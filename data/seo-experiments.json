@@ -14742,6 +14742,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
+      "type": "Portland metro verified ZIP-to-existing-page intake handoff",
+      "reason": "Existing six Oregon suburban pages have required actual pickup city, address/ZIP and original 503 contact/request form; verified municipal sources establish example mailing ZIPs. Add 12 exact ZIP routing examples previously sent to Oregon statewide review; use area/request-review labels and Oregon hub fallback, explicitly state ZIPs may cover multiple communities. No pickup or city-boundary guarantee. Exhaustive mock comparison passed: only these 12 results changed; 99,988 remaining five-digit ZIP results are identical; preserve all other routes, contacts, search-facing content, forms, metadata, experiments and sitemap. Sources: https://www.beavertonoregon.gov/city-of-beaverton-home?contentId=bae04edb-c416-418e-bfa9-a1e316ec1bbf ; https://www.beavertonoregon.gov/housing-services ; https://www.beavertonoregon.gov/neighbors-southwest-nac ; https://beavertonoregon.gov/public-safety-center-beaverton-police-department ; https://www.hillsboro-oregon.gov/Home/Components/FacilityDirectory/FacilityDirectory/4/3893 ; https://www.greshamoregon.gov/city-directory ; https://www.greshamoregon.gov/globalassets/government/mayor-and-council/committees/planning-commission/exhibit-c---owner-letter-planning-comission.pdf ; https://www.tigard-or.gov/your-government/departments/public-works/streets ; https://www.happyvalleyor.gov/community/city-overview/ ; https://www.happyvalleyor.gov/business/planning-division/city-limits-explained/ ; https://www.orcity.org/1223/City-Offices",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "type": "Portland stove pickup ZIP result handoff",
       "reason": "Approved indexable Portland stove owner now exists and its request anchor was verified. Homepage ZIP results previously showed only general appliance and washer/dryer options for Portland. Add the existing stove form link only to the exact existing Portland ZIP result (no changes to ZIP classifications, regional phones, form endpoint, public search-facing content, titles, metadata, canonicals, robots, sitemap, service coverage or observation gates). Exhaustive mock comparison of all 100,000 five-digit ZIP strings changed only the 25 existing Portland results; all other 99,975 results remain identical. Technical customer navigation update only.",
       "pages": [
