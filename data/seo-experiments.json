@@ -14707,13 +14707,11 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
-      "type": "Oregon I-5 existing general pages factual qualification maintenance",
-      "reason": "Correct obsolete fixed 80% mixed-load requirement on four existing indexable general pages; individually assess photos, each appliance's condition, ZIP, access and route availability. Existing title/meta/canonical/robots/contact/form/coverage and all specialty pages unchanged. Eugene protected title experiment and other observation windows preserved. No expansion or dispatch.",
+      "type": "Oregon I-5 factual qualification maintenance",
+      "reason": "Correct obsolete fixed 80% mixed-load requirement on existing Springfield and Keizer general pages only; individually assess photos, each appliance condition, ZIP, access and route availability. Preserve title/meta/canonical/robots/contact/form/coverage and all specialty pages. Eugene and Grants Pass excluded due to active experiment gates; revisit after gates. No expansion or dispatch.",
       "pages": [
-        "/eugene-appliance-pickup/",
         "/springfield-appliance-pickup/",
-        "/keizer-appliance-pickup/",
-        "/grants-pass-appliance-pickup/"
+        "/keizer-appliance-pickup/"
       ]
     },
     {
