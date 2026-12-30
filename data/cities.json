@@ -2598,6 +2598,13 @@
       "priority": 2
     },
     {
+      "city": "Liberty Lake",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Spokane Metro",
+      "priority": 2
+    },
+    {
       "city": "Tacoma",
       "state": "Washington",
       "state_code": "WA",
