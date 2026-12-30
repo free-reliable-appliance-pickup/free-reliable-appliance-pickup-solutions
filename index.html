@@ -286,6 +286,7 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
         var serviceLinks=laundryHref
           ? '<a href="'+route.href+'">Free appliance pickup (all major appliances)</a> · <a href="'+laundryHref+'">Free washer &amp; dryer pickup</a>'
           : '<a href="'+route.href+'">See local pickup information</a>';
+        if(route.href==='/portland-appliance-pickup/') serviceLinks+=' · <a href="/portland-stove-pickup/#request">Free stove &amp; oven pickup</a>';
         if(route.href==='/keizer-appliance-pickup/') serviceLinks='<a href="/keizer-appliance-pickup/">Keizer appliance pickup</a> · <a href="/salem-appliance-pickup/">North Salem appliance pickup</a> · <a href="/salem-washer-dryer-pickup/#request">Salem-area washer &amp; dryer pickup</a><br><small>ZIP 97303 serves both communities. Choose your actual pickup city.</small>';
         result.innerHTML='<strong>'+route.region+' pickup contact</strong><br><a href="tel:'+route.tel+'">Call '+route.phone+'</a> · <a href="sms:'+route.tel+'">Text appliance photos</a> · '+serviceLinks+' · <a href="#request">Send pickup request</a><br><small>Pickup still depends on appliance condition, access and current route availability.</small>';
       }else{
