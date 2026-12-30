@@ -16560,6 +16560,16 @@
         "/thousand-palms-washer-dryer-pickup/",
         "/thousand-palms-appliance-pickup/"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "type": "Washington protected hub request intake consistency",
+      "reason": "Verified three existing indexed Washington and Puget Sound request forms. Add the missing optional email control to regional laundry, clarify existing optional email labels, add missing photo-status choices and statewide direct SMS photo instructions with no-upload disclosure, and clarify appliance-problem reporting. Preserve all existing form fields, options, endpoint, routing, ZIP validation, page content outside forms, phone links, metadata, indexing, sitemap and every experiment status, baseline and observation window. No new pages, assignments, dispatch or actual requests.",
+      "pages": [
+        "/washington-appliance-pickup/",
+        "/puget-sound-appliance-pickup/",
+        "/puget-sound-washer-dryer-pickup/"
+      ]
     }
   ]
 }
