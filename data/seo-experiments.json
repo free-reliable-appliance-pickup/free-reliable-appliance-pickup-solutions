@@ -53,7 +53,8 @@
       "lastChanged": "2026-12-29",
       "evaluateNotBefore": "2027-01-15",
       "preferredReview": "2027-01-29",
-      "status": "proposed",
+      "status": "running",
+      "deploymentVerified": {"date": "2026-12-29", "activationPR": 2026, "coverageFollowupPR": 2027, "verification": "Live Tacoma HTTP 200, regional bridge and public city catalog confirmed; sitemap and original contact/form verified. Google URL inspection unknown/not yet crawled at launch. Manual intake; no automatic dispatch."},
       "successSignals": [
         "Verify live page, sitemap, canonical, source page and correct Washington call/text/form routing.",
         "Compare finalized city and regional page/query visibility and qualified lead attribution without claiming a rank from missing rows."
