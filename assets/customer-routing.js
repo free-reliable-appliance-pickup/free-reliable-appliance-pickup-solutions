@@ -92,71 +92,6 @@ hidden(form,'Traffic Source Method',source?'UTM tag or website referrer':'No UTM
 function qualify(form){recordPaidRemovalPreference(form);recordObservedTrafficSource(form);const city=findField(form,['city','City','pickup_city','Primary City']),state=findField(form,['state','State','pickup_state','Primary State']);if(!city||!state)return;if(!findField(form,['source_page']))hidden(form,'source_page',pagePath().replace(/^\/+|\/+$/g,'')||'home');const info=classify(city.value,state.value),customerStatus=info.status==='partner-recruiting'?'request-only':info.status,route=routingDecision({...info,status:customerStatus});hidden(form,'Routing City',city.value.trim());hidden(form,'Routing State Code',stateCode(state.value));hidden(form,'Routing Region',info.region||FALLBACK.region);hidden(form,'Routing Resolution Level',info.resolution_level||'fallback');hidden(form,'Routing Market Status',customerStatus||FALLBACK.status);hidden(form,'Routing Territory Status',info.territory_status||FALLBACK.territory_status);hidden(form,'Routing Priority',info.lead_priority||FALLBACK.lead_priority);hidden(form,'Routing Phone',info.phone||'');hidden(form,'Routing Partner ID',info.partner_id||'');hidden(form,'Routing Backup Partner ID',info.backup_partner_id||'');hidden(form,'Routing Decision',route.decision);hidden(form,'Routing Network Tier',route.tier);hidden(form,'Routing Next Action',route.action);hidden(form,'Coverage Promise','None until qualification and local coverage are confirmed');hidden(form,'Routing Source',info.resolution_level==='priority-california-city'?'Priority California customer-routing override':'Canonical market-routing.json');hidden(form,'SEO Page Creation','Disabled');const condition=findField(form,['condition','Condition','Appliance Condition']),appliance=findField(form,['appliance','appliances','Appliance','Appliances','Appliance Type']),stairs=findField(form,['stairs','Stairs']),access=findField(form,['access','Access','Access Notes','access_notes','access_details']),details=findField(form,['appliance_details','message']);hidden(form,'Qualification Snapshot',[appliance&&appliance.value,condition&&condition.value,stairs&&stairs.value,access&&access.value,details?.value].filter(Boolean).join(' | '));const faultDetails=findField(form,['condition_details']);const conditionValue=String(condition&&condition.value||'');const requiresReview=/(?:\b(?:issues?|problems?|repairs?|broken|damaged|unknown|mixed|faulty|load)\b|non[\s-]*working|not[\s-]*working)/i.test(conditionValue);hidden(form,'Customer Defect Explanation',[faultDetails?.value,requiresReview&&access?.value,requiresReview&&details?.value].filter(Boolean).join(' | '));hidden(form,'Dispatch Condition Gate',requiresReview?'REVIEW REPORTED CONDITION WITH PARTNER BEFORE DISPATCH':'CONFIRM CONDITION AND AVAILABILITY BEFORE DISPATCH');}
 function load(){if(loadPromise)return loadPromise;loadPromise=Promise.all([fetch(siteUrl('data/market-routing.json'),{cache:'no-store'}),fetch(siteUrl('data/cities.json'),{cache:'no-store'})]).then(async([r,c])=>{if(r.ok)routing=await r.json();if(c.ok)cities=await c.json();}).catch(()=>{});return loadPromise;}
 function wireForm(form){const f=form,d=f.dataset;let pending;if(d.customerRoutingWired==='1')return;d.customerRoutingWired='1';const p=findField(f,['phone','Phone']);if(p?.required&&!p.pattern){p.pattern=String.raw`\s*(?!.*555[ .\-]?01[0-9]{2}\s*$)(?:\+?1[ .\-]?)?\(?[2-9](?!11)[0-9]{2}\)?[ .\-]?[2-9](?!11)[0-9]{2}[ .\-]?[0-9]{4}\s*`;p.title='Enter a valid 10-digit US phone number';}f.addEventListener('submit',async function(e){if(d.customerRoutingQualified==='1'){qualify(f);return;}e.preventDefault();if(pending)return;pending=true;const b=e.submitter;try{await Promise.race([load(),new Promise(r=>setTimeout(r,2000))]);/* Yield to a new task. */await new Promise(r=>setTimeout(r,0));ensureRequestAttribution(f);qualify(f);if(!(f.reportValidity||f.checkValidity||(()=>true)).call(f)){f.dispatchEvent(new Event('routingcancel'));return;}d.customerRoutingQualified='1';if(typeof f.requestSubmit==='function'){if(b&&b.form===f)f.requestSubmit(b);else f.requestSubmit();}else f.submit();}finally{pending=false;delete d.customerRoutingQualified;}},true);}
-
-/* Confirm only after Formspree accepts the existing pickup request. */
-function pickupConfirmationCopy(form){
- const status=findField(form,['Routing Market Status'])?.value;
- const partner=findField(form,['Routing Partner ID'])?.value;
- const covered=status==='direct'||(status==='partner-supported'&&Boolean(partner));
- return covered
- ? 'Our team will review your request and coordinate with available local pickup providers. Please allow up to two hours during business hours (8 AM–8 PM local time) for an initial response. Keep your phone available so we can contact you and discuss your pickup.'
- : 'Our team will review your request and check available local pickup coverage. Keep your phone available so we can contact you and discuss your pickup. Response time depends on local provider availability.';
-}
-function wirePickupConfirmation(){
- if(typeof fetch!=='function'||typeof FormData!=='function')return;
- document.addEventListener('submit',async function(event){
- const form=event.target;
- if(!form||!form.matches||!form.matches('form[action="https://formspree.io/f/mvzeapzd"]')||String(form.method).toLowerCase()!=='post'||event.defaultPrevented)return;
- if(!findField(form,['phone','Phone'])||!findField(form,['appliance','appliances','Appliance','Appliances','Appliance Type']))return;
- if(form.dataset.customerRoutingWired==='1'&&form.dataset.customerRoutingQualified!=='1')return;
- event.preventDefault();
- if(form.dataset.pickupConfirmationPending==='1'||form.dataset.pickupConfirmationAccepted==='1')return;
- form.dataset.pickupConfirmationPending='1';
- const panel=document.createElement('div');
- panel.className='site-pickup-confirmation';
- panel.setAttribute('role','status');
- panel.setAttribute('aria-live','polite');
- panel.setAttribute('tabindex','-1');
- panel.style.cssText='padding:18px;margin:16px 0;border:1px solid #c9dacf;border-radius:12px;background:#f8fcf9;color:#163b32';
- const existing=form.parentNode.querySelector('.site-pickup-confirmation');
- if(existing)existing.remove();
- form.insertAdjacentElement('afterend',panel);
- panel.textContent='Sending your pickup request…';
- const buttons=Array.from(form.querySelectorAll('button[type="submit"],input[type="submit"],button:not([type])')).filter(b=>!b.disabled);
- let accepted=false;
- try{
- // Let all synchronous submit listeners attach routing/source data first.
- await Promise.resolve();
- const body=new FormData(form);
- const submitter=event.submitter;
- if(submitter&&submitter.name&&!submitter.disabled)body.append(submitter.name,submitter.value);
- buttons.forEach(b=>b.disabled=true);
- const copy=pickupConfirmationCopy(form);
- const response=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});
- if(!response.ok)throw new Error('Submission not confirmed');
- const result=await response.json();
- if(!result||result.ok!==true)throw new Error('Submission not confirmed');
- accepted=true;
- form.dataset.pickupConfirmationAccepted='1';
- panel.textContent='';
- const title=document.createElement('h3');
- title.textContent='Thank you! Your appliance pickup request has been received.';
- const message=document.createElement('p');
- message.textContent=copy;
- panel.append(title,message);
- form.hidden=true;
- panel.focus();
- gaEvent('pickup_form_confirmed',{form_id:form.id||'pickup_form',transport_type:'beacon'});
- }catch(error){
- panel.textContent='We could not confirm that your request was received. Your details are still in the form. Please check your connection or contact our pickup team before submitting again.';
- panel.setAttribute('role','alert');
- panel.focus();
- }finally{
- delete form.dataset.pickupConfirmationPending;
- if(!accepted)buttons.forEach(b=>b.disabled=false);
- }
- });
-}
 function isCustomerPickupForm(form){const state=findField(form,['state','State','pickup_state','Primary State']),appliance=findField(form,['appliance','appliances','Appliance','Appliances','Appliance Type']);if(!state||!appliance)return false;if(findField(form,['city','City','pickup_city','Primary City']))return true;return /^\/[a-z0-9-]+-(?:appliance|washer-dryer|refrigerator|stove-oven|freezer)-pickup\/$/.test(pagePath());}
 function pagePath(){let p=location.pathname||'/',base=siteBase();if(base!=='/'&&p.startsWith(base.slice(0,-1)))p=p.slice(base.length-1)||'/';if(!p.startsWith('/'))p='/'+p;if(!p.endsWith('/'))p+='/';return p;}
 const COMPLETE_SET_HEROES=[
@@ -421,7 +356,6 @@ transport_type:'beacon'
 }
 if(typeof document!=='undefined'&&typeof document.createElement==='function'&&document.head&&typeof document.head.appendChild==='function'&&!document.querySelector('script[data-lead-source-evidence]')){const t=document.createElement('script');t.src=siteUrl('assets/lead-source-evidence.js');t.async=true;t.dataset.leadSourceEvidence='1';document.head.appendChild(t);}
 initLeadAnalytics();
-wirePickupConfirmation();
 load();
 if(typeof window!=='undefined'&&window.location){if(window.location.pathname.includes('-nv-'))import('/assets/nv-subject.js');if(window.location.pathname.includes('-fl-'))import('/assets/florida-zip4.js');}
 document.addEventListener('DOMContentLoaded',()=>{ensurePriorityMobileCta();enhancePhotoFirstIntake();enhanceApplianceConditionIntake();loadPaidRemovalChoice();enhanceRequestNextSteps();replaceCompressedLaundryPhotos();document.querySelectorAll('form[action*="formspree.io"]').forEach(ensureRegionalState);preferLocalRequestForm();enhanceWasherDryerPhotos();document.querySelectorAll('form[action*="formspree.io"]').forEach(form=>{recordObservedTrafficSource(form);if(isCustomerPickupForm(form))wireForm(form);});});
