@@ -396,3 +396,4 @@ springfield-stove-pickup
 springfield-refrigerator-pickup
 springfield-washer-dryer-pickup
 tucson-az-washer-dryer-pickup
+tacoma-washer-dryer-pickup
