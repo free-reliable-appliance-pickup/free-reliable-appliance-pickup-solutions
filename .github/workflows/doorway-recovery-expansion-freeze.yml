@@ -205,6 +205,20 @@ jobs:
           assert not exact_vancouver_exception(list(vancouver_exposure) + ['NEWLY INDEXABLE HTML other/index.html'], expected_vancouver_policy, expected_vancouver_policy)
           assert not exact_vancouver_exception(list(vancouver_exposure) + list(moses_lake_exposure), expected_vancouver_policy, expected_vancouver_policy)
           assert not exact_vancouver_exception(list(vancouver_exposure), expected_tacoma_policy, expected_tacoma_policy)
+          portland_policy_path = 'data/seo-policy/portland-stove-indexing-exception-20261230.json'
+          expected_portland_policy = {"policy_id":"portland-stove-one-url-20261230","service_slug":"portland-stove-pickup","scope":"one Portland Oregon stove and oven service URL only; separate owner-directed policy merge before activation; manual coordination; no automatic dispatch; no other inventory expansion; existing Portland general and laundry pages unchanged","source_evidence_pr":2045,"owner_approved_on":"2026-12-30"}
+          portland_exposure = frozenset(["NEW SITEMAP URL https://freereliableappliancepickup.com/portland-stove-pickup/","NEW APPROVAL data/approved-indexable-service-pages.txt portland-stove-pickup","NEWLY INDEXABLE HTML portland-stove-pickup/index.html"])
+          def exact_portland_exception(problems, old_policy, new_policy):
+              return (old_policy == new_policy == expected_portland_policy
+                      and len(problems) == len(portland_exposure)
+                      and set(problems) == portland_exposure)
+          assert exact_portland_exception(list(portland_exposure), expected_portland_policy, expected_portland_policy)
+          assert not exact_portland_exception(list(portland_exposure), None, expected_portland_policy)
+          assert not exact_portland_exception(list(portland_exposure), expected_portland_policy, None)
+          assert not exact_portland_exception(list(portland_exposure)[:-1], expected_portland_policy, expected_portland_policy)
+          assert not exact_portland_exception(list(portland_exposure) + ['NEWLY INDEXABLE HTML other/index.html'], expected_portland_policy, expected_portland_policy)
+          assert not exact_portland_exception(list(portland_exposure) + list(vancouver_exposure), expected_portland_policy, expected_portland_policy)
+          assert not exact_portland_exception(list(portland_exposure), expected_tacoma_policy, expected_tacoma_policy)
           if problems:
               import json
               old_policy = json.loads(prior(policy_path)) if policy_path in old_paths else None
@@ -217,6 +231,8 @@ jobs:
               new_moses_lake_policy = json.loads(Path(moses_lake_policy_path).read_text()) if moses_lake_policy_path in new_paths else None
               old_vancouver_policy = json.loads(prior(vancouver_policy_path)) if vancouver_policy_path in old_paths else None
               new_vancouver_policy = json.loads(Path(vancouver_policy_path).read_text()) if vancouver_policy_path in new_paths else None
+              old_portland_policy = json.loads(prior(portland_policy_path)) if portland_policy_path in old_paths else None
+              new_portland_policy = json.loads(Path(portland_policy_path).read_text()) if portland_policy_path in new_paths else None
               if exact_tucson_exception(problems, old_policy, new_policy):
                   print('PASS: exact separately approved two-URL Tucson policy exception; all other expansion remains frozen.')
               elif exact_tacoma_exception(problems, old_tacoma_policy, new_tacoma_policy):
@@ -225,6 +241,8 @@ jobs:
                   print('PASS: exact separately approved one-URL Moses Lake laundry policy exception; all other expansion remains frozen.')
               elif exact_vancouver_exception(problems, old_vancouver_policy, new_vancouver_policy):
                   print('PASS: exact separately approved one-URL Vancouver laundry policy exception; all other expansion remains frozen.')
+              elif exact_portland_exception(problems, old_portland_policy, new_portland_policy):
+                  print('PASS: exact separately approved one-URL Portland stove policy exception; all other expansion remains frozen.')
               else:
                   raise SystemExit('Doorway recovery freeze: additions require a separately reviewed policy change.')
           else:
