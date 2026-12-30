@@ -14785,6 +14785,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
+      "type": "Additional Portland metro mailing ZIP review labels",
+      "reason": "Nine exact mailing ZIP examples (97015, 97034, 97035, 97060, 97062, 97068, 97070, 97140, 97222) previously received only the Oregon statewide ZIP result. These communities are already described as review areas on the Oregon service hub; no dedicated city pages or new service commitments. Keep original Oregon contact and request form, add a Portland metro information link and explicit actual city/address instructions. ZIP areas may span communities; review is not confirmed pickup. Exhaustive mock comparison of all 100,000 five-digit ZIP values: exactly the nine specified results changed and the remaining 99,991 were byte identical. No indexability, sitemap, metadata, HTML outside the ZIP checker script, protected experiment, service or intake field changes. Mailing sources: https://www.clackamas.us/news/2026-10-19/clackamas-county-elections-opens-vote-center-inside-the-happy-valley-library-for-november-3-2026-general-election ; https://www.ci.oswego.or.us/lake-oswego-city-hall ; https://www.oregon.gov/ODOT/DMV/Pages/Offices/LakeO.aspx ; https://www.troutdaleoregon.gov/232/City-Hall ; https://www.tualatinoregon.gov/sites/default/files/fileattachments/community/page/4170/community_profile_2023_update.pdf ; https://sos.oregon.gov/blue-book/government/pages/west-linn.aspx ; https://www.wilsonvilleoregon.gov/ ; https://www.sherwoodoregon.gov/contact/ ; https://www.milwaukieoregon.gov/sites/default/files/fileattachments/city_council/page/43631/council_meeting_info_handout_2024_1119_2.pdf",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "type": "Portland general intake mixed-load selection parity",
       "reason": "Existing Portland general page explicitly accepts mixed major-appliance review but its required appliance-type selector only offers individual appliances and Other. Six Oregon suburban forms already use the exact option Multiple Major Appliances; restore that option on the general Portland form only and add a brief mixed-load instruction at Additional Information, while retaining the original placeholder and access instructions. Preserve original field names, values, required status, existing single-item choices, Formspree endpoint, phone, qualification policy, forms on other pages, search-facing content outside the form, metadata, hero, canonicals, sitemap and all running experiment observation gates. No new URLs, no form submissions, no service or lead-handling promise.",
       "pages": [
