@@ -14707,6 +14707,17 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
+      "type": "Oregon I-5 existing general pages factual qualification maintenance",
+      "reason": "Correct obsolete fixed 80% mixed-load requirement on four existing indexable general pages; individually assess photos, each appliance's condition, ZIP, access and route availability. Existing title/meta/canonical/robots/contact/form/coverage and all specialty pages unchanged. Eugene protected title experiment and other observation windows preserved. No expansion or dispatch.",
+      "pages": [
+        "/eugene-appliance-pickup/",
+        "/springfield-appliance-pickup/",
+        "/keizer-appliance-pickup/",
+        "/grants-pass-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "type": "Oregon statewide and Portland southeast metro factual eligibility maintenance",
       "reason": "Correct obsolete fixed 80% mixed-load rule on three existing indexed pages. Individual eligibility decisions based on photos, each appliance's condition, ZIP, safe access and route availability. Preserve titles, meta, canonicals, robots, source attribution, contact, form and local coverage. No new pages, indexing changes, dispatch or speculative SEO content changes.",
       "pages": [
