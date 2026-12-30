@@ -122,4 +122,8 @@ if(label)removePrompt(field,label);
 
 form.dataset.applianceIntakeSimplified='1';
 });
+// Load the optional post-submit confirmation only in the browser.
+if(document.head&&typeof document.head.appendChild==='function'&&!document.querySelector('script[data-pickup-confirmation]')){
+const script=document.createElement('script');script.src=api.siteBase()+'assets/pickup-confirmation.js';script.async=true;script.dataset.pickupConfirmation='1';document.head.appendChild(script);
+}
 })();
