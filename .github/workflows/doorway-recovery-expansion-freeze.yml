@@ -175,6 +175,22 @@ jobs:
           assert not exact_tacoma_exception(list(tacoma_exposure) + ['NEWLY INDEXABLE HTML other/index.html'], expected_tacoma_policy, expected_tacoma_policy)
           assert not exact_tacoma_exception(list(tacoma_exposure) + list(tucson_exposure), expected_tacoma_policy, expected_tacoma_policy)
           assert not exact_tacoma_exception(list(tacoma_exposure), expected_policy, expected_policy)
+          moses_lake_policy_path = 'data/seo-policy/moses-lake-laundry-indexing-exception-20261229.json'
+          expected_moses_lake_policy = {"policy_id":"moses-lake-laundry-one-url-20261229","service_slug":"moses-lake-washer-dryer-pickup","scope":"one Moses Lake washer and dryer service URL only; separate owner-approved policy merge before activation; confirmed local partner coverage; manual coordination; no automatic dispatch; no other inventory expansion","source_evidence_pr":2030,"owner_approved_on":"2026-12-29"}
+          moses_lake_exposure = frozenset(["NEW SITEMAP URL https://freereliableappliancepickup.com/moses-lake-washer-dryer-pickup/","NEW APPROVAL data/approved-indexable-service-pages.txt moses-lake-washer-dryer-pickup","NEWLY INDEXABLE HTML moses-lake-washer-dryer-pickup/index.html"])
+          def exact_moses_lake_exception(problems, old_policy, new_policy):
+              return (old_policy == new_policy == expected_moses_lake_policy
+                      and len(problems) == len(moses_lake_exposure)
+                      and set(problems) == moses_lake_exposure)
+          assert exact_moses_lake_exception(list(moses_lake_exposure), expected_moses_lake_policy, expected_moses_lake_policy)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure), None, expected_moses_lake_policy)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure), expected_moses_lake_policy, None)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure)[:-1], expected_moses_lake_policy, expected_moses_lake_policy)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure) + ['NEWLY INDEXABLE HTML other/index.html'], expected_moses_lake_policy, expected_moses_lake_policy)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure) + list(tucson_exposure), expected_moses_lake_policy, expected_moses_lake_policy)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure), expected_policy, expected_policy)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure) + list(tacoma_exposure), expected_moses_lake_policy, expected_moses_lake_policy)
+          assert not exact_moses_lake_exception(list(moses_lake_exposure), expected_tacoma_policy, expected_tacoma_policy)
           if problems:
               import json
               old_policy = json.loads(prior(policy_path)) if policy_path in old_paths else None
@@ -183,10 +199,14 @@ jobs:
               # additions. No partial publication, extra slug, or new self-approval.
               old_tacoma_policy = json.loads(prior(tacoma_policy_path)) if tacoma_policy_path in old_paths else None
               new_tacoma_policy = json.loads(Path(tacoma_policy_path).read_text()) if tacoma_policy_path in new_paths else None
+              old_moses_lake_policy = json.loads(prior(moses_lake_policy_path)) if moses_lake_policy_path in old_paths else None
+              new_moses_lake_policy = json.loads(Path(moses_lake_policy_path).read_text()) if moses_lake_policy_path in new_paths else None
               if exact_tucson_exception(problems, old_policy, new_policy):
                   print('PASS: exact separately approved two-URL Tucson policy exception; all other expansion remains frozen.')
               elif exact_tacoma_exception(problems, old_tacoma_policy, new_tacoma_policy):
                   print('PASS: exact separately approved one-URL Tacoma laundry policy exception; all other expansion remains frozen.')
+              elif exact_moses_lake_exception(problems, old_moses_lake_policy, new_moses_lake_policy):
+                  print('PASS: exact separately approved one-URL Moses Lake laundry policy exception; all other expansion remains frozen.')
               else:
                   raise SystemExit('Doorway recovery freeze: additions require a separately reviewed policy change.')
           else:
