@@ -23,6 +23,44 @@
   },
   "experiments": [
     {
+      "id": "2026-12-29-vancouver-existing-page-laundry-intake-clarity",
+      "market": "Vancouver, WA and nearby Clark County",
+      "hypothesis": "Local laundry request guidance on the existing indexed general page may improve qualified washer/dryer leads without creating a competing city service URL or changing a page that already has measurable visibility.",
+      "pagesChanged": [
+        "/vancouver-appliance-pickup/"
+      ],
+      "protectedOwner": "/vancouver-appliance-pickup/",
+      "ownerQuery": "appliance removal vancouver wa",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized Search Console exact page and Vancouver query-page reports via Windsor.ai",
+        "page": {
+          "impressions": 55,
+          "clicks": 1,
+          "position": 9.5273
+        },
+        "query": {
+          "query": "appliance removal vancouver wa",
+          "impressions": 11,
+          "clicks": 0,
+          "position": 22.4545
+        }
+      },
+      "change": "Keep existing indexed page, title, canonical and endpoint. Clarify single working laundry requests and appliance details, align mixed-load wording with current qualification policy, enforce five digit ZIP length, and map seven already advertised Clark County communities to existing manual intake review. No new page, sitemap, dispatch, partner assignment or claimed coverage expansion.",
+      "lastChanged": "2026-12-29",
+      "evaluateNotBefore": "2027-01-15",
+      "preferredReview": "2027-01-29",
+      "status": "running",
+      "successSignals": [
+        "Verify existing indexable page, unchanged title, original form, correct phone and Clark County manual routing.",
+        "Compare finalized page and relevant query impressions, clicks and attributed qualified requests."
+      ],
+      "freezeRule": "Retain existing owner page until observation gate; no speculative rewrites."
+    },
+    {
       "id": "2026-12-29-moses-lake-confirmed-partner-laundry-owner",
       "market": "Moses Lake and Central Washington — laundry pickup",
       "hypothesis": "Activate one established, locally useful laundry request page for owner-confirmed partner coverage to improve discovery of qualifying washer and dryer pickup in Moses Lake; retain regional state ownership and noindex general city page.",
