@@ -14613,6 +14613,16 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-29",
+      "type": "Seattle Everett Olympia existing noindex request form consistency",
+      "reason": "Correct stale fixed 80% qualification wording, enforce five-digit ZIP, clarify actual photos and add optional photo link plus existing Washington contact; make email optional consistent with intake policy. Map the two nearby communities already named on Olympia page to existing Puget Sound manual review. Preserve exact noindex, canonical, existing form/source routing, local coverage conditions, and no partner assignment or automatic dispatch.",
+      "pages": [
+        "/seattle-appliance-pickup/",
+        "/everett-appliance-pickup/",
+        "/olympia-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
       "type": "Washington factual qualification and request-form consistency",
       "reason": "Verified stale 80%/most-appliances working rules on statewide Washington and Spokane specialty/general pages; replace with current individual mixed-load policy. Enforce five-digit ZIP length where missing and align Spokane manual photo intake using verified Washington SMS phone and optional link. Route already-mentioned Liberty Lake to existing Spokane Metro manual review; no partner assignment, dispatch, new service territory or indexability changes. Protected Washington statewide laundry/general pages corrected only for factual/intake accuracy; preserve titles, canonicals, robots, forms, photos, source attribution, and observation windows.",
       "pages": [
