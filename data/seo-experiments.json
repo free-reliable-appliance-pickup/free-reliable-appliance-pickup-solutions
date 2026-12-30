@@ -14707,6 +14707,16 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
+      "type": "Oregon statewide and Portland southeast metro factual eligibility maintenance",
+      "reason": "Correct obsolete fixed 80% mixed-load rule on three existing indexed pages. Individual eligibility decisions based on photos, each appliance's condition, ZIP, safe access and route availability. Preserve titles, meta, canonicals, robots, source attribution, contact, form and local coverage. No new pages, indexing changes, dispatch or speculative SEO content changes.",
+      "pages": [
+        "/happy-valley-appliance-pickup/",
+        "/oregon-city-appliance-pickup/",
+        "/oregon-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "type": "Portland metro factual qualification correction",
       "reason": "Correct one obsolete fixed 80% mixed-load qualification statement per existing Beaverton, Hillsboro, Gresham and Tigard page. Individual review based on photos, condition of every appliance, ZIP, safe access and current route availability. Preserve titles, descriptions, canonicals, robots, images, form routing, contact, coverage and existing SEO experiments; no new URLs or dispatch. Existing city pages have low November 29–December 26 finalized page-level visibility; no speculative SEO rewrite.",
       "pages": [
