@@ -14454,6 +14454,18 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-29",
+      "type": "San Bernardino and Riverside specialty FAQ structured-data parity",
+      "reason": "Five existing sitemap-listed unprotected specialty pages have verified outdated FAQPage mainEntity questions absent from visible FAQ sections. Align 21 question and answer pairs to visible content, preserving all other scripts and all visible HTML, forms, contacts, titles, canonicals, robots, sitemap and experiment records. No ranking or rich-result guarantee.",
+      "pages": [
+        "/san-bernardino-refrigerator-pickup/",
+        "/san-bernardino-freezer-pickup/",
+        "/riverside-refrigerator-pickup/",
+        "/riverside-freezer-pickup/",
+        "/riverside-stove-oven-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
       "type": "Ontario specialty FAQ structured-data parity",
       "reason": "Three unprotected Ontario specialty pages have visible FAQ and FAQPage mainEntity mismatches. Synchronize only FAQPage mainEntity to 12 exact visible question/answer pairs. Preserve all visible HTML, form routing, phone, other schema, links, titles, canonical, robots, sitemap, experiment records. Ontario general page correction deferred until current experiment gate has passed and finalized evidence is reviewed. No ranking or rich-result claim.",
       "pages": [
