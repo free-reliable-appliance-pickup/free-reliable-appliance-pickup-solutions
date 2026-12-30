@@ -2535,6 +2535,20 @@
       "priority": 2
     },
     {
+      "city": "Lacey",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Puget Sound",
+      "priority": 2
+    },
+    {
+      "city": "Tumwater",
+      "state": "Washington",
+      "state_code": "WA",
+      "region": "Puget Sound",
+      "priority": 2
+    },
+    {
       "city": "Pasco",
       "state": "Washington",
       "state_code": "WA",
