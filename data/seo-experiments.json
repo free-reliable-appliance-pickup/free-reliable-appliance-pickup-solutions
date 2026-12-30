@@ -14785,6 +14785,14 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
+      "type": "Portland general intake mixed-load selection parity",
+      "reason": "Existing Portland general page explicitly accepts mixed major-appliance review but its required appliance-type selector only offers individual appliances and Other. Six Oregon suburban forms already use the exact option Multiple Major Appliances; restore that option on the general Portland form only and add a brief mixed-load instruction at Additional Information, while retaining the original placeholder and access instructions. Preserve original field names, values, required status, existing single-item choices, Formspree endpoint, phone, qualification policy, forms on other pages, search-facing content outside the form, metadata, hero, canonicals, sitemap and all running experiment observation gates. No new URLs, no form submissions, no service or lead-handling promise.",
+      "pages": [
+        "/portland-appliance-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "type": "Portland metro verified ZIP-to-existing-page intake handoff",
       "reason": "Existing six Oregon suburban pages have required actual pickup city, address/ZIP and original 503 contact/request form; verified municipal sources establish example mailing ZIPs. Add 12 exact ZIP routing examples previously sent to Oregon statewide review; use area/request-review labels and Oregon hub fallback, explicitly state ZIPs may cover multiple communities. No pickup or city-boundary guarantee. Exhaustive mock comparison passed: only these 12 results changed; 99,988 remaining five-digit ZIP results are identical; preserve all other routes, contacts, search-facing content, forms, metadata, experiments and sitemap. Sources: https://www.beavertonoregon.gov/city-of-beaverton-home?contentId=bae04edb-c416-418e-bfa9-a1e316ec1bbf ; https://www.beavertonoregon.gov/housing-services ; https://www.beavertonoregon.gov/neighbors-southwest-nac ; https://beavertonoregon.gov/public-safety-center-beaverton-police-department ; https://www.hillsboro-oregon.gov/Home/Components/FacilityDirectory/FacilityDirectory/4/3893 ; https://www.greshamoregon.gov/city-directory ; https://www.greshamoregon.gov/globalassets/government/mayor-and-council/committees/planning-commission/exhibit-c---owner-letter-planning-comission.pdf ; https://www.tigard-or.gov/your-government/departments/public-works/streets ; https://www.happyvalleyor.gov/community/city-overview/ ; https://www.happyvalleyor.gov/business/planning-division/city-limits-explained/ ; https://www.orcity.org/1223/City-Offices",
       "pages": [
