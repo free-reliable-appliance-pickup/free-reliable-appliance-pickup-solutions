@@ -23,6 +23,44 @@
   },
   "experiments": [
     {
+      "id": "2026-12-29-tacoma-confirmed-partner-laundry-city-owner",
+      "market": "Tacoma, WA — washer and dryer pickup",
+      "hypothesis": "With owner-confirmed local pickup partner coverage, a distinct Tacoma laundry request page with local access guidance and appropriate internal routing may improve city-specific discovery and qualified requests, while Puget Sound retains regional ownership.",
+      "pagesChanged": [
+        "/tacoma-washer-dryer-pickup/",
+        "/puget-sound-washer-dryer-pickup/",
+        "/washington-washer-dryer-pickup/",
+        "/puget-sound-appliance-pickup/"
+      ],
+      "protectedOwner": "/tacoma-washer-dryer-pickup/",
+      "ownerQuery": "free washer and dryer pickup tacoma",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized Search Console page and query-page reports via Windsor.ai",
+        "regionalLaundry": "No reported row",
+        "tacomaQueries": "No reported Tacoma query rows",
+        "regionalGeneral": {
+          "impressions": 16,
+          "clicks": 0,
+          "position": 7.125
+        },
+        "inspection": "Existing Puget Sound laundry submitted and indexed, matching canonical; Tacoma city laundry page did not exist. Owner confirmed local Tacoma/Pierce County pickup coverage December 29."
+      },
+      "change": "Add one self-canonical indexable city laundry page with conditional local coverage, actual user-owned laundry photo as illustrative example, existing WA call/text and Formspree endpoint, exact Tacoma source routing, and unique customer guidance. Add single sitemap URL and contextual links from regional/statewide pages; regional title stays regional, reducing exact city competition. Tacoma general remains noindex with technical form corrections separately logged.",
+      "lastChanged": "2026-12-29",
+      "evaluateNotBefore": "2027-01-15",
+      "preferredReview": "2027-01-29",
+      "status": "proposed",
+      "successSignals": [
+        "Verify live page, sitemap, canonical, source page and correct Washington call/text/form routing.",
+        "Compare finalized city and regional page/query visibility and qualified lead attribution without claiming a rank from missing rows."
+      ],
+      "freezeRule": "Observe after verified deployment for at least 14 days plus 3 days finalization; no speculative changes until review."
+    },
+    {
       "id": "2026-12-29-orange-county-regional-removal-title",
       "market": "Orange County, California — general regional appliance pickup",
       "hypothesis": "Adding removal to the existing pickup-first title may improve relevance and click-through for regional removal searches without changing the service or city page ownership.",
@@ -14452,6 +14490,14 @@
     }
   ],
   "technicalMaintenance": [
+    {
+      "date": "2026-12-29",
+      "type": "Tacoma existing noindex request form consistency",
+      "reason": "Remove obsolete fixed 80% threshold and working-percentage wording; enforce five-digit ZIP and add photo status/optional link with existing Washington SMS contact. Preserve existing submitted fields, route, noindex and canonical. Replace regional laundry guide link with dedicated Tacoma laundry owner.",
+      "pages": [
+        "/tacoma-appliance-pickup/"
+      ]
+    },
     {
       "date": "2026-12-29",
       "type": "San Bernardino and Riverside specialty FAQ structured-data parity",
