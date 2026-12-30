@@ -23,6 +23,60 @@
   },
   "experiments": [
     {
+      "id": "2026-12-30-portland-reuse-and-laundry-intent",
+      "market": "Portland, Oregon",
+      "hypothesis": "Clarify distinct general appliance reuse and laundry removal search intent on the two existing indexed owners; make the laundry result and request action clearer without creating another URL or changing the established general title.",
+      "pagesChanged": [
+        "/portland-appliance-pickup/",
+        "/portland-washer-dryer-pickup/"
+      ],
+      "protectedOwner": "/portland-washer-dryer-pickup/",
+      "ownerQuery": "washer and dryer removal portland",
+      "baselinePeriod": {
+        "start": "2026-11-29",
+        "end": "2026-12-26"
+      },
+      "baseline": {
+        "source": "Finalized GSC page and query-page reports",
+        "general": {
+          "impressions": 649,
+          "clicks": 7,
+          "position": 24.1911
+        },
+        "laundry": "Indexed, but no page rows in the report",
+        "queriesOnGeneral": [
+          {
+            "query": "free appliance recycling portland",
+            "impressions": 12,
+            "clicks": 0,
+            "position": 8.5
+          },
+          {
+            "query": "appliance removal portland",
+            "impressions": 23,
+            "clicks": 0,
+            "position": 31.0435
+          },
+          {
+            "query": "washer and dryer removal portland",
+            "impressions": 9,
+            "clicks": 0,
+            "position": 18.1111
+          }
+        ]
+      },
+      "change": "Keep general title, canonical and scope; prioritize general request CTA, clarify laundry handoff and replace obsolete 80% criterion. Align dedicated laundry title, description, hero and qualification with actual search intent and phone; reference existing City Resourceful PDX listing without implying endorsement. No new URLs, sitemap, forms, numbers, imagery or dispatch changes.",
+      "lastChanged": "2026-12-30",
+      "evaluateNotBefore": "2027-01-16",
+      "preferredReview": "2027-01-30",
+      "status": "running",
+      "successSignals": [
+        "Both URLs continue to be indexed and fetchable with existing self-canonicals, phone and original form.",
+        "Dedicated laundry URL gains relevant query impressions; general URL maintains reuse/removal visibility and qualified requests."
+      ],
+      "freezeRule": "No speculative rewrites before observation gate. Compare finalized query-page metrics and keep, revise or revert based on evidence. No ranking guarantee."
+    },
+    {
       "id": "2026-12-30-vancouver-confirmed-partner-laundry-owner",
       "market": "Vancouver, Washington and Clark County — laundry pickup",
       "hypothesis": "Activate one locally useful Vancouver washer and dryer request page for existing partner coverage and distinct laundry search intent; measure discovery without modifying the previously indexed general Vancouver owner.",
