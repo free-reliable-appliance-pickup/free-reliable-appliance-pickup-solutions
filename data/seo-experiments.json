@@ -14785,6 +14785,19 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
+      "type": "Stockton and Modesto actual pickup city intake",
+      "reason": "Correct nearby pickup directions and city attribution on six existing forms. Require actual city entry on general and laundry pages and confirmation of editable city on Stockton stove and refrigerator pages. Homepage ZIP expansion deferred until after January 5 protection. No new URLs or endpoint changes.",
+      "pages": [
+        "/stockton-appliance-pickup/",
+        "/stockton-washer-dryer-pickup/",
+        "/stockton-stove-oven-pickup/",
+        "/stockton-refrigerator-pickup/",
+        "/modesto-appliance-pickup/",
+        "/modesto-washer-dryer-pickup/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "type": "Stockton local partner surrounding-city ZIP intake links",
       "reason": "Sixteen verified mailing ZIP examples around Stockton returned generic California review. Route exact ZIPs to existing Stockton main page and add already-existing general/laundry/fridge/stove form links to Stockton ZIP result. Actual city and address are editable and coverage requires qualification, driving distance and partner confirmation. Preserve every other ZIP result and all existing phone lines. Exhaustive actual routeForZip test across 100,000 five-digit values: exactly 16 changes and 99,984 unchanged. Sources: https://www.manteca.gov/ ; https://www.manteca.gov/376/Manteca-Transit ; https://www.lodi.gov/534/Location ; https://www.lodi.gov/Facilities/Facility/Details/-29 ; https://211sj.org/v2-detail/?idServiceAtLocation=68264473 ; https://www.cityoftracy.org/Government/About-Tracy ; https://www.cityofripon.org/ ; https://escalon.hosted.civiclive.com/government/h_o_u_r_s___l_o_c_a_t_i_o_n_s ; https://www.cityofgalt.org/our-city/city-office-hours-locations ; https://www.sjgov.org/docs/default-source/registrar-of-voters-documents/current-election/polling-locations.pdf ; https://www.sjgov.org/docs/default-source/community-development/planning/2023-2031-housing-element-hcd-submittal-draft/2025-housing-element-annual-progress-report-for-san-joaquin-county.pdf ; https://www.sjgov.org/docs/default-source/community-development/planning/planning-commision/past-meetings/2025/2025-09-04.pdf ; https://www.sjgov.org/docs/default-source/assessor-county-clerk-documents/newspaper-listing-052025.pdf. No new SEO URLs or changes to metadata, phone, form endpoints, routing partner IDs, sitemap, indexability or unrelated page content. No actual requests submitted.",
       "pages": [
