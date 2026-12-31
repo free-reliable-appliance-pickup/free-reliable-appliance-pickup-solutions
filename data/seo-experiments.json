@@ -14785,10 +14785,9 @@
   "technicalMaintenance": [
     {
       "date": "2026-12-30",
-      "type": "Stockton local partner surrounding-area review consistency and additional ZIP intake",
-      "reason": "Owner explicitly requested 38-mile Stockton partner territory and washer/dryer and stove pickup prioritization. Add 18 government-verified mailing ZIP examples to the existing Stockton review router; send seven Modesto ZIPs to existing dedicated Modesto city general/laundry pages, preserving city ownership. Actual route length, exact address and capacity must still be confirmed; no guaranteed service or automatic partner assignment. Make four Stockton page statements consistent with already-published local partner review scope and actual-city fields; make actual city editable on both Modesto forms and standardize five-digit ZIP on Modesto laundry. Exhaustive extract of actual routeForZip: 25 changes from generic California and 99,975 unchanged. Mailing sources: https://www.sjgov.org/docs/default-source/registrar-of-voters-documents/gubernatorial-primary-election-2026/current-election/polling-places---june-2-2026-primary-election.pdf ; https://www.sjgov.org/docs/default-source/registrar-of-voters-documents/current-election/polling-locations.pdf ; https://www.stancounty.com/bos/agenda/2016/20160726/B09.pdf ; https://www.brentwoodca.gov/government/about ; https://www.ci.oakley.ca.us/wp-content/uploads/2024/09/Spring-2024-Oak-Leaf.pdf ; https://todb.ca.gov/maps-and-directions ; https://www.contracosta.ca.gov/m/directory/department?did=58 ; https://dev.elkgrovecity.org/sites/default/files/city-files/Departments/strategic_planning/city-survey/2019/5_The%20NCS%20Geographic%20Crosstabs-Elk%20Grove%202019.pdf ; https://regionalparks.saccounty.gov/Parks/Documents/Hogback_Georgianna_Cliffhouse_Map.pdf. No title, meta, schema, canonicals, indexability, sitemap, contact, Formspree endpoint, partner ID or new URL changes. No real submissions. No ranking guarantee.",
+      "type": "Stockton and Modesto actual pickup city intake",
+      "reason": "Correct nearby pickup directions and city attribution on six existing forms. Require actual city entry on general and laundry pages and confirmation of editable city on Stockton stove and refrigerator pages. Homepage ZIP expansion deferred until after January 5 protection. No new URLs or endpoint changes.",
       "pages": [
-        "/",
         "/stockton-appliance-pickup/",
         "/stockton-washer-dryer-pickup/",
         "/stockton-stove-oven-pickup/",
