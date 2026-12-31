@@ -229,6 +229,28 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
       if(cityRoute.zip.indexOf(z)!==-1) return {region:cityRoute.name+' (request review)',phone:cityRoute.phone,tel:cityRoute.tel,href:cityRoute.href};
     }
 
+    // Stockton partner territory: exact verified mailing ZIP examples, not a pickup guarantee.
+    // Actual city/address, driving distance and partner availability must be reviewed.
+    var stocktonAreaReviewZips={
+      "95220": "Acampo area, CA",
+      "95231": "French Camp area, CA",
+      "95236": "Linden area, CA",
+      "95237": "Lockeford area, CA",
+      "95240": "Lodi area, CA",
+      "95242": "Lodi area, CA",
+      "95304": "Tracy area, CA",
+      "95320": "Escalon area, CA",
+      "95330": "Lathrop area, CA",
+      "95336": "Manteca area, CA",
+      "95337": "Manteca area, CA",
+      "95366": "Ripon area, CA",
+      "95376": "Tracy area, CA",
+      "95377": "Tracy area, CA",
+      "95391": "Mountain House / Tracy area, CA",
+      "95632": "Galt area, CA"
+    };
+    if(Object.prototype.hasOwnProperty.call(stocktonAreaReviewZips,z)) return {region:stocktonAreaReviewZips[z]+' (Stockton-area request review)',phone:'310-774-4304',tel:'+13107744304',href:'/stockton-appliance-pickup/'};
+
     // Verified Portland-metro mailing ZIP examples without dedicated indexable city pages.
     // Keep these customers on Oregon regional intake and require actual city/address.
     var portlandMetroReviewZips={
@@ -280,6 +302,7 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
         // Offer both existing service paths for the four verified ZIP-to-city intake routes.
         // Neither link confirms pickup availability; qualification and route review still apply.
         var laundryLinks={
+          '/stockton-appliance-pickup/':'/stockton-washer-dryer-pickup/#request',
           '/portland-appliance-pickup/':'/portland-washer-dryer-pickup/#request',
           '/salem-appliance-pickup/':'/salem-washer-dryer-pickup/#request',
           '/eugene-appliance-pickup/':'/eugene-washer-dryer-pickup/#request',
@@ -303,6 +326,7 @@ section{padding:52px 0}.section-title{text-align:center;color:var(--blue);font-s
         var serviceLinks=laundryHref
           ? '<a href="'+route.href+'">Free appliance pickup (all major appliances)</a> · <a href="'+laundryHref+'">Free washer &amp; dryer pickup</a>'
           : '<a href="'+route.href+'">See local pickup information</a>';
+        if(route.href==='/stockton-appliance-pickup/') serviceLinks+=' · <a href="/stockton-refrigerator-pickup/#request">Refrigerator pickup</a> · <a href="/stockton-stove-oven-pickup/#request">Stove &amp; oven pickup</a><br><small>Enter your actual pickup city, ZIP and street address. Route distance and partner availability must be confirmed.</small>';
         if(route.href==='/portland-appliance-pickup/') serviceLinks+=' · <a href="/portland-stove-pickup/#request">Free stove &amp; oven pickup</a>';
         if(['/beaverton-appliance-pickup/','/hillsboro-appliance-pickup/','/gresham-appliance-pickup/','/tigard-appliance-pickup/','/happy-valley-appliance-pickup/','/oregon-city-appliance-pickup/'].indexOf(route.href)!==-1) serviceLinks+=' · <a href="/oregon-appliance-pickup/#request">Other Oregon pickup requests</a><br><small>ZIP codes may cover more than one community. Enter your actual pickup city and address.</small>';
         if(route.metroReview) serviceLinks='<a href="/oregon-appliance-pickup/#request">Request pickup in your actual Oregon city</a> · <a href="/portland-appliance-pickup/">Portland metro pickup information</a><br><small>ZIP codes may cover more than one community. Enter your actual pickup city and address.</small>';
