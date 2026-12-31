@@ -335,7 +335,7 @@
     "tma-azusa": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/azusa",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/azusa",
-      "fingerprint": "d655c424b1012fdd54de246c40918adab0f5a12947c31b0208490cf89e53407f",
+      "fingerprint": "ab93a9519cdf805fdec9a9c7c2bdb72c841846dff3ec612c935325da98e819f5",
       "h1": "Request Free Appliance Pickup in Azusa , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -381,7 +381,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in Azusa, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -992,7 +992,7 @@
     "tma-diamond-bar": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/diamond-bar",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/diamond-bar",
-      "fingerprint": "43c37694df0410e147f0d279465795570a50dab058f43513fa1e5ba059648ff5",
+      "fingerprint": "01c5f7a31d016966cfc66afccf673a7222f10e312400372c0211000e8caefe7a",
       "h1": "Free Appliance Removal in Diamond Bar , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1038,7 +1038,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in Diamond Bar, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -1074,7 +1074,7 @@
     "tma-duarte": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/duarte",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/duarte",
-      "fingerprint": "db9e8e2a13ed7826756fe8e9fff4af90746c67ccce5e9166d1b216326b9b95af",
+      "fingerprint": "cde8cb071ee0f8ea00d3b41353c365f084cf0c44eb7a3e708c93303f6dad2842",
       "h1": "Get Free Appliance Pickup in Duarte , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1120,7 +1120,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in Duarte, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -1568,7 +1568,7 @@
     "tma-la-puente": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/la-puente",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/la-puente",
-      "fingerprint": "88306ac0fe9187424b3a719b89b7ebcdb3edeee6ce3dc69612b57f52356b8995",
+      "fingerprint": "43943ff8928f53ed484b5f60aa677de47c49eedd44be35ec60cb237592bee402",
       "h1": "Get Free Appliance Pickup in La Puente , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1614,7 +1614,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in La Puente, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -1650,7 +1650,7 @@
     "tma-la-verne": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/la-verne",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/la-verne",
-      "fingerprint": "54c28a360a7057ec0dcf3d64a2a59728fadbc3dc75112f11abc701e21079ecb8",
+      "fingerprint": "568d69fbcc576263c8a0bf27059d976bd1fa6b8fd9c5c0362227c62a2505ecea",
       "h1": "Get Free Appliance Pickup in La Verne , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1696,7 +1696,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in La Verne, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -1815,7 +1815,7 @@
     "tma-montclair": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/montclair",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/montclair",
-      "fingerprint": "c6f0df5e1d4d01d3669138cf24ddc1375d0a8f213a579ef12d63e2edb047c581",
+      "fingerprint": "ab1f814cb997f64c8d693b68c015407e87ad8b4303481bd32c5537e35d581908",
       "h1": "Free Pickup for Old Appliances in Montclair , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1861,7 +1861,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in Montclair, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -1897,7 +1897,7 @@
     "tma-montebello": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/montebello",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/montebello",
-      "fingerprint": "e80dde594bdae9fc7bc28f6dac678913bb9b8d0327de0bb788ded4383dbe991a",
+      "fingerprint": "b65fa256aa2e18677bbb458ceb1f7eac4bd4ec0be2ef83d93e7dbe02d9465f89",
       "h1": "Request Free Appliance Pickup in Montebello , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -1943,7 +1943,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in Montebello, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -2806,7 +2806,7 @@
     "tma-san-dimas": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-dimas",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/san-dimas",
-      "fingerprint": "38454cb7462819fe52d06ecfdb12a0fe204709fa2e3ff77ae644e455fa0a0948",
+      "fingerprint": "d5926ac3f6b9183fb0a736b7ac9a722f3de7976b6ba787bb3023597b9a5b3ffe",
       "h1": "Free Appliance Removal in San Dimas , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -2852,7 +2852,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in San Dimas, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -2888,7 +2888,7 @@
     "tma-san-marino": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/san-marino",
       "final_url": "https://www.takemyappliance.com/locations/southern-california/san-marino",
-      "fingerprint": "81310bb46ed2834868a6935c9605bfd12c277e98832bf369acda99c882e4610d",
+      "fingerprint": "031e7ac89a8eb733f92ec23857d7e280136dac50258b2d6c50718a1a34285c50",
       "h1": "Free Appliance Removal in San Marino , Southern California ( CA )",
       "important_internal_link_count": 40,
       "important_internal_links": [
@@ -2934,7 +2934,7 @@
         "/water-heater-removal"
       ],
       "meta_description": "Request free appliance pickup in San Marino, CA. Send one short form, with no account needed. Pickup depends on partner availability.",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "schema_types": [
         "Answer",
         "BreadcrumbList",
@@ -2970,7 +2970,7 @@
     "tma-socal-hub": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california",
       "final_url": "https://www.takemyappliance.com/locations/southern-california",
-      "fingerprint": "8d37d4486ccb45263e468577866b4b895f32d94dc6164a148305b819ca6ef5b6",
+      "fingerprint": "2e227af051b2ee3b0fdf443747a64433eb96e8806d9fedd0c1a98f53df3e7e7f",
       "h1": "Free Appliance Pickup in Southern California",
       "important_internal_link_count": 120,
       "important_internal_links": [
@@ -3020,6 +3020,7 @@
         "/locations/southern-california/county/san-bernardino-county",
         "/locations/southern-california/county/san-diego-county",
         "/locations/southern-california/covina",
+        "/locations/southern-california/delano",
         "/locations/southern-california/downey",
         "/locations/southern-california/east-los-angeles-cdp",
         "/locations/southern-california/eastvale",
@@ -3092,8 +3093,7 @@
         "/locations/southern-california/yorba-linda",
         "/locations/southern-california/yucca-valley",
         "/partners/junk-removal",
-        "/partners/recycling",
-        "/refrigerator-disposal"
+        "/partners/recycling"
       ],
       "meta_description": "Request free appliance pickup, disposal, and recycling in Southern California. Partners who serve the area can review your request.",
       "robots": "index, follow",
@@ -3130,7 +3130,7 @@
         "trust_flow": true
       },
       "title": "Free Appliance Pickup & Recycling in Southern California",
-      "word_count": 1427
+      "word_count": 1430
     },
     "tma-upland": {
       "canonical": "https://www.takemyappliance.com/locations/southern-california/upland",
