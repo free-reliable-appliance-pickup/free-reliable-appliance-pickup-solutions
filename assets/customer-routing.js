@@ -93,7 +93,7 @@ hidden(form,'Traffic Source Method',source?'UTM tag or website referrer':'No UTM
 function stocktonReviewContact(info,city,state,zip,path){
   if(info.resolution_level!=='statewide'||info.phone||info.partner_id||info.backup_partner_id||
      info.status!=='partner-recruiting'||info.territory_status!=='available'||stateCode(state)!=='CA'||
-     !/^\/stockton-(appliance|washer-dryer|refrigerator|stove-oven)-pickup\/$/.test(path))return info;
+     !/^\/(?:stockton-(?:appliance|washer-dryer|refrigerator|stove-oven)|san-joaquin-county-appliance)-pickup\/$/.test(path))return info;
   const areas={'95220':'acampo','95231':'french camp','95236':'linden','95237':'lockeford',
     '95240':'lodi','95242':'lodi','95320':'escalon','95330':'lathrop','95336':'manteca',
     '95337':'manteca','95366':'ripon','95391':'mountain house'};
