@@ -96,7 +96,8 @@ function stocktonReviewContact(info,city,state,zip,path){
   const stockton=/^\/stockton-(?:appliance|washer-dryer|refrigerator|stove-oven)-pickup\/$/.test(path);
   const county=path==='/san-joaquin-county-appliance-pickup/';
   const modesto=/^\/modesto-(?:appliance|washer-dryer)-pickup\/$/.test(path);
-  if(!stockton&&!county&&!modesto)return info;
+  const centralValley=/^\/central-valley-(?:appliance|washer-dryer)-pickup\/$/.test(path);
+  if(!stockton&&!county&&!modesto&&!centralValley)return info;
   // Contact fallback only: never assign a partner, modify market status or validate service distance.
   // Postal pairs: San Francisco public ZIP directory (14B, pp. 44–45) and CA Senate demographics ZIP directory.
   const countyAreas={'95220':'acampo','95231':'french camp','95236':'linden','95237':'lockeford',
@@ -105,7 +106,7 @@ function stocktonReviewContact(info,city,state,zip,path){
     '95632':'galt','95391':['mountain house','tracy'],'95258':'woodbridge','95686':'thornton'};
   const modestoAreas={'95368':'salida','95367':'riverbank','95307':'ceres'};
   const stocktonExtra={'95361':'oakdale','94513':'brentwood','94561':'oakley','94505':'discovery bay','94514':'byron'};
-  const areas={...(stockton||county?countyAreas:{}),...(stockton||modesto?modestoAreas:{}),...(stockton?stocktonExtra:{})};
+  const areas={...(stockton||county||centralValley?countyAreas:{}),...(stockton||modesto||centralValley?modestoAreas:{}),...(stockton?stocktonExtra:{})};
   const key=String(zip||'').trim();
   if(!Object.prototype.hasOwnProperty.call(areas,key)||![].concat(areas[key]).includes(n(city)))return info;
   return {...info,phone:PRIORITY_310_PHONE};
