@@ -5,6 +5,10 @@ function gaEvent(name,params){if(typeof window.gtag==='function')window.gtag('ev
 
 /* Confirm only after Formspree accepts the existing pickup request. */
 function pickupConfirmationCopy(form){
+ const source=findField(form,['source_page'])?.value;
+ if(/^(?:stockton-(?:appliance|washer-dryer|refrigerator|stove-oven)|san-joaquin-county-appliance)-pickup$/.test(String(source||''))){
+  return 'Our team will review your request and check available local pickup coverage. Our goal is to contact you within two hours during service hours (8 AM–8 PM daily). If you have not heard from us, call or text 310-774-4304. Pickup is not confirmed until your request is reviewed. Nuestra meta es contactarte en un plazo de dos horas durante el horario de servicio.';
+ }
  const status=findField(form,['Routing Market Status'])?.value;
  const partner=findField(form,['Routing Partner ID'])?.value;
  const covered=status==='direct'||(status==='partner-supported'&&Boolean(partner));
