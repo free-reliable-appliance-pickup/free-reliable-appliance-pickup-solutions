@@ -193,6 +193,55 @@ async function main(){
       appendChild(node){this.nodes[node.name]=node;return node;}
     };
   }
+  // Stockton/Modesto corridor: matched city + ZIP sets only a review contact.
+  // The real qualify() helper must preserve unassigned partner and manual-review status.
+  const previousCorridorPath=global.location.pathname;
+  try {
+    const countyPairs=[['Woodbridge','95258'],['Thornton','95686'],['Tracy','95391'],['Mountain House','95391'],['Lodi','95240'],['Galt','95632']];
+    const modestoPairs=[['Salida','95368'],['Riverbank','95367'],['Ceres','95307']];
+    const deltaPairs=[['Oakdale','95361'],['Brentwood','94513'],['Oakley','94561'],['Discovery Bay','94505'],['Byron','94514']];
+    const positive=[
+      ...['stockton-appliance-pickup','stockton-washer-dryer-pickup','stockton-refrigerator-pickup','stockton-stove-oven-pickup'].flatMap(slug=>[...countyPairs,...modestoPairs,...deltaPairs].map(([city,zip])=>[slug,city,zip])),
+      ...countyPairs.map(([city,zip])=>['san-joaquin-county-appliance-pickup',city,zip]),
+      ...['modesto-appliance-pickup','modesto-washer-dryer-pickup'].flatMap(slug=>modestoPairs.map(([city,zip])=>[slug,city,zip]))
+    ];
+    for(const [slug,city,zip] of positive){
+      global.location.pathname='/'+slug+'/';
+      const form=mockForm({city,state:'California',zip,appliance:'Washer',condition:'Fully Working',source_page:slug});
+      api.qualify(form);
+      assertEqual(form.nodes['Routing Phone'].value,'310-774-4304',slug+' '+city+' '+zip+' local review contact');
+      assertEqual(form.nodes['Routing Market Status'].value,'request-only',city+' remains request-only');
+      assertEqual(form.nodes['Routing Partner ID'].value,'',city+' remains unassigned');
+      assertEqual(form.nodes['Routing Backup Partner ID'].value,'',city+' no invented backup partner');
+      assertEqual(form.nodes['Routing Decision'].value,'NATIONAL_INTAKE',city+' remains manual review');
+      assertEqual(form.nodes['Coverage Promise'].value,'None until qualification and local coverage are confirmed',city+' no coverage promise');
+      assertEqual(form.nodes['SEO Page Creation'].value,'Disabled',city+' not creating pages');
+      assertEqual(form.nodes.zip.value,zip,city+' retains actual customer ZIP');
+    }
+    const negative=[
+      ['stockton-appliance-pickup','Salida','95367','California'],
+      ['stockton-washer-dryer-pickup','Woodbridge','95259','California'],
+      ['stockton-appliance-pickup','Thornton','95686','Colorado'],
+      ['stockton-appliance-pickup','Brentwood','94561','California'],
+      ['stockton-appliance-pickup','Salida','','California'],
+      ['san-joaquin-county-appliance-pickup','Ceres','95307','California'],
+      ['modesto-appliance-pickup','Woodbridge','95258','California'],
+      ['modesto-washer-dryer-pickup','Byron','94514','California'],
+      ['california-appliance-pickup','Salida','95368','California'],
+      ['stockton-appliance-pickup','Other city','94505','California']
+    ];
+    for(const [slug,city,zip,state] of negative){
+      global.location.pathname='/'+slug+'/';
+      const form=mockForm({city,state,zip,appliance:'Washer',condition:'Fully Working'});
+      const before=api.classify(city,state);
+      api.qualify(form);
+      assertEqual(form.nodes['Routing Phone'].value,before.phone||'',slug+' '+city+' mismatch/out-of-scope preserves existing route');
+    }
+    console.log('PASS: '+positive.length+' Stockton/Modesto corridor matches, '+negative.length+' mismatch and scope guards; no dispatch or form submission');
+  } finally {
+    global.location.pathname=previousCorridorPath;
+  }
+
   // Florida city forms use "access_notes" while the statewide hub uses "access".
   // Both must appear in the Formspree routing summary without changing local
   // route status, making dispatch promises, or losing their submitted fields.
