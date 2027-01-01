@@ -92,12 +92,20 @@ hidden(form,'Traffic Source Method',source?'UTM tag or website referrer':'No UTM
 }
 function stocktonReviewContact(info,city,state,zip,path){
   if(info.resolution_level!=='statewide'||info.phone||info.partner_id||info.backup_partner_id||
-     info.status!=='partner-recruiting'||info.territory_status!=='available'||stateCode(state)!=='CA'||
-     !/^\/(?:stockton-(?:appliance|washer-dryer|refrigerator|stove-oven)|san-joaquin-county-appliance)-pickup\/$/.test(path))return info;
-  const areas={'95220':'acampo','95231':'french camp','95236':'linden','95237':'lockeford',
+     info.status!=='partner-recruiting'||info.territory_status!=='available'||stateCode(state)!=='CA')return info;
+  const stockton=/^\/stockton-(?:appliance|washer-dryer|refrigerator|stove-oven)-pickup\/$/.test(path);
+  const county=path==='/san-joaquin-county-appliance-pickup/';
+  const modesto=/^\/modesto-(?:appliance|washer-dryer)-pickup\/$/.test(path);
+  if(!stockton&&!county&&!modesto)return info;
+  // Contact fallback only: never assign a partner, modify market status or validate service distance.
+  // Postal pairs: San Francisco public ZIP directory (14B, pp. 44–45) and CA Senate demographics ZIP directory.
+  const countyAreas={'95220':'acampo','95231':'french camp','95236':'linden','95237':'lockeford',
     '95240':'lodi','95242':'lodi','95320':'escalon','95330':'lathrop','95336':'manteca',
     '95337':'manteca','95366':'ripon','95304':'tracy','95376':'tracy','95377':'tracy',
-    '95632':'galt','95391':['mountain house','tracy']};
+    '95632':'galt','95391':['mountain house','tracy'],'95258':'woodbridge','95686':'thornton'};
+  const modestoAreas={'95368':'salida','95367':'riverbank','95307':'ceres'};
+  const stocktonExtra={'95361':'oakdale','94513':'brentwood','94561':'oakley','94505':'discovery bay','94514':'byron'};
+  const areas={...(stockton||county?countyAreas:{}),...(stockton||modesto?modestoAreas:{}),...(stockton?stocktonExtra:{})};
   const key=String(zip||'').trim();
   if(!Object.prototype.hasOwnProperty.call(areas,key)||![].concat(areas[key]).includes(n(city)))return info;
   return {...info,phone:PRIORITY_310_PHONE};
