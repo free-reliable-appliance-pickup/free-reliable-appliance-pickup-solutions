@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Six Arizona required access intake corrections (staged)
+
+- Baseline `70a207104bbbe144eb27729b44643c844b420ade`; Queen Creek, Apache Junction, Anthem, Carefree, Cave Creek and Sun City West general pickup forms lack dedicated floor/location and stairs selectors. Add the existing Arizona form options as two visible required selectors, blank defaults and Unknown choices. Preserve existing free text, photos, hidden service label, original Formspree endpoint, contact links, local facts, coverage and all outside-form HTML. No frozen experiment gate for these exact paths as of Jan 2. Medium-risk intake change; no synthetic lead or claim of improved rankings/lead receipt. Verify exact-head checks, mobile form, production and public pages; rollback by reverting this bounded batch. Review conversion impact with actual qualified requests.
+
 ## 2027-01-02 — Nine Oregon and Arizona service attribution corrections (staged)
 
 - Baseline `ce0bf0bdbe29289e7259235a5dc7007edb515e2f`; audited 33 candidate city paths (23 existing). Beaverton, Gresham, Mesa, Chandler, Gilbert, Glendale AZ, Scottsdale and Tempe: insert the standard hidden general-appliance service classification; Phoenix refrigerator: insert the refrigerator pickup classification. Nine existing indexable pages; exact reversal of the sole insertion reproduces each original HTML. No change to contact/coverage claims, Formspree endpoint, required fields, actual lead routing, photos, SEO metadata or active ranking variables. Medium-risk technical-only correction; no synthetic leads, dispatch or ranking claims. PR #2129 failed SEO Experiment Guard: defer California statewide until Jan 3 and Sacramento County until Jan 6, with experiment review before changes; no exception to the guard. Verify exact-head workflows, deployment and public pages; rollback isolated revert.
