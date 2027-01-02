@@ -203,7 +203,8 @@ async function main(){
     const positive=[
       ...['stockton-appliance-pickup','stockton-washer-dryer-pickup','stockton-refrigerator-pickup','stockton-stove-oven-pickup'].flatMap(slug=>[...countyPairs,...modestoPairs,...deltaPairs].map(([city,zip])=>[slug,city,zip])),
       ...countyPairs.map(([city,zip])=>['san-joaquin-county-appliance-pickup',city,zip]),
-      ...['modesto-appliance-pickup','modesto-washer-dryer-pickup'].flatMap(slug=>modestoPairs.map(([city,zip])=>[slug,city,zip]))
+      ...['modesto-appliance-pickup','modesto-washer-dryer-pickup'].flatMap(slug=>modestoPairs.map(([city,zip])=>[slug,city,zip])),
+      ...['central-valley-appliance-pickup','central-valley-washer-dryer-pickup'].flatMap(slug=>[...countyPairs,...modestoPairs].map(([city,zip])=>[slug,city,zip]))
     ];
     for(const [slug,city,zip] of positive){
       global.location.pathname='/'+slug+'/';
@@ -228,7 +229,15 @@ async function main(){
       ['modesto-appliance-pickup','Woodbridge','95258','California'],
       ['modesto-washer-dryer-pickup','Byron','94514','California'],
       ['california-appliance-pickup','Salida','95368','California'],
-      ['stockton-appliance-pickup','Other city','94505','California']
+      ['stockton-appliance-pickup','Other city','94505','California'],
+      ...['central-valley-appliance-pickup','central-valley-washer-dryer-pickup'].flatMap(slug=>[
+        [slug,'Salida','95367','California'],
+        [slug,'Woodbridge','95259','California'],
+        [slug,'Thornton','95686','Colorado'],
+        [slug,'Oakley','94561','California'],
+        [slug,'Salida','','California'],
+        [slug,'Other city','95307','California']
+      ])
     ];
     for(const [slug,city,zip,state] of negative){
       global.location.pathname='/'+slug+'/';
