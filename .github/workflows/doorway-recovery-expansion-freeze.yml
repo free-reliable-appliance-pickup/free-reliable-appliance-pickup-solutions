@@ -142,6 +142,26 @@ jobs:
                   old = None
               if old is None or not indexable(old):
                   problems.append('NEWLY INDEXABLE HTML '+p)
+          # Scoped pilots require a policy file already committed on the base branch.
+          # A page PR cannot approve its own new exposure. All other checks remain.
+          pilot_file = 'data/approved-expansion-pilot-urls.txt'
+          pilot_slugs = approvals(prior(pilot_file)) if pilot_file in old_paths else set()
+          permitted = set()
+          for slug in pilot_slugs:
+              if not slug or any(ch not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for ch in slug):
+                  raise ValueError('Invalid approved pilot slug: '+slug)
+              permitted.update({
+                  'NEW SITEMAP URL https://freereliableappliancepickup.com/'+slug+'/',
+                  'NEW APPROVAL data/approved-indexable-service-pages.txt '+slug,
+                  'NEWLY INDEXABLE HTML '+slug+'/index.html',
+              })
+          # An approval for a service slug cannot permit general location approval.
+          assert 'NEW APPROVAL data/approved-indexable-locations.txt test-washer-dryer-pickup' not in permitted
+          assert all('NEW APPROVAL data/approved-indexable-locations.txt ' not in x for x in permitted)
+          approved_problems = [p for p in problems if p in permitted]
+          problems = [p for p in problems if p not in permitted]
+          for p in approved_problems:
+              print('BASE-APPROVED PILOT EXPOSURE',p)
           print('Sitemap union:',len(old_urls),'before;',len(new_urls),'after')
           print('Changed HTML checked:',checked)
           print('New exposure violations:',len(problems))
