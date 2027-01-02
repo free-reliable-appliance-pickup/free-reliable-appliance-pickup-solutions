@@ -484,12 +484,19 @@
       "lastChanged": "2026-12-27",
       "evaluateNotBefore": "2027-01-14",
       "preferredReview": "2027-01-27",
-      "status": "proposed",
+      "status": "running",
       "successSignals": [
         "Compare finalized 28-day Web page impressions, clicks, CTR, position and available exact owner-query rows against baseline.",
         "Keep city and county owner pages unchanged; monitor their performance and confirm existing phone and form routing."
       ],
-      "freezeRule": "Start observation only after verified production deployment, and extend evaluation date if needed to allow 14 days plus 3 days for finalized data. No speculative edits until review."
+      "freezeRule": "Start observation only after verified production deployment, and extend evaluation date if needed to allow 14 days plus 3 days for finalized data. No speculative edits until review.",
+      "deployment": {
+        "mergedOn": "2026-12-27",
+        "verifiedLiveOn": "2026-12-27",
+        "pullRequest": 1940,
+        "verificationPullRequest": 1942,
+        "note": "Merged PR #1942 documents live HTTP 200 and exact title change. Current main still contains the deployed title. Original Jan 14 evaluation and Jan 27 preferred review retained; no new title/body changes."
+      }
     },
     {
       "id": "2026-12-26-riverside-county-east-city-handoff",
@@ -2462,8 +2469,109 @@
       "lastChanged": "2026-11-26",
       "evaluateNotBefore": "2026-12-31",
       "preferredReview": "2027-01-03",
-      "status": "running",
-      "freezeRule": "Provisional conservative gate while deployment is unconfirmed. Release against this record only through 2026-12-14; for a later release extend the gate before merge. Record actual production deployment in a registry-only follow-up and verify evaluateNotBefore is at least 17 days later (14 observation days plus 3 finalization days); do not shorten the provisional gate before finalized evidence is available."
+      "status": "completed",
+      "freezeRule": "Provisional conservative gate while deployment is unconfirmed. Release against this record only through 2026-12-14; for a later release extend the gate before merge. Record actual production deployment in a registry-only follow-up and verify evaluateNotBefore is at least 17 days later (14 observation days plus 3 finalization days); do not shorten the provisional gate before finalized evidence is available.",
+      "review": {
+        "reviewedOn": "2027-01-01",
+        "verdict": "inconclusive",
+        "decision": "Retain the narrow readability cleanup. Close the historical pilot after its Dec 31 evaluation gate; do not redirect, consolidate, or rewrite specialty pages based on this evidence. Monitor city query ownership and test only separately justified next changes.",
+        "source": "Google Search Console via Windsor.ai, finalized equal 28-day Web and Image windows, search_type dimension. PR #1555 merged Nov 27; merged #1684 documents live HTTP 200 with removed heading absent, self-canonical and request form intact by Dec 6.",
+        "comparison": {
+          "before": {
+            "start": "2026-10-30",
+            "end": "2026-11-26",
+            "web": {
+              "/ontario-appliance-pickup/": {
+                "clicks": 0,
+                "impressions": 6,
+                "averagePosition": 10.1667
+              },
+              "/ontario-refrigerator-pickup/": {
+                "clicks": 0,
+                "impressions": 1,
+                "averagePosition": 46
+              },
+              "/ontario-freezer-pickup/": "No reported row",
+              "/ontario-washer-dryer-pickup/": {
+                "clicks": 0,
+                "impressions": 2,
+                "averagePosition": 6
+              }
+            },
+            "image": {
+              "/ontario-appliance-pickup/": "No reported row",
+              "/ontario-refrigerator-pickup/": "No reported row",
+              "/ontario-freezer-pickup/": "No reported row",
+              "/ontario-washer-dryer-pickup/": "No reported row"
+            },
+            "ownerQueries": [
+              {
+                "query": "appliance removal ontario ca",
+                "page": "https://freereliableappliancepickup.com/ontario-appliance-pickup/",
+                "clicks": 0,
+                "impressions": 2,
+                "averagePosition": 17
+              }
+            ]
+          },
+          "after": {
+            "start": "2026-12-01",
+            "end": "2026-12-28",
+            "web": {
+              "/ontario-appliance-pickup/": {
+                "clicks": 1,
+                "impressions": 36,
+                "averagePosition": 17.25
+              },
+              "/ontario-refrigerator-pickup/": {
+                "clicks": 0,
+                "impressions": 21,
+                "averagePosition": 44.7143
+              },
+              "/ontario-freezer-pickup/": "No reported row",
+              "/ontario-washer-dryer-pickup/": {
+                "clicks": 0,
+                "impressions": 9,
+                "averagePosition": 32.4444
+              }
+            },
+            "image": {
+              "/ontario-appliance-pickup/": "No reported row",
+              "/ontario-refrigerator-pickup/": {
+                "clicks": 0,
+                "impressions": 1,
+                "averagePosition": 27
+              },
+              "/ontario-freezer-pickup/": "No reported row",
+              "/ontario-washer-dryer-pickup/": "No reported row"
+            },
+            "ownerQueries": [
+              {
+                "query": "appliance removal ontario ca",
+                "page": "https://freereliableappliancepickup.com/ontario-appliance-pickup/",
+                "clicks": 0,
+                "impressions": 12,
+                "averagePosition": 10.6667
+              },
+              {
+                "query": "free appliance pickup ontario",
+                "page": "https://freereliableappliancepickup.com/ontario-appliance-pickup/",
+                "clicks": 0,
+                "impressions": 1,
+                "averagePosition": 1
+              },
+              {
+                "query": "free appliance pickup ontario",
+                "page": "https://freereliableappliancepickup.com/ontario-washer-dryer-pickup/",
+                "clicks": 0,
+                "impressions": 1,
+                "averagePosition": 21
+              }
+            ]
+          }
+        },
+        "limitations": "General city impressions increased sixfold (6 to 36) and one click appeared, while average position worsened from 10.17 to 17.25. Exact removal query improved from 17.0 on two impressions to 10.67 on 12 impressions; the exact free-pickup owner query had one impression at 1.0, which does not establish stable rank. Small samples, seasonality, other site changes and pre-deployment dates in early post window limit causal inference. Missing image or freezer rows are not evidence of zero visibility or deindexing."
+      }
     },
     {
       "id": "2026-11-26-california-regional-navigation-clarity",
