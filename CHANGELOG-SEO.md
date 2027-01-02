@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Seven Southern California specialty form corrections (staged)
+
+- Baseline `4a08b97c78c4e33648825fc6b0a1f9ee86be52f4`; audit of 90 candidate specialty paths in 30 cities found 28 existing, 16 indexable with forms. Pomona refrigerator, stove/oven and freezer lack required floor/stairs and service label; West Covina refrigerator lacks service label only. Anaheim and Irvine refrigerator lack service label and structured access and have optional photo method; Santa Ana refrigerator has only optional photo method. Insert established California controls and labels, require existing photo method preserving options (including no photos yet), preserve optional photo links and street-address choices, free text, endpoint, contacts, imagery, terms, indexability and all outside-form HTML. Exact-path freeze check: no future gate. Medium-risk intake correction; no synthetic leads or ranking claims. Verify CI and public forms; rollback isolated revert.
+
 ## 2027-01-02 — Eight California specialty intake corrections (staged)
 
 - Baseline `b36a7467b6cd6d7e52f1012912a8c1079d72331a`; audited 57 candidate specialty paths across 19 priority cities, 33 existing. Ontario and Riverside refrigerator, stove/oven and freezer forms lack dedicated required location/stairs fields and service classification; add Sacramento-style native location and stairs controls with blank defaults and Unknown choices plus the established LA service labels. Stockton refrigerator and stove/oven already require both access fields; add only the matching standard service labels. Preserve existing optional street address, all other fields, endpoint, local contact links, photos, coverage, terms, and outside-form HTML. Exact paths have no future experiment gate as of Jan 2. Medium-risk intake changes, no synthetic requests or lead/rank claims. Verify exact-head tests, public mobile form and production; rollback isolated revert.
