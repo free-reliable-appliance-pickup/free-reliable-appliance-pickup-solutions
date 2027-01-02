@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Eight Arizona washer and dryer service attribution corrections (staged)
+
+- Baseline `47142f92131d9d193e1ad5016fdc11774a3f1d7a`; reviewed 16 indexable Arizona laundry forms. Phoenix Metro, Mesa, Chandler, Glendale AZ, Scottsdale, Tempe, Peoria AZ and Tucson AZ already require location and stairs but omit service classification. Insert exactly the existing Phoenix laundry service label. Preserve all other form fields, endpoint, contact links, photos, terms, local facts and ranking metadata. No future experiment evaluation gate on these exact paths. Medium-risk technical attribution change; no synthetic leads or ranking/receipt claim. Verify exact-head tests and production/public pages; rollback isolated revert.
+
 ## 2027-01-02 — Six Arizona required access intake corrections (staged)
 
 - Baseline `70a207104bbbe144eb27729b44643c844b420ade`; Queen Creek, Apache Junction, Anthem, Carefree, Cave Creek and Sun City West general pickup forms lack dedicated floor/location and stairs selectors. Add the existing Arizona form options as two visible required selectors, blank defaults and Unknown choices. Preserve existing free text, photos, hidden service label, original Formspree endpoint, contact links, local facts, coverage and all outside-form HTML. No frozen experiment gate for these exact paths as of Jan 2. Medium-risk intake change; no synthetic lead or claim of improved rankings/lead receipt. Verify exact-head checks, mobile form, production and public pages; rollback by reverting this bounded batch. Review conversion impact with actual qualified requests.
