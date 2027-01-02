@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Twelve remaining priority state and regional intake corrections (staged)
+
+- Existing pages only: Las Vegas Valley general/laundry, Oregon City general, Phoenix Metro laundry, Springfield general/laundry/stove, Eugene stove (missing optional email and structured stairs), Washington stove (missing structured floor and stairs), Salem stove (missing structured floor), Texas and Florida state hubs (missing general service attribution). Preserve original form fields/values, endpoint, eligibility, contact, imagery, copy outside form, canonical and indexability. Phoenix Metro general is a valid request-link hub, not a missing form; verified it links Phoenix request and left unchanged. Exact-path future experiment gates excluded: Arizona, Nevada and Colorado state hubs and Portland laundry. Exact reversible edits; require CI and public QA; no synthetic leads or ranking claims.
+
 ## 2027-01-02 — Twenty-four existing Arizona, Oregon and Colorado city form optional email corrections (staged)
 
 - 14 Arizona general/laundry city forms, six Oregon general/laundry forms, four Denver/Aurora forms. All already contain required access, photo method and established service attribution; add only a non-required email field with autocomplete, record exact reversal. Keep existing endpoints, contacts, routing, photos, eligibility and all SEO content unchanged. Exact-path check has no future gate; exclude Portland laundry and Hillsboro general until January 16 pending their experiments. Verify exact-head CI and public deployment; no synthetic submissions or rank/lead claims.
