@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Eight remaining Southern California general intake corrections (staged)
+
+- Baseline `cb9abea29eb90fd73862f57e2467314edaa0a9ff`; additional 48-path check yielded 29 existing indexable pages. Coto de Caza, Cudahy, Vernon, South San Jose Hills, Avocado Heights and Hawaiian Gardens lacked standard service attribution. Vernon and Paramount lacked native required access controls; Bradbury required moving existing access/photo selectors out of optional details; South San Jose Hills and Avocado Heights lacked required photo response. Preserve existing photo URL controls including legacy Photo Link name, other fields and submitted options, Formspree endpoint, local phone links, outside-form HTML, indexability and ranking experiments. Covina optional-only photo URL enhancement deferred. No test submissions, dispatch or ranking claims. Verify exact-head CI and deployment; rollback isolated revert.
+
 ## 2027-01-02 — Nine Southern California general form service attribution corrections (staged)
 
 - Baseline `6dcb29b93eaf37e76d60db5b9c60520d270b8864`; inspected 49 existing indexable candidate city pages in an additional 63-path audit. Verified missing native service classification on /bradbury-appliance-pickup/, /montrose-appliance-pickup/, /beverly-hills-appliance-pickup/, /redondo-beach-appliance-pickup/, /manhattan-beach-appliance-pickup/, /hermosa-beach-appliance-pickup/, /carson-appliance-pickup/, /paramount-appliance-pickup/, /villa-park-appliance-pickup/. Insert only the existing standard hidden general-appliance service value after source_page. Exact reversal reproduces each original file; form endpoint, other fields, local phone links, images, SEO metadata, indexability, coverage and experiment variables unchanged. Medium-risk technical exception; no synthetic lead, dispatch, ranking or receipt claim. Check exact-head workflows, production and public source; rollback isolated revert.
