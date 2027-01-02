@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Eight California specialty intake corrections (staged)
+
+- Baseline `b36a7467b6cd6d7e52f1012912a8c1079d72331a`; audited 57 candidate specialty paths across 19 priority cities, 33 existing. Ontario and Riverside refrigerator, stove/oven and freezer forms lack dedicated required location/stairs fields and service classification; add Sacramento-style native location and stairs controls with blank defaults and Unknown choices plus the established LA service labels. Stockton refrigerator and stove/oven already require both access fields; add only the matching standard service labels. Preserve existing optional street address, all other fields, endpoint, local contact links, photos, coverage, terms, and outside-form HTML. Exact paths have no future experiment gate as of Jan 2. Medium-risk intake changes, no synthetic requests or lead/rank claims. Verify exact-head tests, public mobile form and production; rollback isolated revert.
+
 ## 2027-01-02 — Eight Arizona washer and dryer service attribution corrections (staged)
 
 - Baseline `47142f92131d9d193e1ad5016fdc11774a3f1d7a`; reviewed 16 indexable Arizona laundry forms. Phoenix Metro, Mesa, Chandler, Glendale AZ, Scottsdale, Tempe, Peoria AZ and Tucson AZ already require location and stairs but omit service classification. Insert exactly the existing Phoenix laundry service label. Preserve all other form fields, endpoint, contact links, photos, terms, local facts and ranking metadata. No future experiment evaluation gate on these exact paths. Medium-risk technical attribution change; no synthetic leads or ranking/receipt claim. Verify exact-head tests and production/public pages; rollback isolated revert.
