@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Statewide, county and Phoenix intake attribution corrections (staged)
+
+- Baseline `684213a79236edff799ce67b37ea20049b276bd3`; 21 high-impression URLs inspected. California statewide and Sacramento County: insert standard hidden general service classification. Sacramento County: add required appliance location and stairs using existing county selector options and preserve required free-text details. Phoenix refrigerator: insert refrigerator service classification. Preserve existing photo controls, original endpoint, routing, ZIP validation, SEO content, indexability and experiment variables. Portland photo information and Columbus appliance_location are existing aliases; national laundry photo method already required, so no change. No test submissions, dispatch or ranking claims. Verify exact-head CI and deployment; rollback isolated revert.
+
 ## 2027-01-02 — Eight remaining Southern California general intake corrections (staged)
 
 - Baseline `cb9abea29eb90fd73862f57e2467314edaa0a9ff`; additional 48-path check yielded 29 existing indexable pages. Coto de Caza, Cudahy, Vernon, South San Jose Hills, Avocado Heights and Hawaiian Gardens lacked standard service attribution. Vernon and Paramount lacked native required access controls; Bradbury required moving existing access/photo selectors out of optional details; South San Jose Hills and Avocado Heights lacked required photo response. Preserve existing photo URL controls including legacy Photo Link name, other fields and submitted options, Formspree endpoint, local phone links, outside-form HTML, indexability and ranking experiments. Covina optional-only photo URL enhancement deferred. No test submissions, dispatch or ranking claims. Verify exact-head CI and deployment; rollback isolated revert.
