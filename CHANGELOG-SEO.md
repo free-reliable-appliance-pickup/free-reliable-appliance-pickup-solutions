@@ -1,8 +1,8 @@
 # SEO change and decision register
 
-## 2027-01-02 — Six California specialty request form corrections (staged)
+## 2027-01-02 — Three additional Southern California refrigerator request forms (staged)
 
-- Audit six indexable specialty pages: Baldwin Park, Bellflower and Coachella Valley refrigerator; Fresno refrigerator, freezer and stove/oven. All already require photo method; add standard service attribution only where missing, structured floor/loading access and stairs with explicit blank and unknown/other choices, and optional email where missing. Retain Fresno refrigerator's existing access_location type field separately from floor location. Preserve all prior fields/options, exact endpoint, existing local phone and contacts, images, copy outside forms, indexability and terms. Exact-path observation gates expired October 2026; Fresno general January snippet experiment untouched. Intake-only, reversible changes; verify CI and public forms, no synthetic submissions or ranking claims.
+- Baldwin Park, Bellflower and Coachella Valley: add missing standard service attribution, optional email, structured floor/loading access and stairs with blank and unknown/other choices. Preserve all original fields, options, endpoint, local contacts, images, copy outside forms, indexability and terms. Exact-path observation gates expired October 2026. Fresno specialty access work handled separately by PR #2140; no overlapping paths. Reversible intake correction; verify CI and public forms, no synthetic submissions or ranking claims.
 
 ## 2027-01-02 — Seven Southern California specialty form corrections (staged)
 
