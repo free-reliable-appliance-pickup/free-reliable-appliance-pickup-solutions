@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Twenty-four existing Arizona, Oregon and Colorado city form optional email corrections (staged)
+
+- 14 Arizona general/laundry city forms, six Oregon general/laundry forms, four Denver/Aurora forms. All already contain required access, photo method and established service attribution; add only a non-required email field with autocomplete, record exact reversal. Keep existing endpoints, contacts, routing, photos, eligibility and all SEO content unchanged. Exact-path check has no future gate; exclude Portland laundry and Hillsboro general until January 16 pending their experiments. Verify exact-head CI and public deployment; no synthetic submissions or rank/lead claims.
+
 ## 2027-01-02 — Eighteen Arizona, Colorado and Oregon specialty intake attribution corrections (staged)
 
 - Audit existing indexable specialty forms: eight Arizona (Phoenix, Mesa, Chandler, Tempe, Scottsdale, Gilbert), six Denver/Aurora, four Oregon (Salem, Grants Pass, Eugene, Springfield). All contain required structured access/stairs and photo method; fill missing optional email and, where absent, established service labels. Preserve original location/floor/access fields, service labels already present, Formspree endpoints, city attribution, contacts, photos, eligibility, all outside-form HTML and indexability. Exact-path experiment gates expired October 2026 or absent. Reversible form-only corrections; require exact-head CI and public QA, no synthetic customer submissions or ranking claims.
