@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Eighteen Arizona, Colorado and Oregon specialty intake attribution corrections (staged)
+
+- Audit existing indexable specialty forms: eight Arizona (Phoenix, Mesa, Chandler, Tempe, Scottsdale, Gilbert), six Denver/Aurora, four Oregon (Salem, Grants Pass, Eugene, Springfield). All contain required structured access/stairs and photo method; fill missing optional email and, where absent, established service labels. Preserve original location/floor/access fields, service labels already present, Formspree endpoints, city attribution, contacts, photos, eligibility, all outside-form HTML and indexability. Exact-path experiment gates expired October 2026 or absent. Reversible form-only corrections; require exact-head CI and public QA, no synthetic customer submissions or ranking claims.
+
 ## 2027-01-02 — Fresno and Southern California specialty intake parity (staged)
 
 - Reconcile passed PR #2140 against the latest main: apply its exact three Fresno specialty form patches (refrigerator, freezer, stove/oven) with existing endpoint, contact, choices and access_location preserved. Add missing optional email and standard service attribution on three existing Southern California regional specialty forms (refrigerator, freezer, stove/oven); no other modifications. Exact-path gates expired October 2026; Fresno general search-snippet experiment unchanged. Changes confined to customer intake; retain photos, SEO copy, indexability, routing and terms. No synthetic submission or ranking claims; verify exact-head checks and public forms before completion.
