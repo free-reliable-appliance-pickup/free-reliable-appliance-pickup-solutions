@@ -1,5 +1,9 @@
 # SEO change and decision register
 
+## 2027-01-02 — Fresno and Southern California specialty intake parity (staged)
+
+- Reconcile passed PR #2140 against the latest main: apply its exact three Fresno specialty form patches (refrigerator, freezer, stove/oven) with existing endpoint, contact, choices and access_location preserved. Add missing optional email and standard service attribution on three existing Southern California regional specialty forms (refrigerator, freezer, stove/oven); no other modifications. Exact-path gates expired October 2026; Fresno general search-snippet experiment unchanged. Changes confined to customer intake; retain photos, SEO copy, indexability, routing and terms. No synthetic submission or ranking claims; verify exact-head checks and public forms before completion.
+
 ## 2027-01-02 — Three additional Southern California refrigerator request forms (staged)
 
 - Baldwin Park, Bellflower and Coachella Valley: add missing standard service attribution, optional email, structured floor/loading access and stairs with blank and unknown/other choices. Preserve all original fields, options, endpoint, local contacts, images, copy outside forms, indexability and terms. Exact-path observation gates expired October 2026. Fresno specialty access work handled separately by PR #2140; no overlapping paths. Reversible intake correction; verify CI and public forms, no synthetic submissions or ranking claims.
