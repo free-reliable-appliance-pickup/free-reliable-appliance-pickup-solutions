@@ -1039,3 +1039,7 @@ Next action / no-revisit-before:
 ## 2027-01-02 — Six Fontana and San Bernardino specialty intake corrections (staged)
 
 - Baseline `b36a7467b6cd6d7e52f1012912a8c1079d72331a`; existing refrigerator, stove/oven and freezer request forms in both cities lack required location/stairs controls and service labels. Add established Sacramento-style access fields with blank defaults and Unknown choices, and the existing Los Angeles specialty service classifications. Preserve existing optional address, free text, other form fields, original endpoint, local contact links, photos, coverage, acceptance, ranking variables and all outside-form HTML. No active future experiment gate for exact paths as of Jan 2. Medium-risk intake correction, independent of #2136; verify exact-head workflows and public mobile forms; rollback isolated revert. No artificial requests or claimed ranking/lead receipt improvement.
+
+## 2027-01-02 — Fresno specialty intake access corrections (staged)
+
+- Baseline `4a08b97c78c4e33648825fc6b0a1f9ee86be52f4`; Fresno refrigerator, stove/oven and freezer specialty forms lacked dedicated required floor/location and stairs responses. Add the established access selectors, using a distinct floor field for refrigerator while retaining its existing broader location selector. Preserve existing fields, options, endpoint, contact, images, ranking variables and HTML outside the forms. Verify exact-head CI and live forms before considering completed; rollback isolated revert. No synthetic requests or claims of rank improvement.
