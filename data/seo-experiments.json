@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
+  "updated": "2027-01-01",
   "policy": {
     "principle": "Every material SEO change must have a measurable hypothesis, a pre-change baseline, an owner query/page, a protected observation window, and a keep/revise/revert decision based on finalized Search Console evidence.",
     "avoid": [
@@ -22,6 +22,40 @@
     "activeExperimentRule": "Do not make speculative content rewrites to pages in a running experiment before its evaluateNotBefore date. Technical, factual, contact, indexability or safety corrections are allowed and must be logged."
   },
   "experiments": [
+    {
+      "id": "2027-01-01-fresno-primary-search-snippet",
+      "market": "Fresno, California",
+      "hypothesis": "An exact-city pickup/removal title aligned with the existing H1 and a concise description with photo and call/text request options may improve qualified search-result click-through without changing page intent.",
+      "pagesChanged": [
+        "/fresno-appliance-pickup/"
+      ],
+      "protectedOwner": "/fresno-appliance-pickup/",
+      "ownerQuery": "free appliance pickup Fresno; appliance removal Fresno",
+      "baselinePeriod": {
+        "start": "2026-12-28",
+        "end": "2026-12-30"
+      },
+      "baseline": {
+        "source": "GSC SEO Content Planner, finalized free three-day opportunity view",
+        "page": {
+          "impressions": 74,
+          "clicks": 0,
+          "ctr": 0,
+          "averagePosition": 18.93243243243243
+        },
+        "note": "Small page-level sample; no comparison available. Not a stable keyword rank. Search appearance varies by query and device."
+      },
+      "change": "Only title, meta description and matching OG and WebPage name/description; dateModified and sitemap freshness updated. Existing H1, body, form, phone, image, links, canonical and indexability unchanged.",
+      "lastChanged": "2027-01-01",
+      "evaluateNotBefore": "2027-01-18",
+      "preferredReview": "2027-01-29",
+      "status": "running",
+      "successSignals": [
+        "Compare finalized page clicks, impressions, CTR and query-level positions over a matched period once sufficient data is available.",
+        "Preserve general-versus-laundry query ownership, indexability and intact intake."
+      ],
+      "freezeRule": "No speculative Fresno main page changes before 2027-01-18; documented technical/factual corrections only."
+    },
     {
       "id": "2026-12-30-hillsboro-happy-valley-customer-first-intro",
       "market": "Portland metro — Hillsboro and Happy Valley",
@@ -14783,6 +14817,23 @@
     }
   ],
   "technicalMaintenance": [
+    {
+      "date": "2027-01-01",
+      "type": "Fresno corridor optional contact email",
+      "reason": "Ten existing general, laundry and regional forms lack optional email. Add only optional email after existing phone; keep endpoints and required fields unchanged. Existing gates elapsed; Fresno main form held constant for snippet experiment.",
+      "pages": [
+        "/clovis-appliance-pickup/",
+        "/fowler-appliance-pickup/",
+        "/sanger-appliance-pickup/",
+        "/selma-appliance-pickup/",
+        "/fresno-washer-dryer-pickup/",
+        "/fresno-county-appliance-pickup/",
+        "/clovis-washer-dryer-pickup/",
+        "/fowler-washer-dryer-pickup/",
+        "/sanger-washer-dryer-pickup/",
+        "/selma-washer-dryer-pickup/"
+      ]
+    },
     {
       "date": "2026-12-30",
       "type": "Stockton and Modesto actual pickup city intake",
