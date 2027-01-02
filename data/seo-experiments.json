@@ -14819,6 +14819,36 @@
   "technicalMaintenance": [
     {
       "date": "2027-01-01",
+      "type": "Southern California specialty appliance request forms — optional contact email",
+      "reason": "Add optional email beside the existing required phone field on 23 existing refrigerator, freezer and stove/oven forms. Preserve the original required fields, endpoints, routing, phone, photo controls, eligibility, titles, canonicals, robots and content. Three Rancho Cucamonga specialty guide pages link to intake rather than contain forms and are excluded. No active experiment pages, new URLs, actual submissions or dispatch.",
+      "pages": [
+        "/anaheim-refrigerator-pickup/",
+        "/fontana-freezer-pickup/",
+        "/fontana-refrigerator-pickup/",
+        "/fontana-stove-oven-pickup/",
+        "/irvine-refrigerator-pickup/",
+        "/los-angeles-freezer-pickup/",
+        "/los-angeles-refrigerator-pickup/",
+        "/los-angeles-stove-oven-pickup/",
+        "/ontario-freezer-pickup/",
+        "/ontario-refrigerator-pickup/",
+        "/ontario-stove-oven-pickup/",
+        "/pasadena-refrigerator-pickup/",
+        "/pomona-freezer-pickup/",
+        "/pomona-refrigerator-pickup/",
+        "/pomona-stove-oven-pickup/",
+        "/riverside-freezer-pickup/",
+        "/riverside-refrigerator-pickup/",
+        "/riverside-stove-oven-pickup/",
+        "/san-bernardino-freezer-pickup/",
+        "/san-bernardino-refrigerator-pickup/",
+        "/san-bernardino-stove-oven-pickup/",
+        "/santa-ana-refrigerator-pickup/",
+        "/west-covina-refrigerator-pickup/"
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "type": "Los Angeles and Inland Empire existing city form optional contact email",
       "reason": "Standardize optional email beside required phone on existing unprotected city and regional forms. Existing form layout, endpoint, required fields, contact numbers, service eligibility, titles, page copy, canonical and indexability preserved. No new URLs or submissions.",
       "pages": [
