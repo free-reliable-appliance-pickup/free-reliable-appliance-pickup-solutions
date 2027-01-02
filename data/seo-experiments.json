@@ -14819,6 +14819,17 @@
   "technicalMaintenance": [
     {
       "date": "2027-01-01",
+      "type": "Sacramento factual partner-status and intake maintenance",
+      "reason": "Verified /partners/ is closed to new applications. Remove outdated apply invitations and growth claims on two unprotected metro pages; clarify customer geography without altering service promises. Add optional email to four existing general, metro, metro laundry and refrigerator forms; preserve all required controls, endpoint, phones, canonical and titles. City laundry and county are excluded because protected until Jan 4 and Jan 6.",
+      "pages": [
+        "/sacramento-appliance-pickup/",
+        "/sacramento-metro-appliance-pickup/",
+        "/sacramento-metro-washer-dryer-pickup/",
+        "/sacramento-refrigerator-pickup/"
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "type": "Fresno corridor optional contact email",
       "reason": "Ten existing general, laundry and regional forms lack optional email. Add only optional email after existing phone; keep endpoints and required fields unchanged. Existing gates elapsed; Fresno main form held constant for snippet experiment.",
       "pages": [
